@@ -39,8 +39,6 @@
     <sys:Double x:Key="Size.SheetWidth">440</sys:Double>
     <sys:Double x:Key="Size.DialogWidth">460</sys:Double>
     <sys:Double x:Key="Size.RowMinWidth">320</sys:Double>
-    <sys:Double x:Key="Size.CardMinWidth">384</sys:Double>
-    <sys:Double x:Key="Size.GraphSize">120</sys:Double>
     <sys:Double x:Key="Size.DiagramWidth">296</sys:Double>
     <sys:Double x:Key="Size.DiagramHeight">249</sys:Double>
     <sys:Double x:Key="Size.TabMinWidth">160</sys:Double>

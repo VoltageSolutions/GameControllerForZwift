@@ -145,13 +145,4 @@
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
-    <!-- The default size of the thumbstick graph. -->
-    <Style TargetType="controls:ThumbstickGraph">
-        <Setter Property="MinX" Value="-1" />
-        <Setter Property="MaxX" Value="1" />
-        <Setter Property="MinY" Value="-1" />
-        <Setter Property="MaxY" Value="1" />
-        <Setter Property="Width" Value="300" />
-    </Style>
-
 </ResourceDictionary>
