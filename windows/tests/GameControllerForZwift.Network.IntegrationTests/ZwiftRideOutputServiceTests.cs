@@ -112,7 +112,7 @@ namespace GameControllerForZwift.Network.IntegrationTests
                 await _link.Received(1).SendInputAsync(ZwiftRideButton.None, 0, 0, Arg.Any<CancellationToken>());
                 _link.ClearReceivedCalls();
                 await Task.Delay(100, TestContext.Current.CancellationToken);
-                await _link.DidNotReceiveWithAnyArgs(TestContext.Current.CancellationToken).SendInputAsync(default, default, default);
+                await _link.DidNotReceiveWithAnyArgs().SendInputAsync(default, default, default, TestContext.Current.CancellationToken);
             }
             finally { await svc.StopSendLoopAsync(); }
         }
@@ -127,7 +127,7 @@ namespace GameControllerForZwift.Network.IntegrationTests
             {
                 await svc.UpdateAsync(State(brake: 1), TestContext.Current.CancellationToken);
                 await Settle();
-                await _link.DidNotReceiveWithAnyArgs(TestContext.Current.CancellationToken).SendInputAsync(default, default, default);
+                await _link.DidNotReceiveWithAnyArgs().SendInputAsync(default, default, default, TestContext.Current.CancellationToken);
             }
             finally { await svc.StopSendLoopAsync(); }
         }
