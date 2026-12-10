@@ -63,7 +63,7 @@ namespace GameControllerForZwift.Network.IntegrationTests
             svc.StartSendLoop();
             try
             {
-                await svc.UpdateAsync(State(pressed: new[] { ZwiftFunction.RideOn, ZwiftFunction.NavigateUp }));
+                await svc.UpdateAsync(State(pressed: new[] { ZwiftFunction.RideOn, ZwiftFunction.NavigateUp }), TestContext.Current.CancellationToken);
                 await Settle();
                 await _link.Received().SendInputAsync(ZwiftRideButton.Z | ZwiftRideButton.Up, 0, 0, Arg.Any<CancellationToken>());
             }
@@ -102,17 +102,17 @@ namespace GameControllerForZwift.Network.IntegrationTests
             svc.StartSendLoop();
             try
             {
-                await svc.UpdateAsync(State(steer: -1, pressed: new[] { ZwiftFunction.ShiftUp }));
+                await svc.UpdateAsync(State(steer: -1, pressed: new[] { ZwiftFunction.ShiftUp }), TestContext.Current.CancellationToken);
                 await Settle();
                 await _link.Received().SendInputAsync(ZwiftRideButton.RS1, -100, 0, Arg.Any<CancellationToken>());
                 Assert.True(_link.ReceivedCalls().Count(c => c.GetMethodInfo().Name == nameof(IZwiftRideLink.SendInputAsync)) >= 3, "should resend while active");
 
-                await svc.UpdateAsync(OutputState.Neutral);
+                await svc.UpdateAsync(OutputState.Neutral, TestContext.Current.CancellationToken);
                 await Settle();
                 await _link.Received(1).SendInputAsync(ZwiftRideButton.None, 0, 0, Arg.Any<CancellationToken>());
                 _link.ClearReceivedCalls();
-                await Task.Delay(100);
-                await _link.DidNotReceiveWithAnyArgs().SendInputAsync(default, default, default);
+                await Task.Delay(100, TestContext.Current.CancellationToken);
+                await _link.DidNotReceiveWithAnyArgs(TestContext.Current.CancellationToken).SendInputAsync(default, default, default);
             }
             finally { await svc.StopSendLoopAsync(); }
         }
@@ -125,9 +125,9 @@ namespace GameControllerForZwift.Network.IntegrationTests
             svc.StartSendLoop();
             try
             {
-                await svc.UpdateAsync(State(brake: 1));
+                await svc.UpdateAsync(State(brake: 1), TestContext.Current.CancellationToken);
                 await Settle();
-                await _link.DidNotReceiveWithAnyArgs().SendInputAsync(default, default, default);
+                await _link.DidNotReceiveWithAnyArgs(TestContext.Current.CancellationToken).SendInputAsync(default, default, default);
             }
             finally { await svc.StopSendLoopAsync(); }
         }
@@ -135,9 +135,9 @@ namespace GameControllerForZwift.Network.IntegrationTests
         [Fact]
         public async Task UpdateAsync_ForwardsBatteryOnlyOnChange()
         {
-            await _service.UpdateAsync(State(battery: 80));
-            await _service.UpdateAsync(State(battery: 80));
-            await _service.UpdateAsync(State(battery: 55));
+            await _service.UpdateAsync(State(battery: 80), TestContext.Current.CancellationToken);
+            await _service.UpdateAsync(State(battery: 80), TestContext.Current.CancellationToken);
+            await _service.UpdateAsync(State(battery: 55), TestContext.Current.CancellationToken);
             _link.Received(1).SetBatteryPercent(80);
             _link.Received(1).SetBatteryPercent(55);
         }

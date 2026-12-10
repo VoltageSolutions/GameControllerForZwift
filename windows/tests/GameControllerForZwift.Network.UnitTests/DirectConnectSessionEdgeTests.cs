@@ -24,7 +24,7 @@ public class DirectConnectSessionEdgeTests
     {
         using var pair = await LoopbackPair.CreateAsync();
         await using var session = NewSession(pair);
-        var run = session.RunAsync();
+        var run = session.RunAsync(TestContext.Current.CancellationToken);
         var reply = await RoundTripAsync(pair, Req(0x7F, 9, Array.Empty<byte>()));
         Assert.Equal(DirectConnectResponseCode.UnexpectedError, reply.ResponseCode);
         Assert.Equal(9, reply.Seq);
@@ -36,8 +36,8 @@ public class DirectConnectSessionEdgeTests
     {
         using var pair = await LoopbackPair.CreateAsync();
         await using var session = NewSession(pair);
-        var run = session.RunAsync();
-        await pair.Client.WriteAsync(Req(DirectConnectMessageId.DiscoverServices, 1, Array.Empty<byte>(), rc: 3));
+        var run = session.RunAsync(TestContext.Current.CancellationToken);
+        await pair.Client.WriteAsync(Req(DirectConnectMessageId.DiscoverServices, 1, Array.Empty<byte>(), rc: 3), TestContext.Current.CancellationToken);
         var reply = await RoundTripAsync(pair, Req(DirectConnectMessageId.DiscoverServices, 2, Array.Empty<byte>()));
         Assert.Equal(2, reply.Seq); // the first request got no answer
     }
@@ -47,7 +47,7 @@ public class DirectConnectSessionEdgeTests
     {
         using var pair = await LoopbackPair.CreateAsync();
         await using var session = NewSession(pair);
-        var run = session.RunAsync();
+        var run = session.RunAsync(TestContext.Current.CancellationToken);
         var bad = await RoundTripAsync(pair, Req(DirectConnectMessageId.DiscoverCharacteristics, 1, new byte[4]));
         Assert.Equal(DirectConnectResponseCode.UnexpectedError, bad.ResponseCode);
         var unknown = await RoundTripAsync(pair, Req(DirectConnectMessageId.DiscoverCharacteristics, 2, BleUuid.FromShort(0x1234).ToBytes()));
@@ -62,7 +62,7 @@ public class DirectConnectSessionEdgeTests
     {
         using var pair = await LoopbackPair.CreateAsync();
         await using var session = NewSession(pair);
-        var run = session.RunAsync();
+        var run = session.RunAsync(TestContext.Current.CancellationToken);
         var shortReply = await RoundTripAsync(pair, Req(id, 1, new byte[3]));
         Assert.Equal(DirectConnectResponseCode.UnexpectedError, shortReply.ResponseCode);
         var notFound = await RoundTripAsync(pair, Req(id, 2, Cat(BleUuid.FromShort(0x1234).ToBytes(), new byte[] { 1 })));
@@ -74,7 +74,7 @@ public class DirectConnectSessionEdgeTests
     {
         using var pair = await LoopbackPair.CreateAsync();
         await using var session = NewSession(pair);
-        var run = session.RunAsync();
+        var run = session.RunAsync(TestContext.Current.CancellationToken);
         // 2A29 manufacturer name: read-only. 2AD2 indoor bike data: notify only.
         var write = await RoundTripAsync(pair, Req(DirectConnectMessageId.WriteCharacteristic, 1, Cat(ZwiftRideUuids.ManufacturerName.ToBytes(), new byte[] { 1 })));
         Assert.Equal(DirectConnectResponseCode.OperationNotSupported, write.ResponseCode);
@@ -89,7 +89,7 @@ public class DirectConnectSessionEdgeTests
     {
         using var pair = await LoopbackPair.CreateAsync();
         await using var session = NewSession(pair);
-        var run = session.RunAsync();
+        var run = session.RunAsync(TestContext.Current.CancellationToken);
         var uuid = ZwiftRideUuids.SyncRx;
         var ack = await RoundTripAsync(pair, Req(DirectConnectMessageId.WriteCharacteristic, 77, Cat(uuid.ToBytes(), new byte[] { 0x99, 0x01 })));
         Assert.Equal(77, ack.Seq);
@@ -102,15 +102,15 @@ public class DirectConnectSessionEdgeTests
     {
         using var pair = await LoopbackPair.CreateAsync();
         await using var session = NewSession(pair);
-        var run = session.RunAsync();
+        var run = session.RunAsync(TestContext.Current.CancellationToken);
         var uuid = ZwiftRideUuids.IndoorBikeData;
 
-        Assert.False(await session.NotifyAsync(uuid, new byte[] { 1 }, queueIfNotSubscribed: true));
-        Assert.False(await session.NotifyAsync(uuid, new byte[] { 2 }, queueIfNotSubscribed: true));
-        Assert.False(await session.NotifyAsync(uuid, new byte[] { 3 }, queueIfNotSubscribed: false)); // dropped
+        Assert.False(await session.NotifyAsync(uuid, new byte[] { 1 }, queueIfNotSubscribed: true, TestContext.Current.CancellationToken));
+        Assert.False(await session.NotifyAsync(uuid, new byte[] { 2 }, queueIfNotSubscribed: true, TestContext.Current.CancellationToken));
+        Assert.False(await session.NotifyAsync(uuid, new byte[] { 3 }, queueIfNotSubscribed: false, TestContext.Current.CancellationToken)); // dropped
         Assert.False(session.IsSubscribed(uuid));
 
-        await pair.Client.WriteAsync(Req(DirectConnectMessageId.EnableNotifications, 5, Cat(uuid.ToBytes(), new byte[] { 1 })));
+        await pair.Client.WriteAsync(Req(DirectConnectMessageId.EnableNotifications, 5, Cat(uuid.ToBytes(), new byte[] { 1 })), TestContext.Current.CancellationToken);
         var msgs = await pair.ReadMessagesAsync(3);
 
         Assert.Equal(DirectConnectMessageId.EnableNotifications, msgs[0].MessageId);
@@ -122,7 +122,7 @@ public class DirectConnectSessionEdgeTests
         Assert.True(session.IsSubscribed(uuid));
 
         // now subscribed: immediate send
-        Assert.True(await session.NotifyAsync(uuid, new byte[] { 9 }, false));
+        Assert.True(await session.NotifyAsync(uuid, new byte[] { 9 }, false, TestContext.Current.CancellationToken));
         var live = (await pair.ReadMessagesAsync(1))[0];
         Assert.Equal(Cat(uuid.ToBytes(), new byte[] { 9 }), live.Payload);
         Assert.Equal(0, live.Seq);
@@ -133,12 +133,12 @@ public class DirectConnectSessionEdgeTests
     {
         using var pair = await LoopbackPair.CreateAsync();
         await using var session = NewSession(pair);
-        var run = session.RunAsync();
+        var run = session.RunAsync(TestContext.Current.CancellationToken);
         var uuid = ZwiftRideUuids.IndoorBikeData;
         for (int i = 0; i < 70; i++)
-            await session.NotifyAsync(uuid, new[] { (byte)i }, true);
+            await session.NotifyAsync(uuid, new[] { (byte)i }, true, TestContext.Current.CancellationToken);
 
-        await pair.Client.WriteAsync(Req(DirectConnectMessageId.EnableNotifications, 1, Cat(uuid.ToBytes(), new byte[] { 1 })));
+        await pair.Client.WriteAsync(Req(DirectConnectMessageId.EnableNotifications, 1, Cat(uuid.ToBytes(), new byte[] { 1 })), TestContext.Current.CancellationToken);
         var msgs = await pair.ReadMessagesAsync(65);
         Assert.Equal(65, msgs.Count);
         Assert.Equal(6, msgs[1].Payload[16]);   // oldest 6 dropped
@@ -150,7 +150,7 @@ public class DirectConnectSessionEdgeTests
     {
         using var pair = await LoopbackPair.CreateAsync();
         await using var session = NewSession(pair);
-        var run = session.RunAsync();
+        var run = session.RunAsync(TestContext.Current.CancellationToken);
         var uuid = ZwiftRideUuids.IndoorBikeData;
         await RoundTripAsync(pair, Req(DirectConnectMessageId.EnableNotifications, 1, Cat(uuid.ToBytes(), new byte[] { 1 })));
         Assert.True(session.IsSubscribed(uuid));
@@ -163,7 +163,7 @@ public class DirectConnectSessionEdgeTests
     {
         using var pair = await LoopbackPair.CreateAsync();
         await using var session = NewSession(pair);
-        var run = session.RunAsync();
+        var run = session.RunAsync(TestContext.Current.CancellationToken);
         await RoundTripAsync(pair, Req(DirectConnectMessageId.EnableNotifications, 1, ZwiftRideUuids.IndoorBikeData.ToBytes()));
         Assert.True(session.IsSubscribed(ZwiftRideUuids.IndoorBikeData));
     }
@@ -173,14 +173,14 @@ public class DirectConnectSessionEdgeTests
     {
         using var pair = await LoopbackPair.CreateAsync();
         await using var session = NewSession(pair);
-        var run = session.RunAsync();
+        var run = session.RunAsync(TestContext.Current.CancellationToken);
         var a = Req(DirectConnectMessageId.DiscoverServices, 1, Array.Empty<byte>());
         var b = Req(DirectConnectMessageId.DiscoverServices, 2, Array.Empty<byte>());
         var all = Cat(a, b);
         foreach (var chunk in all.Chunk(4))
         {
-            await pair.Client.WriteAsync(chunk);
-            await pair.Client.FlushAsync();
+            await pair.Client.WriteAsync(chunk, TestContext.Current.CancellationToken);
+            await pair.Client.FlushAsync(TestContext.Current.CancellationToken);
         }
         var msgs = await pair.ReadMessagesAsync(2);
         Assert.Equal(new byte[] { 1, 2 }, msgs.Select(m => m.Seq).ToArray());
@@ -191,9 +191,9 @@ public class DirectConnectSessionEdgeTests
     {
         using var pair = await LoopbackPair.CreateAsync();
         await using var session = NewSession(pair);
-        var run = session.RunAsync();
+        var run = session.RunAsync(TestContext.Current.CancellationToken);
         await pair.Client.DisposeAsync();
-        await run.WaitAsync(TimeSpan.FromSeconds(10));
+        await run.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
     }
 
     [Fact]
@@ -201,10 +201,10 @@ public class DirectConnectSessionEdgeTests
     {
         using var pair = await LoopbackPair.CreateAsync();
         var session = NewSession(pair);
-        var run = session.RunAsync();
+        var run = session.RunAsync(TestContext.Current.CancellationToken);
         await session.DisposeAsync();
         await session.DisposeAsync();
-        await run.WaitAsync(TimeSpan.FromSeconds(10));
+        await run.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
     }
 
     [Fact]
@@ -223,12 +223,12 @@ public class DirectConnectSessionEdgeTests
     {
         using var pair = await LoopbackPair.CreateAsync();
         await using var session = NewSession(pair);
-        var run = session.RunAsync();
+        var run = session.RunAsync(TestContext.Current.CancellationToken);
         var raised = new TaskCompletionSource();
         session.HandshakeCompleted += (_, _) => raised.TrySetResult();
         var rideOn = System.Text.Encoding.ASCII.GetBytes("RideOn").Concat(new byte[] { 2, 4 }).ToArray();
-        await pair.Client.WriteAsync(Req(DirectConnectMessageId.WriteCharacteristic, 1, Cat(ZwiftRideUuids.SyncRx.ToBytes(), rideOn)));
-        await raised.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await pair.Client.WriteAsync(Req(DirectConnectMessageId.WriteCharacteristic, 1, Cat(ZwiftRideUuids.SyncRx.ToBytes(), rideOn)), TestContext.Current.CancellationToken);
+        await raised.Task.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
         Assert.True(session.IsHandshakeComplete);
     }
 }
