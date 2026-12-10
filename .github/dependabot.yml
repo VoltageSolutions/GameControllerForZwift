@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       actions:
         patterns: ['*']
@@ -11,7 +11,7 @@ updates:
   - package-ecosystem: nuget
     directory: /windows
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       nuget-minor-patch:
         update-types: [minor, patch]
@@ -30,7 +30,7 @@ updates:
   - package-ecosystem: pip
     directory: /docs
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       docs:
         patterns: ['*']
