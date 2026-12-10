@@ -99,8 +99,8 @@ public class DirectConnectServerTests
     public async Task StartAndStop_BindsPort_AndIsIdempotent()
     {
         await using var server = NewServer();
-        await server.StartAsync();
-        await server.StartAsync();
+        await server.StartAsync(TestContext.Current.CancellationToken);
+        await server.StartAsync(TestContext.Current.CancellationToken);
         Assert.True(server.Port > 0);
         Assert.False(server.IsZwiftConnected);
         using var client = await Client.ConnectAsync(server);
@@ -126,7 +126,7 @@ public class DirectConnectServerTests
         try
         {
             await using var server = new DirectConnectServer(NullLogger<DirectConnectServer>.Instance, busy, TimeSpan.FromHours(1));
-            await server.StartAsync();
+            await server.StartAsync(TestContext.Current.CancellationToken);
             Assert.InRange(server.Port, busy + 1, busy + 10);
         }
         finally { blocker.Stop(); }
@@ -142,9 +142,9 @@ public class DirectConnectServerTests
     public async Task SendBeforeClientConnects_RemembersStateWithoutThrowing()
     {
         await using var server = NewServer();
-        await server.StartAsync();
-        await server.SendInputAsync(ZwiftRideButton.Up, 10, -10);
-        await server.SendKeypadFrameAsync(new byte[] { 0x23 });
+        await server.StartAsync(TestContext.Current.CancellationToken);
+        await server.SendInputAsync(ZwiftRideButton.Up, 10, -10, TestContext.Current.CancellationToken);
+        await server.SendKeypadFrameAsync(new byte[] { 0x23 }, TestContext.Current.CancellationToken);
     }
 
     [Fact]
@@ -153,7 +153,7 @@ public class DirectConnectServerTests
         await using var server = NewServer();
         var changes = new List<bool>();
         server.ConnectionChanged += (_, v) => { lock (changes) changes.Add(v); };
-        await server.StartAsync();
+        await server.StartAsync(TestContext.Current.CancellationToken);
 
         var client = await Client.ConnectAsync(server);
         await HandshakeAsync(client);
@@ -169,17 +169,17 @@ public class DirectConnectServerTests
     public async Task SendInputAsync_SendsRideKeypadFrameWithAnalogPaddles_OnAsyncOut()
     {
         await using var server = NewServer();
-        await server.StartAsync();
+        await server.StartAsync(TestContext.Current.CancellationToken);
         using var client = await Client.ConnectAsync(server);
         await HandshakeAsync(client);
         await WaitUntilAsync(() => server.IsZwiftConnected);
 
-        await server.SendInputAsync(ZwiftRideButton.A, -40, 25);
+        await server.SendInputAsync(ZwiftRideButton.A, -40, 25, TestContext.Current.CancellationToken);
         var expected = ZwiftControlProtocol.BuildRideKeyPadFrame(ZwiftRideButton.A, new RideAnalogEntry(0, -40), new RideAnalogEntry(1, 25));
         var msg = await client.ReadNotificationAsync(ZwiftRideUuids.AsyncOut, v => v.SequenceEqual(expected));
         Assert.Equal(0, msg.Seq);
 
-        await server.SendInputAsync(ZwiftRideButton.None, 0, 0);
+        await server.SendInputAsync(ZwiftRideButton.None, 0, 0, TestContext.Current.CancellationToken);
         await client.ReadNotificationAsync(ZwiftRideUuids.AsyncOut, v => v.SequenceEqual(ZwiftControlProtocol.BuildRideKeyPadFrame(ZwiftRideButton.None, new RideAnalogEntry(0, 0), new RideAnalogEntry(1, 0))));
     }
 
@@ -187,7 +187,7 @@ public class DirectConnectServerTests
     public async Task BatteryReply_FollowsSetBatteryPercent_AndDefaultsTo100()
     {
         await using var server = NewServer();
-        await server.StartAsync();
+        await server.StartAsync(TestContext.Current.CancellationToken);
         using var client = await Client.ConnectAsync(server);
         await HandshakeAsync(client);
         await WaitUntilAsync(() => server.IsZwiftConnected);
@@ -205,7 +205,7 @@ public class DirectConnectServerTests
     public async Task KeepAlive_ResendsTheCurrentKeypadFramePeriodically()
     {
         await using var server = NewServer(TimeSpan.FromMilliseconds(40));
-        await server.StartAsync();
+        await server.StartAsync(TestContext.Current.CancellationToken);
         using var client = await Client.ConnectAsync(server);
         await HandshakeAsync(client);
         await WaitUntilAsync(() => server.IsZwiftConnected);
@@ -213,7 +213,7 @@ public class DirectConnectServerTests
         var idle = ZwiftControlProtocol.BuildRideKeyPadFrame(ZwiftRideButton.None, new RideAnalogEntry(0, 0), new RideAnalogEntry(1, 0));
         await client.ReadNotificationAsync(ZwiftRideUuids.AsyncOut, v => v.SequenceEqual(idle));
 
-        await server.SendInputAsync(ZwiftRideButton.Z, 0, 0);
+        await server.SendInputAsync(ZwiftRideButton.Z, 0, 0, TestContext.Current.CancellationToken);
         var held = ZwiftControlProtocol.BuildRideKeyPadFrame(ZwiftRideButton.Z, new RideAnalogEntry(0, 0), new RideAnalogEntry(1, 0));
         await client.ReadNotificationAsync(ZwiftRideUuids.AsyncOut, v => v.SequenceEqual(held));
         await client.ReadNotificationAsync(ZwiftRideUuids.AsyncOut, v => v.SequenceEqual(held)); // the keep-alive repeats the remembered state
@@ -223,13 +223,13 @@ public class DirectConnectServerTests
     public async Task SendKeypadFrameAsync_SendsTheRawFrame()
     {
         await using var server = NewServer();
-        await server.StartAsync();
+        await server.StartAsync(TestContext.Current.CancellationToken);
         using var client = await Client.ConnectAsync(server);
         await HandshakeAsync(client);
         await WaitUntilAsync(() => server.IsZwiftConnected);
 
         var frame = ZwiftControlProtocol.BuildKeyPadFrame(ZwiftRideButton.B);
-        await server.SendKeypadFrameAsync(frame);
+        await server.SendKeypadFrameAsync(frame, TestContext.Current.CancellationToken);
         await client.ReadNotificationAsync(ZwiftRideUuids.AsyncOut, v => v.SequenceEqual(frame));
     }
 
@@ -237,7 +237,7 @@ public class DirectConnectServerTests
     public async Task SecondClient_ReplacesFirst()
     {
         await using var server = NewServer();
-        await server.StartAsync();
+        await server.StartAsync(TestContext.Current.CancellationToken);
         var first = await Client.ConnectAsync(server);
         await HandshakeAsync(first);
         await WaitUntilAsync(() => server.IsZwiftConnected);
@@ -247,7 +247,7 @@ public class DirectConnectServerTests
         await Assert.ThrowsAnyAsync<Exception>(() => first.ReadUntilAsync(_ => false));
         first.Dispose();
 
-        await server.SendInputAsync(ZwiftRideButton.Left, 0, 0);
+        await server.SendInputAsync(ZwiftRideButton.Left, 0, 0, TestContext.Current.CancellationToken);
         await second.ReadNotificationAsync(ZwiftRideUuids.AsyncOut, v => v.Length > 0 && v[0] == 0x23);
         Assert.True(server.IsZwiftConnected);
     }
