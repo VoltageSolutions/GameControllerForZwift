@@ -1,7 +1,7 @@
 # Troubleshooting
 
 !!! tldr "TL;DR"
-    If Zwift cannot see Voltage Gamepad, check that the app is running, that both devices share the same local network, and that Windows Firewall allows the app on private networks. For anything else, share the log file from the `logs` folder next to `GameControllerForZwift.exe`.
+    If Zwift cannot see Voltage Gamepad, check that the app is running, that both devices share the same local network, and that Windows Firewall allows the app on private networks. For anything else, share the newest log file. **Help and feedback** opens the folder for you.
 
 Most problems come down to Zwift not being able to see the app on the network. Work through the checks below in order.
 
@@ -33,13 +33,13 @@ When the app closes normally, it tells the network that Voltage Gamepad is leavi
 
 ## Find and share the log file
 
-The app writes a log file every time it starts. It is in the `logs` folder next to `GameControllerForZwift.exe`:
+The app writes a log file every time it starts. It is in the `logs` folder of the app's data folder, whether you installed the app or unpacked a zip:
 
 ```text
-<folder where you unpacked the app>\logs\app-yyyyMMdd-HHmmss.log
+%LOCALAPPDATA%\GameControllerForZwift\logs\app-yyyyMMdd-HHmmss.log
 ```
 
-I can open that folder from **Settings**: I click the **...** menu, then **Settings**, then **Open the log folder**.
+I can open that folder from **Help and feedback**: I click the **...** menu, then **Help and feedback**, then **Open log folder**.
 
 The file name holds the date and time the app started, for example `app-20260314-183005.log`. The newest file is the one you want.
 
