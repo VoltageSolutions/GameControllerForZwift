@@ -121,7 +121,11 @@ namespace GameControllerForZwift.UI.WPF
                 WindowState = WindowState.Normal;
             }
 
-            Show();
+            if (!IsVisible)
+            {
+                Show();
+            }
+
             Activate();
         }
 
