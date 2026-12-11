@@ -110,6 +110,21 @@ namespace GameControllerForZwift.UI.WPF
             OverlayHost.Children.Remove(overlay);
         }
 
+        /// <summary>
+        /// Shows the window in front of other windows, restoring it when it is minimized. A second start of the app
+        /// calls this (INST-041).
+        /// </summary>
+        public void BringBack()
+        {
+            if (WindowState == WindowState.Minimized)
+            {
+                WindowState = WindowState.Normal;
+            }
+
+            Show();
+            Activate();
+        }
+
         private void MinimizeWindow(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
 
         private void MaximizeWindow(object sender, RoutedEventArgs e) =>

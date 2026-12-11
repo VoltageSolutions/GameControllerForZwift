@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using GameControllerForZwift.Core.Configurations;
 using GameControllerForZwift.UI.WPF.Dialogs;
 using GameControllerForZwift.UI.WPF.Localization;
 using GameControllerForZwift.UI.WPF.Navigation;
@@ -25,7 +26,7 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
             ArgumentNullException.ThrowIfNull(navigationService);
             _dialogs = dialogService;
             _navigation = navigationService;
-            _logsFolder = logsFolder ?? Path.Join(AppContext.BaseDirectory, "logs");
+            _logsFolder = logsFolder ?? AppDataPaths.LogsFolder;
 
             Problems =
             [
