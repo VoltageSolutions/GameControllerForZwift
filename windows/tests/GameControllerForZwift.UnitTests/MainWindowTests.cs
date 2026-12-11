@@ -120,6 +120,21 @@ namespace GameControllerForZwift.UnitTests
             });
         }
 
+        [Fact]
+        public void INST041_BringBack_ShowsAHiddenWindow()
+        {
+            WithWindow((_, window) =>
+            {
+                window.Hide();
+                Pump(window);
+
+                window.BringBack();
+                Pump(window);
+
+                Assert.True(window.IsVisible);
+            });
+        }
+
         private static T Find<T>(MainWindow window, string name) where T : class => Assert.IsAssignableFrom<T>(window.FindName(name));
 
         private static object? ShownContent(MainWindow window) => Find<ContentControl>(window, "RootContent").Content;
