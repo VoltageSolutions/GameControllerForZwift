@@ -71,6 +71,14 @@ jobs:
           ./.github/scripts/check-publish.ps1 -Path artifacts/fd -RequireSdl2
           ./.github/scripts/check-publish.ps1 -Path artifacts/standalone
 
+      # The installer goes in first, so the Package step lists it with the zips in SHA256SUMS.txt
+      # (docs/spec/features/installer.md, INST-001).
+      - name: Installer
+        if: steps.v.outputs.skip != 'true'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: ./.github/scripts/installer.ps1 -Install -InputDir artifacts/standalone -OutDir release -Version $env:VERSION
+
       - name: Package
         if: steps.v.outputs.skip != 'true'
         env:
@@ -82,7 +90,7 @@ jobs:
             Compress-Archive -DestinationPath "release/GameControllerForZwift-$env:VERSION-win-x64.zip"
           Get-ChildItem artifacts/standalone -File | Where-Object Extension -ne '.pdb' |
             Compress-Archive -DestinationPath "release/GameControllerForZwift-$env:VERSION-win-x64-standalone.zip"
-          Get-ChildItem release/*.zip | ForEach-Object {
+          Get-ChildItem release/*.zip, release/*-setup.exe | Sort-Object Name | ForEach-Object {
             "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
           } | Out-File -FilePath release/SHA256SUMS.txt -Encoding ascii
           Get-Content release/SHA256SUMS.txt
@@ -114,13 +122,15 @@ jobs:
 
       - name: Create release
         run: |
-          notes="Two packages for Windows x64:
+          notes="Downloads for Windows x64. Windows on Arm runs them through x64 emulation.
 
-          - GameControllerForZwift-${VERSION}-win-x64.zip: framework-dependent, requires the .NET 10 Desktop Runtime.
-          - GameControllerForZwift-${VERSION}-win-x64-standalone.zip: self-contained, no runtime install needed (larger download).
+          - GameControllerForZwift-${VERSION}-win-x64-setup.exe: the installer, recommended. It installs for the current user with no administrator prompt and needs no runtime. It is not signed yet, so Windows SmartScreen may ask before it starts.
+          - GameControllerForZwift-${VERSION}-win-x64-standalone.zip: portable and self-contained, no runtime install needed.
+          - GameControllerForZwift-${VERSION}-win-x64.zip: portable and framework-dependent, requires the .NET 10 Desktop Runtime.
 
           Verify downloads with SHA256SUMS.txt."
           gh release create "v${VERSION}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "v${VERSION}" --notes "$notes" \
+            "release/GameControllerForZwift-${VERSION}-win-x64-setup.exe" \
             "release/GameControllerForZwift-${VERSION}-win-x64.zip" \
             "release/GameControllerForZwift-${VERSION}-win-x64-standalone.zip" \
             release/SHA256SUMS.txt

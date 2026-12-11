@@ -115,14 +115,25 @@ The `Lint` job in Windows CI runs this check on `Core`, `Network`, `Gamepad`, th
 
 The `ARM smoke test` job in Windows CI runs the x64 builds from the `Build` job (framework-dependent and standalone) on a `windows-11-arm` runner. `.github/scripts/smoke-test-app.ps1` starts the app under x64 emulation and checks that its log shows SDL2 initialized and devices enumerated. The `Build` job also uploads both builds as the `app-win-x64` and `app-win-x64-standalone` artifacts (kept for 14 days), so you can copy them to a real ARM device.
 
+## Installer
+
+The installer is built with [Inno Setup](https://jrsoftware.org/isinfo.php) 7 from `windows/installer/GameControllerForZwift.iss` (see the [installer spec](../spec/features/installer.md)). `.github/scripts/installer.ps1` builds it from a standalone publish folder. `-Install` installs the pinned Inno Setup version for the current user when it is missing, after it checks the download's signature.
+
+```powershell
+dotnet publish windows/src/Presentation/GameControllerForZwift/GameControllerForZwift.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/standalone
+pwsh .github/scripts/installer.ps1 -InputDir artifacts/standalone -Install
+```
+
+The setup file lands in `artifacts/installer`. The `Installer` job in Windows CI builds it for every pull request, uploads it as an artifact for 30 days, and runs `windows/tests/installer/installer-smoke.ps1`. That test installs, upgrades over the running app, starts the app minimized, starts it a second time, and uninstalls, then reports each check as **Installer Test Results**. It writes to your real data folder and registry, so on your own PC it refuses to run unless you pass `-Force`, and only when `%LOCALAPPDATA%\GameControllerForZwift` does not exist yet.
+
 ## Workflows
 
 The GitHub Actions workflows live in `.github/workflows/`.
 
 | Workflow | File | When it runs | What it does |
 |---|---|---|---|
-| Windows CI | `windows-ci.yml` | Every pull request | Builds and publishes the app, runs the unit, integration and UI tests, runs the string and accessibility checks as their own check, checks formatting, the version, CodeQL and vulnerable packages, and uploads coverage. |
-| Windows CD | `windows-cd.yml` | Push to `main` (not for docs-only changes) | Publishes both zips, creates the GitHub release and opens the next release branch. |
+| Windows CI | `windows-ci.yml` | Every pull request | Builds and publishes the app, builds and tests the installer, runs the unit, integration and UI tests, runs the string and accessibility checks as their own check, checks formatting, the version, CodeQL and vulnerable packages, and uploads coverage. |
+| Windows CD | `windows-cd.yml` | Push to `main` (not for docs-only changes) | Publishes the installer and both zips, creates the GitHub release and opens the next release branch. |
 | Windows CodeQL and Coverage | `windows-codeql-and-coverage.yml` | Push to `main` (not for docs-only changes) | Refreshes the CodeQL alerts and Codecov coverage that pull requests compare against. |
 | Docs CI | `docs-ci.yml` | Pull requests that change the docs | Builds the docs site with `--strict`. |
 | Docs CD | `docs-cd.yml` | Push to `main` that changes the docs | Builds and deploys the docs site to GitHub Pages. |

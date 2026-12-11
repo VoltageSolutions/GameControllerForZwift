@@ -89,6 +89,52 @@ namespace GameControllerForZwift.UnitTests
             }
         }
 
+        [Fact]
+        public void INST041_BringBack_RestoresAMinimizedWindow()
+        {
+            WithWindow((_, window) =>
+            {
+                window.WindowState = WindowState.Minimized;
+                Pump(window);
+
+                window.BringBack();
+                Pump(window);
+
+                Assert.Equal(WindowState.Normal, window.WindowState);
+                Assert.True(window.IsVisible);
+            });
+        }
+
+        [Fact]
+        public void INST041_BringBack_KeepsAMaximizedWindowMaximized()
+        {
+            WithWindow((_, window) =>
+            {
+                window.WindowState = WindowState.Maximized;
+                Pump(window);
+
+                window.BringBack();
+                Pump(window);
+
+                Assert.Equal(WindowState.Maximized, window.WindowState);
+            });
+        }
+
+        [Fact]
+        public void INST041_BringBack_ShowsAHiddenWindow()
+        {
+            WithWindow((_, window) =>
+            {
+                window.Hide();
+                Pump(window);
+
+                window.BringBack();
+                Pump(window);
+
+                Assert.True(window.IsVisible);
+            });
+        }
+
         private static T Find<T>(MainWindow window, string name) where T : class => Assert.IsAssignableFrom<T>(window.FindName(name));
 
         private static object? ShownContent(MainWindow window) => Find<ContentControl>(window, "RootContent").Content;

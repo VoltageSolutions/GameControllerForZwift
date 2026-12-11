@@ -5,6 +5,7 @@ on:
     paths:
       - 'windows/**'
       - '.github/workflows/windows-ci.yml'
+      - '.github/scripts/**'
 
 concurrency:
   group: windows-ci-${{ github.ref }}
@@ -212,6 +213,64 @@ jobs:
       - name: Smoke test (framework-dependent, x64 under emulation)
         shell: pwsh
         run: ./.github/scripts/smoke-test-app.ps1 -ExePath artifacts/fd/GameControllerForZwift.exe -TimeoutSeconds 60 -Label framework-dependent
+
+  # The Inno Setup installer built from the standalone publish output, then installed, upgraded over a running app,
+  # and uninstalled (windows/tests/installer, docs/spec/features/installer.md). A preview, not a release: unsigned,
+  # labeled <version>-pr<number>-<short sha>, and the artifact expires after 30 days.
+  installer:
+    name: Installer
+    runs-on: windows-latest
+    needs: [build]
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      checks: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: app-win-x64-standalone
+          path: artifacts/standalone
+
+      - name: Build the installer
+        id: build
+        shell: pwsh
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: ./.github/scripts/installer.ps1 -Install -InputDir artifacts/standalone -OutDir artifacts/installer -PullRequest $env:PR -Sha $env:SHA
+
+      - name: Upload the installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.build.outputs.name }}
+          path: artifacts/installer/${{ steps.build.outputs.name }}.exe
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Install, upgrade, and uninstall
+        shell: pwsh
+        run: ./windows/tests/installer/installer-smoke.ps1 -InstallerPath artifacts/installer/${{ steps.build.outputs.name }}.exe -JUnitPath TestResults-Installer/installer.xml
+
+      - name: Installer Test Results
+        if: ${{ !cancelled() }}
+        uses: EnricoMi/publish-unit-test-result-action/windows@v2
+        with:
+          check_name: Installer Test Results
+          junit_files: TestResults-Installer/*.xml
+          comment_mode: 'off'
+          check_run: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+          job_summary: 'true'
+          github_retries: '10'
+
+      - name: Upload installer test results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-installer
+          path: TestResults-Installer
+          if-no-files-found: warn
 
   tests:
     name: Run tests
