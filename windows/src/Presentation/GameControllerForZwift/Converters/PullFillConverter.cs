@@ -18,8 +18,9 @@ namespace GameControllerForZwift.UI.WPF.Converters
             if (values is null || values.Length < 2 || values[0] is not double ratio || values[1] is not double width || double.IsNaN(width))
                 return DependencyProperty.UnsetValue;
 
+            double height = values.Length > 2 && values[2] is double measured && !double.IsNaN(measured) ? measured : ChipHeight;
             double filled = Math.Max(0, width) * Math.Clamp(ratio, 0.0, 1.0);
-            return new RectangleGeometry(new Rect(0, 0, filled, ChipHeight));
+            return new RectangleGeometry(new Rect(0, 0, filled, Math.Max(0, height)));
         }
 
         public object[] ConvertBack(object? value, Type[] targetTypes, object? parameter, CultureInfo culture) =>
