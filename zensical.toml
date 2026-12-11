@@ -22,6 +22,7 @@ nav = [
     "how-it-works/zwift-protocol.md",
     "how-it-works/button-reference.md",
     "how-it-works/additional-learnings.md",
+    "how-it-works/start-at-sign-in.md",
     "how-it-works/glossary.md",
     "how-it-works/credits.md",
   ] },
@@ -37,6 +38,7 @@ nav = [
     { "Features" = [
       "spec/features/saved-configurations.md",
       "spec/features/controller-detection.md",
+      "spec/features/installer.md",
     ] },
     { "UX" = [
       "spec/ux/index.md",

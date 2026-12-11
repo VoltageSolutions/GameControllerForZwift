@@ -14,6 +14,7 @@ Game Controller for Zwift is a Windows WPF app (.NET 10) that turns a game contr
 | `GameControllerForZwift` | `windows/src/Presentation/` | The WPF app: pages, view models, dialogs, dependency injection. |
 | Tests | `windows/tests/` | Unit, integration and UI tests (xUnit, NSubstitute). |
 | `ZwiftLanProbe` | `windows/tools/ZwiftLanProbe/` | Console tool that runs the network side on its own. |
+| Installer | `windows/installer/` | Inno Setup script and its helper. Built by `.github/scripts/installer.ps1`, tested by `windows/tests/installer/installer-smoke.ps1`. |
 
 ## Build, test and format
 
