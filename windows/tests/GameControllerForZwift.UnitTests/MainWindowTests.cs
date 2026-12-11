@@ -34,17 +34,24 @@ namespace GameControllerForZwift.UnitTests
             services.AddSingleton(dataIntegrator);
             services.AddSingleton(profileService);
             services.AddSingleton(Substitute.For<IConfigurationStore>());
-            services.AddSingleton(Substitute.For<IAppSettingsStore>());
+            var settings = Substitute.For<IAppSettingsStore>();
+            settings.GetRideStats().Returns(GameControllerForZwift.Core.Rides.RideStats.None);
+            services.AddSingleton(settings);
             services.AddSingleton(Substitute.For<IDialogService>());
             services.AddSingleton<ControllerModelMatcher>();
             services.AddSingleton<INavigationService, NavigationService>();
+            services.AddSingleton<UI.WPF.Theme.LayoutService>();
             services.AddSingleton<ZwiftStatus>();
             services.AddSingleton<MainWindowViewModel>();
             services.AddSingleton<RideViewModel>();
             services.AddSingleton<ControllerSetupViewModel>();
             services.AddSingleton<ConnectionsViewModel>();
-            services.AddSingleton(new AboutPageViewModel("# Acknowledgements"));
+            services.AddSingleton<CreditsViewModel>();
+            services.AddSingleton(new CreditsListViewModel("# Credits", Substitute.For<IDialogService>()));
+            services.AddSingleton(new LicenseViewModel("# License", Substitute.For<IDialogService>()));
+            services.AddSingleton<SupportViewModel>();
             services.AddSingleton<SettingsViewModel>();
+            services.AddSingleton<HelpViewModel>();
             services.AddSingleton<StyleGalleryViewModel>();
             services.AddTransient<MainWindow>();
             return services.BuildServiceProvider();
@@ -103,13 +110,13 @@ namespace GameControllerForZwift.UnitTests
             });
 
         [Fact]
-        public void Start_ShowsTheButtonsTabWithEmptyHistory()
+        public void Start_ShowsTheRideTabWithEmptyHistory()
         {
             WithWindow((provider, window) =>
             {
-                var page = Assert.IsType<ControllerSetupPage>(ShownContent(window));
-                Assert.Same(provider.GetRequiredService<ControllerSetupViewModel>(), page.DataContext);
-                Assert.Equal(ShellTab.Buttons, window.ViewModel.SelectedTab!.Tab);
+                var page = Assert.IsType<RidePage>(ShownContent(window));
+                Assert.Same(provider.GetRequiredService<RideViewModel>(), page.DataContext);
+                Assert.Equal(ShellTab.Ride, window.ViewModel.SelectedTab!.Tab);
                 Assert.Same(window.ViewModel.SelectedTab, Find<UI.WPF.Controls.NavTabList>(window, "SidebarTabs").SelectedItem);
                 Assert.False(window.ViewModel.CanGoBack);
                 Assert.Equal(Visibility.Collapsed, Find<Button>(window, "BackButton").Visibility);
@@ -161,7 +168,7 @@ namespace GameControllerForZwift.UnitTests
                 window.ViewModel.SelectTab(ShellTab.Connections);
                 window.ViewModel.OpenCreditsCommand.Execute(null);
                 Pump(window);
-                Assert.IsType<AboutPage>(ShownContent(window));
+                Assert.IsType<CreditsPage>(ShownContent(window));
 
                 Click(Find<Button>(window, "BackButton"));
                 Pump(window);
@@ -214,8 +221,8 @@ namespace GameControllerForZwift.UnitTests
                     .GetField("_views", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!
                     .GetValue(viewCache)!;
 
-                Assert.Equal(5, views.Count);
-                Assert.True(((FrameworkElement)views[typeof(AboutPageViewModel)]!).IsMeasureValid);
+                Assert.Equal(6, views.Count);
+                Assert.True(((FrameworkElement)views[typeof(CreditsViewModel)]!).IsMeasureValid);
                 Assert.Null(((FrameworkElement)views[typeof(SettingsViewModel)]!).Parent);
             });
         }
@@ -259,10 +266,52 @@ namespace GameControllerForZwift.UnitTests
         [Fact]
         public void BottomBar_KeepsTheContentAboveTheBar()
         {
+            WithWindow((provider, window) =>
+            {
+                // UX-S-005: the bottom bar is the phone size class. The page keeps the content above the bar, not the shell.
+                Assert.Equal(UI.WPF.Theme.SizeClass.Phone, provider.GetRequiredService<UI.WPF.Theme.LayoutService>().Current);
+                Assert.Equal(88.0, (double)Application.Current.Resources["Layout.NavClearance"]);
+                Assert.Equal(default, Find<Grid>(window, "ContentArea").Margin);
+            }, 500);
+        }
+
+        [Fact]
+        public void UXN013_TheMenuLayerAndTheOverlayLayerSitAboveTheNavigationAndTheMoreButton()
+        {
             WithWindow((_, window) =>
             {
-                Assert.Equal(88, Find<Grid>(window, "ContentArea").Margin.Bottom);
-            }, 500);
+                int overlay = Panel.GetZIndex(Find<Grid>(window, "OverlayHost"));
+                int menu = Panel.GetZIndex(Find<Grid>(window, "MoreMenuLayer"));
+
+                Assert.True(menu > Panel.GetZIndex(Find<Border>(window, "NavBottomBar")));
+                Assert.True(menu > Panel.GetZIndex(Find<UI.WPF.Controls.MoreMenuButton>(window, "MoreButton")));
+                Assert.True(overlay > menu);
+            });
+        }
+
+        [Fact]
+        public void UXN013_TheFunctionPickerSheetCoversTheNavigationWhileItIsOpen()
+        {
+            WithWindow((provider, window) =>
+            {
+                window.ViewModel.SelectTab(ShellTab.Buttons);
+                Pump(window);
+                var host = Find<Grid>(window, "OverlayHost");
+                var setup = provider.GetRequiredService<ControllerSetupViewModel>();
+                Assert.Empty(host.Children);
+
+                setup.SelectRowCommand.Execute(setup.Rows[0]);
+                Pump(window);
+
+                var sheet = Assert.IsType<Grid>(Assert.Single(host.Children));
+                Assert.Equal("FunctionOverlay", sheet.Name);
+                Assert.Same(setup, sheet.DataContext);
+
+                setup.FunctionPicker.Close();
+                Pump(window);
+
+                Assert.Empty(host.Children);
+            });
         }
 
         [Fact]
@@ -288,7 +337,7 @@ namespace GameControllerForZwift.UnitTests
                 PressKey(window, Key.Escape);
 
                 Assert.False(window.ViewModel.IsMoreMenuOpen);
-                Assert.IsType<ControllerSetupPage>(ShownContent(window));
+                Assert.IsType<RidePage>(ShownContent(window));
             });
         }
 
@@ -310,19 +359,19 @@ namespace GameControllerForZwift.UnitTests
         }
 
         [Fact]
-        public void UXN008_MenuListsItsItemsInOrderAndDisablesTheOnesWithoutAScreen()
+        public void UXN008_MenuListsItsItemsInOrderAndEveryItemHasAScreen()
         {
             WithWindow((_, window) =>
             {
-                var items = Find<StackPanel>(window, "MoreMenu").Children.OfType<Button>().Take(4).ToList();
+                var items = Find<Panel>(window, "MoreMenu").Children.OfType<Button>().Take(4).ToList();
 
                 Assert.Equal(
                     MenuIds,
                     items.Select(b => System.Windows.Automation.AutomationProperties.GetAutomationId(b)));
                 Assert.True(Find<Button>(window, "MenuSettingsItem").IsEnabled);
                 Assert.True(Find<Button>(window, "MenuCreditsItem").IsEnabled);
-                Assert.False(Find<Button>(window, "MenuHelpItem").IsEnabled);
-                Assert.False(Find<Button>(window, "MenuSupportItem").IsEnabled);
+                Assert.True(Find<Button>(window, "MenuHelpItem").IsEnabled);
+                Assert.True(Find<Button>(window, "MenuSupportItem").IsEnabled);
             });
         }
 
@@ -406,7 +455,7 @@ namespace GameControllerForZwift.UnitTests
                 window.RaiseEvent(args);
 
                 Assert.True(args.Handled);
-                Assert.IsType<ControllerSetupViewModel>(window.ViewModel.CurrentViewModel);
+                Assert.IsType<RideViewModel>(window.ViewModel.CurrentViewModel);
             });
         }
 
@@ -420,7 +469,7 @@ namespace GameControllerForZwift.UnitTests
                 window.RaiseEvent(args);
 
                 Assert.False(args.Handled);
-                Assert.IsType<ControllerSetupViewModel>(window.ViewModel.CurrentViewModel);
+                Assert.IsType<RideViewModel>(window.ViewModel.CurrentViewModel);
             });
         }
 

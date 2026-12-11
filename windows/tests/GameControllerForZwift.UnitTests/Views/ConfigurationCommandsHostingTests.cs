@@ -1,4 +1,4 @@
-﻿using GameControllerForZwift.Core;
+using GameControllerForZwift.Core;
 using GameControllerForZwift.Core.Configurations;
 using GameControllerForZwift.Core.Controller;
 using GameControllerForZwift.Core.Mapping;
@@ -48,7 +48,10 @@ namespace GameControllerForZwift.UI.WPF.Tests.Views
             services.AddSingleton<RideViewModel>();
             services.AddSingleton<ConnectionsViewModel>();
             services.AddSingleton<ControllerSetupViewModel>();
-            services.AddSingleton(new AboutPageViewModel("# Acknowledgements"));
+            services.AddSingleton<CreditsViewModel>();
+            services.AddSingleton(new CreditsListViewModel("# Credits", Substitute.For<IDialogService>()));
+            services.AddSingleton(new LicenseViewModel("# License", Substitute.For<IDialogService>()));
+            services.AddSingleton<SupportViewModel>();
             services.AddSingleton<SettingsViewModel>();
             services.AddTransient<MainWindow>();
             return services.BuildServiceProvider();
@@ -256,7 +259,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Views
                     window.ViewModel.OpenSettingsCommand.Execute(null);
                     Pump(window);
                     var page = Assert.IsType<SettingsPage>(((ContentControl)window.FindName("RootContent")).Content);
-                    var deleteAll = Element<Button>(page, "DeleteAllConfigurationsButton");
+                    var deleteAll = Element<UI.WPF.Controls.ActionRow>(page, "DeleteAllButton");
                     Assert.Same(provider.GetRequiredService<SettingsViewModel>().DeleteAllConfigurationsCommand, deleteAll.Command);
 
                     _context.Dialogs.ConfirmAnswers.Enqueue(true);
@@ -286,7 +289,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Views
                     ControllerSetupPage page = ShowControllerSetup(window);
                     var placeholder = Element<Border>(page, "NoControllerCard");
                     Assert.Equal(Visibility.Visible, placeholder.Visibility);
-                    Assert.Equal(Visibility.Collapsed, Element<StackPanel>(page, "ControllerContent").Visibility);
+                    Assert.Equal(Visibility.Collapsed, Element<UI.WPF.Controls.Stack>(page, "ControllerContent").Visibility);
                     Assert.Null(page.FindName("RefreshListButton"));
 
                     var controller = Controller(Xbox);
@@ -295,7 +298,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Views
                     Pump(window);
 
                     Assert.Equal(Visibility.Collapsed, placeholder.Visibility);
-                    Assert.Equal(Visibility.Visible, Element<StackPanel>(page, "ControllerContent").Visibility);
+                    Assert.Equal(Visibility.Visible, Element<UI.WPF.Controls.Stack>(page, "ControllerContent").Visibility);
                     Assert.Same(controller, viewModel.SelectedController);
                 }
                 finally
