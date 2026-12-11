@@ -37,7 +37,7 @@ namespace GameControllerForZwift.UnitTests.Startup
 
             Assert.Null(SingleInstance.TryClaim(name));
 
-            Assert.True(activated.Wait(TimeSpan.FromSeconds(5)));
+            Assert.True(activated.Wait(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken));
         }
 
         [Fact]
@@ -58,7 +58,7 @@ namespace GameControllerForZwift.UnitTests.Startup
             SpinWait.SpinUntil(() => Volatile.Read(ref count) == 1, TimeSpan.FromSeconds(5));
             Assert.Null(SingleInstance.TryClaim(name));
 
-            Assert.True(twice.Wait(TimeSpan.FromSeconds(5)));
+            Assert.True(twice.Wait(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken));
         }
 
         [Fact]
