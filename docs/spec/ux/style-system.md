@@ -1,13 +1,13 @@
 ---
 id: SPEC-UX-STY
 title: Style system
-last-updated: 2026-11-22
+last-updated: 2026-12-11
 ---
 
 # Style system
 
 !!! tldr "TL;DR"
-    Every app has a style system in its own language, in four layers: tokens, size classes, components, and screens. A screen only composes components and tokens, and it never sets a raw size, spacing, radius, font size, font weight, or color. A change to the style system reaches every screen with no page edits, and two tests per platform catch drift: spec to tokens, and screens to style system.
+    Every app has a style system in its own language, in four layers: tokens, size classes, components, and screens. A screen only composes components and tokens. Raw sizes, spacing, radii, font sizes, font weights, and colors live only in token files, so neither a screen nor a component sets one. A change to the style system reaches every screen with no page edits, and tests on each platform catch drift: spec to tokens, and screens and components to style system.
 
 In the rules, "must", "should", and "may" have the meaning given in [how to read a spec](../index.md).
 
@@ -59,6 +59,10 @@ Each component maps to a rule in the [visual system](visual-system.md) and to a 
 | StatusDot | An 8 px dot in `ok` or `err`. | UX-V-055, UX-V-056 |
 | Stat | A number over a label. | UX-V-013 |
 | Segmented | A choice among a few labeled options. | UX-V-048 |
+| MappingRow | A row that shows an input, what it does, and whether it changed. | UX-V-045, UX-V-046 |
+| PickerItem | An item of a picker list. | UX-V-020 |
+| Sheet | A panel on the edge of the window over a scrim. | UX-V-022 |
+| Dialog | A window with a body and a footer of buttons. | UX-V-032 |
 | Buttons | Primary, standard, secondary, and icon buttons. | UX-V-026 to UX-V-033 |
 | Fields and choices | Dropdowns, text boxes, checkboxes, switches, and radio buttons. | UX-V-039 to UX-V-043 |
 | AdaptiveColumns | One column on a narrow window and two on a wide one. | UX-V-049 |
@@ -79,12 +83,23 @@ Each component maps to a rule in the [visual system](visual-system.md) and to a 
 | A screen may use a value that is not a style decision, such as `0`, `Auto`, a star size in a grid, a binding, or a token reference. | UX-S-013 |
 | An exception must live in an allowlist, and every entry must carry a reason. | UX-S-014 |
 
+## No raw values in components
+
+| Rule | ID |
+|---|---|
+| Raw style values must live only in token files. Every platform must list its token files, as the Windows list below does. | UX-S-017 |
+| A component must hold no raw value, in markup or in code. The same test and the same allowlist cover components and screens, and UX-S-013 and UX-S-014 apply to components too. | UX-S-018 |
+| A style file must not be named for a screen, and must not serve only one screen. A part that one screen needs must be a named component that is built from tokens. | UX-S-019 |
+| Art, such as the controller drawings and the wordmark, follows its own spec. Its colors, the size it is shown at, and the surface around it must be tokens. | UX-S-020 |
+
+The geometry and stroke weights of the art are part of the drawing, as the [controller graphics style](controller-graphics-style.md) says. They are not style values.
+
 ## Drift tests
 
 | Rule | ID |
 |---|---|
 | Every platform must have a test that compares the values in the spec tables with the platform's tokens, and a failure must name the spec rule, the token, and both values. | UX-S-015 |
-| Every platform must have a test that parses the screen files and fails on a raw value, and a failure must name the file, the line, the attribute, and the value. | UX-S-016 |
+| Every platform must have a test that parses the screen and component files and fails on a raw value, and a failure must name the file, the line, the attribute, and the value. | UX-S-016 |
 
 ## Windows
 
@@ -93,7 +108,9 @@ The tokens and components live in the WPF app under `windows/src/Presentation/Ga
 | Layer | Item | File | Key or type |
 |---|---|---|---|
 | Tokens | Color | `Resources/Theme/Tokens.Dark.xaml`, `Tokens.Light.xaml` | `Color.<token>`, `Brush.<token>` |
-| Tokens | Spacing scale | `Resources/Space.xaml` | `Space.4` to `Space.48` |
+| Tokens | Spacing scale | `Resources/Space.xaml` | `Space.4` to `Space.48`, `Gap.*` |
+| Tokens | Component sizes, insets, and radii | `Resources/Space.xaml` | `Size.*`, `Inset.*`, `Radius.*`, `Border.*`, `Stroke.*`, `Scale.*`, `Offset.*` |
+| Tokens | Fixed type sizes and weights | `Resources/Space.xaml` | `Type.*` |
 | Tokens | Radius | `Resources/Space.xaml`, `Converters/PillRadiusConverter.cs` | `Radius.Row`, `Radius.Card`, `Radius.Panel`, and `PillRadius` (half the height of a pill) |
 | Tokens | Elevation | `Resources/Theme/Tokens.Light.xaml` | `Effect.shadow` |
 | Tokens | Type roles | `Resources/Typography.xaml` | `Text.*` |
@@ -104,24 +121,37 @@ The tokens and components live in the WPF app under `windows/src/Presentation/Ga
 | Components | Section | `Controls/Section.cs` | `Section` |
 | Components | Card | `Controls/Card.cs`, `Resources/Surfaces.xaml` | `Card`, `Surface.Card` |
 | Components | ActionRow | `Controls/ActionRow.cs`, `Resources/Controls.xaml` | `ActionRow`, `ActionRow.Danger` |
-| Components | Chip | `Resources/Surfaces.xaml` | `Surface.Chip`, `Chip.Key` |
+| Components | Chip | `Resources/Surfaces.xaml`, `Resources/Components.xaml` | `Surface.Chip`, `Chip.Key`, `Chip.Live` |
 | Components | StatusChip | `Controls/StatusChip.cs`, `Resources/Components.xaml` | `StatusChip` |
 | Components | StatusDot | `Controls/StatusDot.cs`, `Resources/Components.xaml` | `StatusDot` |
 | Components | Stat | `Controls/Stat.cs`, `Resources/Components.xaml` | `Stat` |
-| Components | Segmented | `Resources/Controls.xaml` | `Segmented` |
-| Components | Buttons | `Resources/Controls.xaml` | `Button.Primary`, `Button.Standard`, `Button.Secondary`, `Button.Icon` |
+| Components | Segmented | `Resources/Controls.xaml` | `Segmented`, `Segmented.Track`, `Segmented.Tab` |
+| Components | MappingRow | `Resources/Components.xaml` | `MappingRow` |
+| Components | PickerItem | `Resources/Controls.xaml` | `PickerItem` |
+| Components | Sheet | `Resources/Components.xaml` | `Sheet.Panel` |
+| Components | Dialog | `Resources/Components.xaml` | `Dialog.*` |
+| Components | Buttons | `Resources/Controls.xaml` | `Button.Primary`, `Button.Standard`, `Button.Secondary`, `Button.Icon`, `Button.AccentWhenEnabled` |
 | Components | Fields and choices | `Resources/Controls.xaml` | Implicit styles, `Switch` |
 | Components | AdaptiveColumns | `Controls/AdaptiveColumns.cs` | `AdaptiveColumns` |
 | Components | Icon | `Resources/Icons.xaml`, `Resources/Controls.xaml` | `Icon.*`, `IconStroke` |
 | Screens | Shell and pages | `MainWindow.xaml`, `Views/`, `Dialogs/` | none |
 
-On Windows a screen refers to a token or a component by key and never writes a number.
+On Windows a screen or a component refers to a token by key and never writes a number. Components use `DynamicResource`, so a token that a window or a test overrides reaches them.
+
+The token files on Windows are:
+
+- `Resources/Theme/Tokens.Dark.xaml` and `Tokens.Light.xaml`: colors and effects.
+- `Resources/Space.xaml`: the spacing scale, radii, fixed sizes, insets, and type sizes and weights.
+- `Resources/Layout.Phone.xaml`, `Layout.Tablet.xaml`, and `Layout.Desktop.xaml`: the values that vary by size class.
+
+The art files on Windows are `ControllerDiagramView`, `ControllerSvgLoader`, and `VoltageWordmark` in `Controls/`.
 
 ### Tests on Windows
 
 | Test | What it checks | Rules |
 |---|---|---|
 | `TokenSpecTests` | The color tables in the visual system equal the color tokens. | UX-S-015 |
-| `LayoutSpecTests` | The layout and type tables in the visual system equal `Layout.Phone.xaml`, `Layout.Tablet.xaml`, and `Layout.Desktop.xaml`. | UX-S-007, UX-S-015 |
-| `ScreenStyleTests` | No screen file holds a raw value. The allowlist is `Theme/ScreenStyleAllowlist.txt` in the test project, and every entry has a reason. | UX-S-012 to UX-S-014, UX-S-016 |
+| `LayoutSpecTests` | The layout, type, button, and component size tables in the visual system equal the tokens. Every token in `Space.xaml` is in a table. | UX-S-007, UX-S-015 |
+| `StyleSystemTests` | No screen, component file, or component code holds a raw value, and no style file is named for a screen. The allowlist is `Theme/StyleSystemAllowlist.txt` in the test project, and every entry has a reason. | UX-S-012 to UX-S-014, UX-S-016 to UX-S-019 |
+| `TokenPropagationTests` | A token changed in a window reaches a component and a screen with no other change. | UX-S-003 |
 | `LayoutServiceTests` | Each navigation layout loads the matching layout dictionary. | UX-S-004 to UX-S-006 |

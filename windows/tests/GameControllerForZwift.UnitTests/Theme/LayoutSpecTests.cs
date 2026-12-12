@@ -32,6 +32,10 @@ namespace GameControllerForZwift.UnitTests.Theme
             ("Gap between buttons in a group", "Layout.ButtonGap", "", "UX-V-031"),
             ("Status chip height", "Layout.ChipHeight", "", "UX-V-056"),
             ("Status chip padding, left and right", "Layout.ChipPadding", "Left", "UX-V-056"),
+            ("Segmented pill padding, left and right", "Layout.SegmentPadding", "Left", "UX-V-029"),
+            ("Segmented pill padding, left and right", "Layout.SegmentPadding", "Right", "UX-V-029"),
+            ("Segmented pill padding, top and bottom", "Layout.SegmentPadding", "Top", "UX-V-029"),
+            ("Segmented pill padding, top and bottom", "Layout.SegmentPadding", "Bottom", "UX-V-029"),
         ];
 
         private static readonly (string Role, string Key)[] TypeRoles =
@@ -42,6 +46,116 @@ namespace GameControllerForZwift.UnitTests.Theme
             ("Title", "Layout.TitleSize"),
             ("Body", "Layout.BodySize"),
             ("Caption", "Layout.CaptionSize"),
+        ];
+
+        // A row of the component size tables, and the tokens whose values its cell lists in order.
+        private static readonly (string Item, string[] Keys)[] ComponentSizes =
+        [
+            ("Minimum target (UX-V-020)", ["Size.Target"]),
+            ("Focus ring width, offset, and the thickness it is drawn with", ["Size.Focus.Width", "Size.Focus.Offset", "Border.Focus"]),
+            ("Focus ring distance outside the control", ["Inset.Focus"]),
+            ("Focus ring radius: controls, fields", ["Radius.Focus", "Radius.Focus.Field"]),
+            ("Icon grid and small icon", ["Size.Icon", "Size.IconSmall"]),
+            ("Icon sizes: external link, More menu", ["Size.Icon.External", "Size.Icon.Menu"]),
+            ("Icon stroke, heavy icon stroke", ["Stroke.Icon", "Stroke.Icon.Heavy"]),
+            ("Icon scale: in a button, More button, close", ["Scale.Icon.Button", "Scale.Icon.More", "Scale.Icon.Close"]),
+            ("Gap after a button icon", ["Inset.ButtonIcon"]),
+            ("Button height: secondary, standard, primary", ["Size.Button.Height", "Size.Button.Standard.Height", "Size.Button.Primary.Height"]),
+            ("Button minimum width: secondary, primary", ["Size.Button.MinWidth", "Size.Button.Primary.MinWidth"]),
+            ("Button padding: secondary", ["Inset.Button"]),
+            ("Button padding: standard", ["Inset.Button.Standard"]),
+            ("Button padding: primary", ["Inset.Button.Primary"]),
+            ("Full-width button limit, padding beside a dialog button", ["Size.ButtonMaxWidth", "Inset.DialogButton"]),
+            ("Row minimum height, content height", ["Size.Row.Height", "Size.Row.ContentHeight"]),
+            ("Row: margin over the second line", ["Inset.Row.Line"]),
+            ("Row: margin before the trailing word", ["Inset.Row.Trailing"]),
+            ("Row: margin before the trailing mark", ["Inset.Row.Mark"]),
+            ("Row text width, row minimum column width", ["Size.RowTextWidth", "Size.RowMinWidth"]),
+            ("Segmented track padding", ["Inset.Track"]),
+            ("Segmented radius: pill, track", ["Radius.Segment", "Radius.Track"]),
+            ("Tab padding", ["Inset.Tab"]),
+            ("Tab minimum width", ["Size.TabMinWidth"]),
+            ("Field height, minimum width, radius (UX-V-039)", ["Size.Field.Height", "Size.Field.MinWidth", "Radius.Field"]),
+            ("Dropdown field padding", ["Inset.Field.Dropdown"]),
+            ("Text box padding", ["Inset.Field.Text"]),
+            ("Dropdown chevron margin", ["Inset.Field.Chevron"]),
+            ("Dropdown list radius, padding (UX-V-040)", ["Radius.Dropdown", "Inset.Dropdown"]),
+            ("Dropdown list shadow room, offset across, offset down, greatest height", ["Inset.Dropdown.Shadow", "Offset.Dropdown.X", "Offset.Dropdown.Y", "Size.Dropdown.MaxHeight"]),
+            ("Dropdown item height, radius", ["Size.DropdownItem.Height", "Radius.DropdownItem"]),
+            ("Dropdown item padding", ["Inset.DropdownItem"]),
+            ("Picker width: least, greatest, floor", ["Size.PickerMinWidth", "Size.PickerMaxWidth", "Size.PickerFloorWidth"]),
+            ("Number box width", ["Size.NumberBoxWidth"]),
+            ("Checkbox and radio size, radius, dot, check", ["Size.Choice.Box", "Radius.Choice", "Size.Choice.Dot", "Size.Choice.Check"]),
+            ("Choice outline, radio stroke (UX-V-043)", ["Border.Choice", "Stroke.Choice"]),
+            ("Check mark margin", ["Inset.Choice.Check"]),
+            ("Margin between a choice and its label", ["Inset.Choice.Label"]),
+            ("Margin between a switch label and the switch", ["Inset.Switch.Label"]),
+            ("Switch width, height, radius, knob", ["Size.Switch.Width", "Size.Switch.Height", "Radius.Switch", "Size.Switch.Knob"]),
+            ("Switch knob margin", ["Inset.Switch.Knob"]),
+            ("Status dot", ["Size.StatusDot"]),
+            ("Check mark column width", ["Size.Check"]),
+            ("Chip height", ["Size.Chip.Height"]),
+            ("Chip padding", ["Inset.Chip"]),
+            ("Key chip width, height", ["Size.KeyChipWidth", "Size.KeyChipHeight"]),
+            ("Live key chip minimum width, height", ["Size.LiveChip.MinWidth", "Size.LiveChip.Height"]),
+            ("Live key chip padding", ["Inset.LiveChip"]),
+            ("Dialog width", ["Size.DialogWidth"]),
+            ("Dialog body padding", ["Inset.Dialog.Body"]),
+            ("Dialog footer padding", ["Inset.Dialog.Footer"]),
+            ("Sheet width", ["Size.SheetWidth"]),
+            ("Sheet radius", ["Radius.Sheet"]),
+            ("Sheet padding", ["Inset.Sheet"]),
+            ("Sheet header padding", ["Inset.SheetHeader"]),
+            ("Reader margin", ["Inset.Reader"]),
+            ("Picker item radius", ["Radius.PickerItem"]),
+            ("Picker item padding", ["Inset.PickerItem"]),
+            ("Sidebar width, rail width", ["Size.Sidebar.Width", "Size.Rail.Width"]),
+            ("Sidebar padding", ["Inset.Sidebar"]),
+            ("Rail padding", ["Inset.Rail"]),
+            ("Bottom bar margin", ["Inset.BottomBar.Margin"]),
+            ("Bottom bar padding", ["Inset.BottomBar"]),
+            ("Sidebar tab height, radius", ["Size.Nav.Sidebar.Height", "Radius.Nav.Sidebar"]),
+            ("Sidebar tab padding", ["Inset.Nav.Sidebar"]),
+            ("Sidebar tab margin below", ["Inset.Nav.SidebarItem"]),
+            ("Sidebar label margin", ["Inset.Nav.SidebarLabel"]),
+            ("Rail tab width, height", ["Size.Nav.Rail.Width", "Size.Nav.Rail.Height"]),
+            ("Rail tab margin below", ["Inset.Nav.RailItem"]),
+            ("Margin over a label under an icon", ["Inset.Nav.StackedLabel"]),
+            ("Bottom tab height, radius", ["Size.Nav.Bottom.Height", "Radius.Nav.Bottom"]),
+            ("Bottom tab margin", ["Inset.Nav.BottomItem"]),
+            ("Connections dot size, ring", ["Size.Nav.Dot", "Stroke.Nav.Dot"]),
+            ("Connections dot margin", ["Inset.Nav.Dot"]),
+            ("More button circle, radius", ["Size.More.Circle", "Radius.More"]),
+            ("Back button size, radius", ["Size.Back", "Radius.Back"]),
+            ("More menu pill height", ["Size.Menu.Height"]),
+            ("More menu pill padding", ["Inset.Menu"]),
+            ("Title bar height, window button width and height", ["Size.TitleBarHeight", "Size.Caption.Width", "Size.Caption.Height"]),
+            ("Title bar dot", ["Size.TitleBar.Dot"]),
+            ("Title bar brand margin", ["Inset.TitleBar.Brand"]),
+            ("Title bar name margin", ["Inset.TitleBar.Name"]),
+            ("Close button hover color, label color", ["Brush.caption-close", "Brush.on-caption-close"]),
+            ("Two columns from width, side column, gap (UX-V-049)", ["Size.Breakpoint.TwoColumn", "Size.SideColumn", "Size.ColumnGap"]),
+            ("Controller column width in two columns", ["Size.DiagramColumn"]),
+            ("Controller drawing width, height", ["Size.DiagramWidth", "Size.DiagramHeight"]),
+            ("Color tile radius, border", ["Radius.Tile", "Border.Hairline"]),
+        ];
+
+        private static readonly (string Item, string[] Keys)[] FixedTypeSizes =
+        [
+            ("Weights: regular, semibold, bold, heavy", ["Type.Weight.Regular", "Type.Weight.SemiBold", "Type.Weight.Bold", "Type.Weight.Heavy"]),
+            ("Section label size, row title size, row caption size", ["Type.Section.Size", "Type.RowTitle.Size", "Type.RowCaption.Size"]),
+            ("Section label indent", ["Inset.Section.Label"]),
+            ("Lead size, line height", ["Type.Lead.Size", "Type.Lead.LineHeight"]),
+            ("Changed mark, stat, chip label", ["Type.Mark.Size", "Type.Stat.Size", "Type.Chip.Size"]),
+            ("Button label: secondary, standard, primary", ["Type.Button.Size", "Type.Button.Standard.Size", "Type.Button.Primary.Size"]),
+            ("Field text, segment label, tab label", ["Type.Field.Size", "Type.Segment.Size", "Type.Tab.Size"]),
+            ("Navigation label: sidebar, rail and bottom bar, More menu", ["Type.Nav.Size", "Type.Nav.Compact.Size", "Type.Menu.Size"]),
+            ("Title bar name, window button glyph", ["Type.TitleBar.Size", "Type.Glyph.Size"]),
+            ("Document headings: level 2, level 3 and below", ["Type.Heading2.Size", "Type.Heading3.Size"]),
+            ("Document heading margin, level 2 and above", ["Inset.Heading"]),
+            ("Document heading margin, level 3 and below", ["Inset.Heading.Minor"]),
+            ("Code block padding", ["Inset.CodeBlock"]),
+            ("Small, body, subtitle, title, and large title of the Fluent text styles", ["CaptionFontSize", "BodyFontSize", "SubtitleFontSize", "TitleFontSize", "TitleLargeFontSize"]),
         ];
 
         [Theory]
@@ -131,6 +245,105 @@ namespace GameControllerForZwift.UnitTests.Theme
             double actual = Parse(Tokens("Space.xaml")[key]);
 
             Assert.True(actual >= range[0] && actual <= range[^1], $"{rule} {key}: spec says \"{cell}\", Space.xaml has {actual}.");
+        }
+
+        [Fact]
+        public void UXV070_ComponentSizeTablesMatchTheTokens()
+        {
+            Dictionary<string, string[]> table = Table("## Component sizes", 2);
+            Dictionary<string, string> tokens = SharedTokens();
+
+            foreach ((string item, string[] keys) in ComponentSizes.Concat(FixedTypeSizes))
+            {
+                Assert.True(table.ContainsKey(item), $"UX-V-070: the spec tables have no row \"{item}\".");
+                string[] spec = table[item][0].Split(',', StringSplitOptions.TrimEntries);
+                string[] actual = keys.SelectMany(key =>
+                {
+                    Assert.True(tokens.ContainsKey(key), $"UX-V-070: the tokens have no key {key}.");
+                    return tokens[key].Split(',', StringSplitOptions.TrimEntries);
+                }).ToArray();
+
+                Assert.True(spec.SequenceEqual(actual, StringComparer.OrdinalIgnoreCase),
+                    $"UX-V-070 {string.Join(", ", keys)}: spec \"{item}\" says {table[item][0]}, the tokens have {string.Join(", ", actual)}.");
+            }
+        }
+
+        [Fact]
+        public void UXV070_EverySharedTokenIsInASpecTable()
+        {
+            // The spacing scale, the gaps made from it, and the three surface radii have their own spec rows and tests.
+            IEnumerable<string> missing = Tokens("Space.xaml").Keys
+                .Where(k => !k.StartsWith("Space.", StringComparison.Ordinal) && !k.StartsWith("Gap.", StringComparison.Ordinal))
+                .Except(["Radius.Row", "Radius.Card", "Radius.Panel"])
+                .Except(ComponentSizes.Concat(FixedTypeSizes).SelectMany(row => row.Keys));
+
+            Assert.Empty(missing);
+        }
+
+        [Fact]
+        public void UXV015_EveryGapTokenIsItsNumber()
+        {
+            foreach ((string key, string value) in Tokens("Space.xaml").Where(t => t.Key.StartsWith("Gap.", StringComparison.Ordinal)))
+            {
+                Assert.Equal(key["Gap.".Length..], value);
+            }
+        }
+
+        [Theory]
+        [InlineData("Row, dialog, and secondary actions", "Size.Button.Height", "Inset.Button", "Type.Button.Size", "Type.Weight.Bold")]
+        [InlineData("Standard", "Size.Button.Standard.Height", "Inset.Button.Standard", "Type.Button.Standard.Size", "Type.Weight.Bold")]
+        [InlineData("The screen's one primary action", "Size.Button.Primary.Height", "Inset.Button.Primary", "Type.Button.Primary.Size", "Type.Weight.Heavy")]
+        public void UXV026_ButtonTableMatchesTheButtonTokens(string kind, string height, string inset, string size, string weight)
+        {
+            string[] row = Table("## Buttons", 4)[kind];
+            Dictionary<string, string> tokens = Tokens("Space.xaml");
+            string[] heights = row[0].Split(" to ");
+            double[] sizes = Regex.Matches(row[2], @"\d+").Select(m => Parse(m.Value)).ToArray();
+
+            Assert.InRange(Parse(tokens[height]), Parse(heights[0]), Parse(heights[^1]));
+            Assert.Equal(Parse(row[1]), Part(tokens, inset, "Left"));
+            Assert.InRange(Parse(tokens[size]), sizes[0], sizes[1]);
+            var converted = (System.Windows.FontWeight)new System.Windows.FontWeightConverter().ConvertFromInvariantString(tokens[weight])!;
+            Assert.Equal(sizes[2], converted.ToOpenTypeWeight());
+        }
+
+        [Fact]
+        public void UXV054_ButtonIconsFallInTheSpecRange()
+        {
+            Dictionary<string, string> tokens = Tokens("Space.xaml");
+
+            Assert.InRange(Parse(tokens["Size.Icon"]) * Parse(tokens["Scale.Icon.Button"]), 18, 20);
+            Assert.InRange(Parse(tokens["Size.IconSmall"]), 18, 20);
+        }
+
+        [Fact]
+        public void UXV021_TheFocusRingSitsOutsideTheControlByOffsetPlusWidth()
+        {
+            Dictionary<string, string> tokens = Tokens("Space.xaml");
+            string row = Regex.Match(SpecText(), @"^\| Focus ring \| (?<width>\d+) px, (?<offset>\d+) px offset \|", RegexOptions.Multiline).Value;
+            double[] spec = Regex.Matches(row, @"\d+").Select(m => Parse(m.Value)).ToArray();
+
+            Assert.Equal([Parse(tokens["Size.Focus.Width"]), Parse(tokens["Size.Focus.Offset"])], spec);
+            Assert.Equal(-(spec[0] + spec[1]), Parse(tokens["Inset.Focus"]));
+        }
+
+        // The shared tokens, and the colors of the token sets that the component tables list.
+        private static Dictionary<string, string> SharedTokens()
+        {
+            Dictionary<string, string> tokens = Tokens("Space.xaml");
+            foreach (string mode in new[] { "Dark", "Light" })
+            {
+                XDocument document = XDocument.Load(RepoPaths.Resource($"Theme/Tokens.{mode}.xaml"));
+                foreach (XElement brush in document.Root!.Elements().Where(e => ((string?)e.Attribute(Xaml + "Key"))?.Contains("caption-close", StringComparison.Ordinal) == true))
+                {
+                    string key = (string)brush.Attribute(Xaml + "Key")!;
+                    string color = (string)brush.Attribute("Color")!;
+                    Assert.True(!tokens.TryGetValue(key, out string? other) || other == color, $"UX-V-070: {key} differs between Tokens.Dark.xaml and Tokens.Light.xaml.");
+                    tokens[key] = color;
+                }
+            }
+
+            return tokens;
         }
 
         // The rows of the table that follows a heading, keyed by the first cell.

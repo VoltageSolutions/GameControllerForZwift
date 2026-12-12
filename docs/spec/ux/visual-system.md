@@ -1,7 +1,7 @@
 ---
 id: SPEC-UX-VISUAL
 title: Visual system
-last-updated: 2026-11-22
+last-updated: 2026-12-11
 ---
 
 # Visual system
@@ -142,6 +142,8 @@ Every screen uses the same margins and gaps, so a person who has seen one screen
 | Gap between buttons in a group | 8 | 12 | 12 |
 | Status chip height | 40 | 40 | 40 |
 | Status chip padding, left and right | 16 | 16 | 16 |
+| Segmented pill padding, left and right | 2 | 8 | 8 |
+| Segmented pill padding, top and bottom | 4 | 4 | 4 |
 
 A status chip holds an 8 px dot, then 8 px of space, then the words.
 
@@ -151,6 +153,127 @@ A status chip holds an 8 px dot, then 8 px of space, then the words.
 | A scrolling area must never clip a shadow. The scroll area must span the window width, and its content must keep the page side margin as padding inside the scroll area, so a card's shadow has room on every side. | UX-V-052 |
 
 On Windows the card, row, and chip styles live in `Resources/Surfaces.xaml`, and the page margins and gaps live in `Resources/Layout.Phone.xaml`, `Layout.Tablet.xaml`, and `Layout.Desktop.xaml`. A screen refers to them by key and never writes a number. The [style system](style-system.md) says how.
+
+## Component sizes
+
+The components take these values from tokens. A cell with more than one number lists them in the order the item names them. A padding or margin of two numbers is left and right, then top and bottom. Four numbers are left, top, right, and bottom.
+
+| Rule | ID |
+|---|---|
+| Every app must take the sizes of its components from tokens that hold the values in this section. | UX-V-070 |
+
+| Item | Values |
+|---|---|
+| Minimum target (UX-V-020) | 48 |
+| Focus ring width, offset, and the thickness it is drawn with | 3, 2, 3 |
+| Focus ring distance outside the control | -5 |
+| Focus ring radius: controls, fields | 24, 19 |
+| Icon grid and small icon | 24, 18 |
+| Icon sizes: external link, More menu | 16, 20 |
+| Icon stroke, heavy icon stroke | 2, 2.4 |
+| Icon scale: in a button, More button, close | 0.8, 0.84, 0.75 |
+| Gap after a button icon | 0, 0, 10, 0 |
+| Button height: secondary, standard, primary | 48, 56, 60 |
+| Button minimum width: secondary, primary | 120, 160 |
+| Button padding: secondary | 24, 0 |
+| Button padding: standard | 28, 0 |
+| Button padding: primary | 28, 0 |
+| Full-width button limit, padding beside a dialog button | 480, 6, 0, 6, 0 |
+| Row minimum height, content height | 64, 40 |
+| Row: margin over the second line | 0, 2, 0, 0 |
+| Row: margin before the trailing word | 16, 0, 0, 0 |
+| Row: margin before the trailing mark | 12, 0, 0, 0 |
+| Row text width, row minimum column width | 280, 320 |
+| Segmented track padding | 4 |
+| Segmented radius: pill, track | 22, 26 |
+| Tab padding | 20, 4 |
+| Tab minimum width | 160 |
+| Field height, minimum width, radius (UX-V-039) | 48, 160, 14 |
+| Dropdown field padding | 16, 0, 48, 0 |
+| Text box padding | 10, 0 |
+| Dropdown chevron margin | 0, 0, 14, 0 |
+| Dropdown list radius, padding (UX-V-040) | 16, 6 |
+| Dropdown list shadow room, offset across, offset down, greatest height | 8, -8, -2, 360 |
+| Dropdown item height, radius | 44, 10 |
+| Dropdown item padding | 12, 0 |
+| Picker width: least, greatest, floor | 280, 420, 240 |
+| Number box width | 96 |
+| Checkbox and radio size, radius, dot, check | 22, 6, 10, 16 |
+| Choice outline, radio stroke (UX-V-043) | 2, 2 |
+| Check mark margin | -2 |
+| Margin between a choice and its label | 12, 0, 0, 0 |
+| Margin between a switch label and the switch | 0, 0, 16, 0 |
+| Switch width, height, radius, knob | 44, 24, 12, 14 |
+| Switch knob margin | 3, 0 |
+| Status dot | 8 |
+| Check mark column width | 24 |
+| Chip height | 32 |
+| Chip padding | 12, 0 |
+| Key chip width, height | 80, 32 |
+| Live key chip minimum width, height | 64, 44 |
+| Live key chip padding | 10, 0 |
+| Dialog width | 460 |
+| Dialog body padding | 24, 20, 24, 24 |
+| Dialog footer padding | 18, 24 |
+| Sheet width | 440 |
+| Sheet radius | 32, 0, 0, 32 |
+| Sheet padding | 16, 24, 16, 24 |
+| Sheet header padding | 8, 0, 8, 8 |
+| Reader margin | 0, 16, 0, 0 |
+| Picker item radius | 14 |
+| Picker item padding | 12, 6 |
+| Sidebar width, rail width | 240, 112 |
+| Sidebar padding | 12, 16 |
+| Rail padding | 0, 24, 0, 0 |
+| Bottom bar margin | 12, 0, 12, 16 |
+| Bottom bar padding | 4 |
+| Sidebar tab height, radius | 48, 14 |
+| Sidebar tab padding | 16, 0 |
+| Sidebar tab margin below | 0, 0, 0, 4 |
+| Sidebar label margin | 12, 0, 0, 0 |
+| Rail tab width, height | 80, 64 |
+| Rail tab margin below | 0, 0, 0, 12 |
+| Margin over a label under an icon | 0, 2, 0, 0 |
+| Bottom tab height, radius | 56, 28 |
+| Bottom tab margin | 1, 0 |
+| Connections dot size, ring | 14, 2 |
+| Connections dot margin | 0, -5, -6, 0 |
+| More button circle, radius | 40, 20 |
+| Back button size, radius | 48, 24 |
+| More menu pill height | 52 |
+| More menu pill padding | 16, 0, 20, 0 |
+| Title bar height, window button width and height | 48, 46, 48 |
+| Title bar dot | 14 |
+| Title bar brand margin | 16, 0, 0, 0 |
+| Title bar name margin | 10, 0, 0, 0 |
+| Close button hover color, label color | #C42B1C, #FFFFFF |
+| Two columns from width, side column, gap (UX-V-049) | 900, 520, 48 |
+| Controller column width in two columns | 376 |
+| Controller drawing width, height | 296, 249 |
+| Color tile radius, border | 8, 1 |
+
+### Fixed type sizes
+
+These sizes are the same in every size class. [Type](#type) holds the sizes that vary.
+
+| Item | Values |
+|---|---|
+| Weights: regular, semibold, bold, heavy | Normal, SemiBold, Bold, ExtraBold |
+| Section label size, row title size, row caption size | 17, 17, 14 |
+| Section label indent | 4, 0, 0, 0 |
+| Lead size, line height | 20, 29 |
+| Changed mark, stat, chip label | 14, 32, 14 |
+| Button label: secondary, standard, primary | 16, 17, 18 |
+| Field text, segment label, tab label | 16, 15, 16 |
+| Navigation label: sidebar, rail and bottom bar, More menu | 16, 13, 18 |
+| Title bar name, window button glyph | 13, 10 |
+| Document headings: level 2, level 3 and below | 20, 17 |
+| Document heading margin, level 2 and above | 0, 24, 0, 8 |
+| Document heading margin, level 3 and below | 0, 16, 0, 4 |
+| Code block padding | 12 |
+| Small, body, subtitle, title, and large title of the Fluent text styles | 12, 14, 20, 28, 40 |
+
+On Windows the values live in `Resources/Space.xaml`, and the close button colors in `Resources/Theme/Tokens.Dark.xaml` and `Tokens.Light.xaml`.
 
 ## Icons
 
