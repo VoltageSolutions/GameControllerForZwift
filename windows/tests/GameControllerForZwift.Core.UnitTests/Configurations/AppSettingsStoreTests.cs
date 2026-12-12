@@ -123,6 +123,22 @@ namespace GameControllerForZwift.Core.Tests.Configurations
         }
 
         [Fact]
+        public void SCRSETUP040_FirstRun_IsUnfinishedUntilRecorded()
+        {
+            var store = new AppSettingsStore(new FileService(), _path);
+            Assert.False(store.GetFirstRunFinished());
+
+            store.SetAppearance("Dark");
+            Assert.False(store.GetFirstRunFinished());
+            store.SetFirstRunFinished(true);
+            Assert.True(new AppSettingsStore(new FileService(), _path).GetFirstRunFinished());
+            Assert.Equal("Dark", store.GetAppearance());
+
+            store.SetFirstRunFinished(false);
+            Assert.False(store.GetFirstRunFinished());
+        }
+
+        [Fact]
         public void SCRRIDE031_DonationAsk_IsNotShownUntilRecordedAndThenStaysShown()
         {
             var store = new AppSettingsStore(new FileService(), _path);

@@ -49,7 +49,7 @@ The download happens once. Later builds reuse `windows/.cache/sdl2/SDL2.dll`.
 | `GameControllerForZwift.Network.UnitTests` | Unit | Direct Connect framing and sessions, UUIDs, keypad frames, analog input, mDNS profile, replies that match the known-good Zwift Ride presentation | Any OS |
 | `GameControllerForZwift.Network.IntegrationTests` | Integration | `MdnsAdvertiser` and `ZwiftRideOutputService` over real sockets | Any OS |
 | `GameControllerForZwift.UnitTests` | Unit (WPF) | App startup, view models, converters, controls, navigation | Windows |
-| `GameControllerForZwift.UITests` | UI | Drives the real app with Appium and WinAppDriver (Settings, Credits, and Support screens) | Windows, with WinAppDriver and Appium installed |
+| `GameControllerForZwift.UITests` | UI | Drives the real app with Appium and WinAppDriver (Settings, Credits, and Support screens). It marks first run finished in your settings file, because first run has no tabs | Windows, with WinAppDriver and Appium installed |
 
 The tests use xUnit and NSubstitute. Run them all with:
 

@@ -9,8 +9,20 @@
                 <TextBlock x:Name="PageTitle" Style="{StaticResource Text.PageTitle}" Text="{loc:Loc SetupPairTitle}"
                            AutomationProperties.AutomationId="SetupPageTitle" AutomationProperties.HeadingLevel="Level1" />
                 <controls:Section Label="{loc:Loc SetupPairKindLabel}">
-                    <ListBox x:Name="Kinds" Style="{StaticResource Segmented}" ItemsSource="{Binding Kinds}" DisplayMemberPath="Name"
-                             SelectedItem="{Binding SelectedKind}" AutomationProperties.Name="{loc:Loc SetupPairKindLabel}" />
+                    <ListBox x:Name="Kinds" Style="{StaticResource Segmented}" ItemsSource="{Binding Kinds}"
+                             SelectedItem="{Binding SelectedKind}" AutomationProperties.Name="{loc:Loc SetupPairKindLabel}" HorizontalAlignment="Left">
+                        <!-- The kinds wrap whole onto a second line on a narrow window. -->
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <controls:Stack Orientation="Horizontal" Wrap="True" Gap="{StaticResource Space.8}" />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Margin="{StaticResource Padding.Segment}" Text="{Binding Name}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
                 </controls:Section>
             </controls:Stack>
             <Border Style="{StaticResource Surface.Card}" VerticalAlignment="Top">

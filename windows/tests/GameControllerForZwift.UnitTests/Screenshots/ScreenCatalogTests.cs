@@ -6,7 +6,10 @@ using GameControllerForZwift.UI.WPF.Navigation;
 using GameControllerForZwift.UI.WPF.Tests.ViewModels;
 using GameControllerForZwift.UI.WPF.Theme;
 using GameControllerForZwift.UI.WPF.ViewModels;
+using GameControllerForZwift.UI.WPF.Startup;
+using GameControllerForZwift.UI.WPF.ViewModels.Setup;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 using System.Globalization;
 using System.Text;
@@ -57,7 +60,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
             private readonly ServiceProvider _provider;
             private readonly ManualTime _time = new();
 
-            public Harness(ThemeService theme, bool zwiftConnected, bool controllerConnected, Action<ConfigurationTestContext>? seed)
+            public Harness(ThemeService theme, bool zwiftConnected, int controllerCount, Action<ConfigurationTestContext>? seed)
             {
                 seed?.Invoke(_context);
                 Connection.IsZwiftConnected.Returns(zwiftConnected);
@@ -72,7 +75,12 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
                 services.AddSingleton(theme);
                 services.AddSingleton<INavigationService, NavigationService>();
                 services.AddSingleton(_ => new ZwiftStatus(Connection));
-                services.AddSingleton(_ => controllerConnected ? _context.CreateViewModel(Controller(Xbox)) : _context.CreateViewModel());
+                services.AddSingleton(_ => controllerCount switch
+                {
+                    0 => _context.CreateViewModel(),
+                    1 => _context.CreateViewModel(Controller(Xbox)),
+                    _ => _context.CreateViewModel(Controller(Xbox), Controller(DualSense)),
+                });
                 services.AddSingleton<ConnectionsViewModel>(sp => new ConnectionsViewModel(
                     sp.GetRequiredService<ZwiftStatus>(), sp.GetRequiredService<ControllerSetupViewModel>(), _ => { }));
                 services.AddSingleton(sp => new RideViewModel(
@@ -87,6 +95,10 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
                 services.AddSingleton(sp => new HelpViewModel(
                     _context.Dialogs, sp.GetRequiredService<INavigationService>(), Path.Join(Path.GetTempPath(), "GameControllerForZwift.Screenshots", "logs")));
                 services.AddSingleton<StyleGalleryViewModel>();
+                services.AddSingleton(_ => new NetworkStartup(() => Task.CompletedTask, NullLogger<NetworkStartup>.Instance));
+                services.AddSingleton(sp => new SetupFlowViewModel(
+                    sp.GetRequiredService<ControllerSetupViewModel>(), sp.GetRequiredService<ZwiftStatus>(), sp.GetRequiredService<NetworkStartup>(),
+                    _context.Dialogs, sp.GetRequiredService<INavigationService>(), _time, _ => { }));
                 services.AddTransient<UI.WPF.MainWindow>();
                 _provider = services.BuildServiceProvider();
             }
@@ -106,6 +118,30 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
             public HelpViewModel Help => _provider.GetRequiredService<HelpViewModel>();
 
             public CreditsViewModel Credits => _provider.GetRequiredService<CreditsViewModel>();
+
+            public SetupFlowViewModel Flow => _provider.GetRequiredService<SetupFlowViewModel>();
+
+            /// <summary>Puts the window into first run.</summary>
+            public void StartSetup()
+            {
+                Shell.Setup = Flow;
+                Flow.Start();
+            }
+
+            /// <summary>Presses a button on a controller, the way first run reads it.</summary>
+            public void SetupPress(Action<ControllerData> press, IController? controller = null)
+            {
+                IController pad = controller ?? Setup.Controllers[0];
+                var held = new ControllerData();
+                press(held);
+                pad.ReadData().Returns(new ControllerData());
+                Flow.Poll();
+                pad.ReadData().Returns(held);
+                Flow.Poll();
+                pad.ReadData().Returns(new ControllerData());
+                Flow.Poll();
+                Pump();
+            }
 
             public void Open(WindowSize size)
             {
@@ -175,7 +211,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
 
         /// <summary>One screen in one state, and how to reach it through the real view models.</summary>
         private sealed record Scenario(string Screen, string State, string Title, bool ZwiftConnected, bool ControllerConnected, Action<Harness> Arrange,
-            Func<Harness, string?>? Check = null);
+            Func<Harness, string?>? Check = null, int? Controllers = null);
 
         private static readonly Scenario[] Scenarios =
         [
@@ -251,6 +287,68 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
 
         private static readonly (string Screen, string State, string Reason)[] SkippedStates = [];
 
+        // First run (docs/spec/screens/setup.md).
+        private static readonly Scenario[] SetupScenarios =
+        [
+            new("setup", "connect-waiting", "Setup, connect, waiting for a press", false, true, h => h.StartSetup()),
+            new("setup", "connect-pressed", "Setup, connect, left bumper pressed", false, true, h =>
+            {
+                h.StartSetup();
+                h.SetupPress(d => d.LeftBumper = true);
+            }),
+            new("setup", "connect-nocontroller", "Setup, connect, no controller found", false, false, h => h.StartSetup()),
+            new("setup", "choose", "Setup, several controllers, one picked", false, true, h =>
+            {
+                h.StartSetup();
+                h.SetupPress(d => d.A = true);
+                Step<ConnectStepViewModel>(h).ContinueCommand.Execute(null);
+                h.Pump();
+                h.SetupPress(d => d.A = true, h.Setup.Controllers[1]);
+            }, h => h.Flow.Current is ChooseStepViewModel ? null : "Choose did not show", 2),
+            new("setup", "pairbluetooth", "Setup, pair a Bluetooth controller", false, true, h =>
+            {
+                h.StartSetup();
+                Step<ConnectStepViewModel>(h).PairBluetoothCommand.Execute(null);
+            }),
+            new("setup", "network", "Setup, Windows network permission", false, true, h => ToNetwork(h)),
+            new("setup", "pairzwift-waiting", "Setup, pair with Zwift, waiting", false, true, h => ToPairZwift(h)),
+            new("setup", "pairzwift-connected", "Setup, pair with Zwift, connected", true, true, h => ToPairZwift(h)),
+            new("setup", "tryshift-waiting", "Setup, try a shift, nothing pressed", true, true, h => ToTryShift(h)),
+            new("setup", "tryshift-pressed", "Setup, try a shift, pressed", true, true, h =>
+            {
+                ToTryShift(h);
+                h.SetupPress(d => d.RightBumper = true);
+            }),
+            new("setup", "checks", "Setup, shift did not work", true, true, h =>
+            {
+                ToTryShift(h);
+                h.SetupPress(d => d.RightBumper = true);
+                Step<TryShiftStepViewModel>(h).NotYetCommand.Execute(null);
+            }),
+        ];
+
+        private static T Step<T>(Harness h) where T : SetupStepViewModel => (T)h.Flow.Current!;
+
+        private static void ToNetwork(Harness h)
+        {
+            h.StartSetup();
+            h.SetupPress(d => d.A = true);
+            Step<ConnectStepViewModel>(h).ContinueCommand.Execute(null);
+        }
+
+        private static void ToPairZwift(Harness h)
+        {
+            ToNetwork(h);
+            Step<NetworkStepViewModel>(h).ContinueCommand.Execute(null);
+        }
+
+        private static void ToTryShift(Harness h)
+        {
+            h.Setup.ShoulderFunctionMappings.First(m => m.SelectedInput == ControllerInput.RightBumper).SelectedZwiftFunction = ZwiftFunction.ShiftUp;
+            ToPairZwift(h);
+            Step<PairZwiftStepViewModel>(h).ContinueCommand.Execute(null);
+        }
+
         private static void FinishRide(Harness h)
         {
             h.MapXToShiftUp();
@@ -296,12 +394,12 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
                     theme.Apply(appearance);
                     string themeName = appearance.ToString().ToLowerInvariant();
 
-                    foreach (Scenario scenario in Scenarios)
+                    foreach (Scenario scenario in Scenarios.Concat(SetupScenarios))
                     {
                         string key = $"{scenario.Screen}-{scenario.State}";
                         foreach (WindowSize size in Sizes)
                         {
-                            using var harness = new Harness(theme, scenario.ZwiftConnected, scenario.ControllerConnected, null);
+                            using var harness = new Harness(theme, scenario.ZwiftConnected, scenario.Controllers ?? (scenario.ControllerConnected ? 1 : 0), null);
                             if (scenario.State == "finished-noask")
                             {
                                 harness.Context.Settings.SetDonationAskShown();
@@ -338,7 +436,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
                 }
 
                 var sheets = new List<string>();
-                foreach (Scenario scenario in Scenarios)
+                foreach (Scenario scenario in Scenarios.Concat(SetupScenarios))
                 {
                     string key = $"{scenario.Screen}-{scenario.State}";
                     if (reasons.TryGetValue(key, out string? reason))
@@ -389,7 +487,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
         private static double ScrollableHeight(UI.WPF.MainWindow window)
         {
             double most = 0;
-            if (window.FindName("RootContent") is DependencyObject root)
+            if (window.FindName(window.ViewModel.IsFirstRun ? "SetupHost" : "RootContent") is DependencyObject root)
             {
                 Visit(root);
             }

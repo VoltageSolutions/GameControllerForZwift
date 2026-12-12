@@ -9,6 +9,12 @@
                 <TextBlock x:Name="PageTitle" Style="{StaticResource Text.PageTitle}" Text="{loc:Loc SetupZwiftTitle}"
                            AutomationProperties.AutomationId="SetupPageTitle" AutomationProperties.HeadingLevel="Level1" />
                 <TextBlock Style="{StaticResource Text.Lead}" Text="{loc:Loc SetupZwiftLead}" />
+                <controls:Stack Orientation="Horizontal" Gap="{StaticResource Space.12}">
+                    <controls:StatusDot IsOk="{Binding IsZwiftConnected, Mode=OneWay}" />
+                    <TextBlock x:Name="ZwiftStatusText" Style="{StaticResource Text.RowTitle}" Text="{Binding ZwiftStatusText, NotifyOnTargetUpdated=True}"
+                               Binding.TargetUpdated="ZwiftStatusText_TargetUpdated" AutomationProperties.LiveSetting="Polite"
+                               AutomationProperties.AutomationId="SetupZwiftStatus" />
+                </controls:Stack>
             </controls:Stack>
             <Border Style="{StaticResource Surface.Card}" VerticalAlignment="Top">
                 <controls:Stack Gap="{DynamicResource Layout.CardGap}">
@@ -29,12 +35,6 @@
                 </controls:Stack>
             </Border>
             <controls:Stack Gap="{DynamicResource Layout.RowGap}">
-                <controls:Stack Orientation="Horizontal" Gap="{StaticResource Space.12}">
-                    <controls:StatusDot IsOk="{Binding IsZwiftConnected, Mode=OneWay}" />
-                    <TextBlock x:Name="ZwiftStatusText" Style="{StaticResource Text.RowTitle}" Text="{Binding ZwiftStatusText, NotifyOnTargetUpdated=True}"
-                               Binding.TargetUpdated="ZwiftStatusText_TargetUpdated" AutomationProperties.LiveSetting="Polite"
-                               AutomationProperties.AutomationId="SetupZwiftStatus" />
-                </controls:Stack>
                 <Button x:Name="ContinueButton" Style="{StaticResource Button.Primary}" HorizontalAlignment="Stretch" MaxWidth="{StaticResource Size.ButtonMaxWidth}"
                         Command="{Binding ContinueCommand}" Content="{loc:Loc SetupContinueButton}" AutomationProperties.AutomationId="SetupContinueButton" />
                 <Button x:Name="HelpLink" Style="{StaticResource Button.Secondary}" Command="{Binding HelpCommand}" Content="{loc:Loc SetupZwiftHelp}"
