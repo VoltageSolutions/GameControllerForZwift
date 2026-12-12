@@ -27,7 +27,7 @@
     <Style x:Key="NavItemBase" TargetType="ListBoxItem">
         <Setter Property="Foreground" Value="{DynamicResource Brush.muted}" />
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontWeight" Value="{DynamicResource Type.Weight.SemiBold}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="FocusVisualStyle" Value="{DynamicResource FocusRing}" />
         <Setter Property="AutomationProperties.AutomationId" Value="{Binding AutomationId}" />
@@ -36,7 +36,7 @@
             <Trigger Property="IsSelected" Value="True">
                 <Setter Property="Foreground" Value="{DynamicResource Brush.text}" />
                 <Setter Property="Background" Value="{DynamicResource Brush.surface}" />
-                <Setter Property="FontWeight" Value="ExtraBold" />
+                <Setter Property="FontWeight" Value="{DynamicResource Type.Weight.Heavy}" />
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -50,10 +50,10 @@
 
     <!-- The Connections dot, drawn at the top right of the tab icon (UX-N-002, UX-V-004). -->
     <DataTemplate x:Key="NavIcon">
-        <Grid Width="24" Height="24">
+        <Grid Width="{DynamicResource Size.Icon}" Height="{DynamicResource Size.Icon}">
             <Path x:Name="Icon" Style="{StaticResource IconStroke}" />
-            <Ellipse Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-5,-6,0"
-                     Fill="{DynamicResource Brush.err}" Stroke="{DynamicResource Brush.surface-2}" StrokeThickness="2"
+            <Ellipse Width="{DynamicResource Size.Nav.Dot}" Height="{DynamicResource Size.Nav.Dot}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="{DynamicResource Inset.Nav.Dot}"
+                     Fill="{DynamicResource Brush.err}" Stroke="{DynamicResource Brush.surface-2}" StrokeThickness="{DynamicResource Stroke.Nav.Dot}"
                      Visibility="{Binding HasAlert, Converter={StaticResource BooleanToVisibility}}" />
         </Grid>
         <DataTemplate.Triggers>
@@ -71,14 +71,14 @@
 
     <!-- Sidebar (wide window): icon and label in a row, 48 high. -->
     <Style x:Key="NavSidebarItem" TargetType="ListBoxItem" BasedOn="{StaticResource NavItemBase}">
-        <Setter Property="Margin" Value="0,0,0,4" />
+        <Setter Property="Margin" Value="{DynamicResource Inset.Nav.SidebarItem}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
-                    <Border Height="48" Padding="16,0" CornerRadius="14" Background="{TemplateBinding Background}">
+                    <Border Height="{DynamicResource Size.Nav.Sidebar.Height}" Padding="{DynamicResource Inset.Nav.Sidebar}" CornerRadius="{DynamicResource Radius.Nav.Sidebar}" Background="{TemplateBinding Background}">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <ContentPresenter ContentTemplate="{StaticResource NavIcon}" VerticalAlignment="Center" />
-                            <TextBlock Margin="12,0,0,0" FontSize="16" VerticalAlignment="Center" Text="{Binding Label}" />
+                            <TextBlock Margin="{DynamicResource Inset.Nav.SidebarLabel}" FontSize="{DynamicResource Type.Nav.Size}" VerticalAlignment="Center" Text="{Binding Label}" />
                         </StackPanel>
                     </Border>
                 </ControlTemplate>
@@ -88,15 +88,15 @@
 
     <!-- Compact rail (medium window): icon over label, 80 by 64. -->
     <Style x:Key="NavRailItem" TargetType="ListBoxItem" BasedOn="{StaticResource NavItemBase}">
-        <Setter Property="Margin" Value="0,0,0,12" />
+        <Setter Property="Margin" Value="{DynamicResource Inset.Nav.RailItem}" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
-                    <Border Width="80" Height="64" CornerRadius="20" Background="{TemplateBinding Background}">
+                    <Border Width="{DynamicResource Size.Nav.Rail.Width}" Height="{DynamicResource Size.Nav.Rail.Height}" CornerRadius="{DynamicResource Radius.Row}" Background="{TemplateBinding Background}">
                         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                             <ContentPresenter ContentTemplate="{StaticResource NavIcon}" HorizontalAlignment="Center" />
-                            <TextBlock Margin="0,2,0,0" FontSize="13" HorizontalAlignment="Center" Text="{Binding Label}" />
+                            <TextBlock Margin="{DynamicResource Inset.Nav.StackedLabel}" FontSize="{DynamicResource Type.Nav.Compact.Size}" HorizontalAlignment="Center" Text="{Binding Label}" />
                         </StackPanel>
                     </Border>
                 </ControlTemplate>
@@ -109,10 +109,10 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
-                    <Border Height="56" Margin="1,0" CornerRadius="28" Background="{TemplateBinding Background}">
+                    <Border Height="{DynamicResource Size.Nav.Bottom.Height}" Margin="{DynamicResource Inset.Nav.BottomItem}" CornerRadius="{DynamicResource Radius.Nav.Bottom}" Background="{TemplateBinding Background}">
                         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                             <ContentPresenter ContentTemplate="{StaticResource NavIcon}" HorizontalAlignment="Center" />
-                            <TextBlock Margin="0,2,0,0" FontSize="13" HorizontalAlignment="Center" Text="{Binding Label}" />
+                            <TextBlock Margin="{DynamicResource Inset.Nav.StackedLabel}" FontSize="{DynamicResource Type.Nav.Compact.Size}" HorizontalAlignment="Center" Text="{Binding Label}" />
                         </StackPanel>
                     </Border>
                 </ControlTemplate>
@@ -122,8 +122,8 @@
 
     <!-- More button: a 40 px neutral circle with a 48 px hit area (UX-N-005). -->
     <Style x:Key="MoreButton" TargetType="Button">
-        <Setter Property="Width" Value="48" />
-        <Setter Property="Height" Value="48" />
+        <Setter Property="Width" Value="{DynamicResource Size.Target}" />
+        <Setter Property="Height" Value="{DynamicResource Size.Target}" />
         <Setter Property="Foreground" Value="{DynamicResource Brush.bg}" />
         <Setter Property="Background" Value="{DynamicResource Brush.text}" />
         <Setter Property="Cursor" Value="Hand" />
@@ -132,7 +132,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid Background="Transparent">
-                        <Border Width="40" Height="40" CornerRadius="20" Background="{TemplateBinding Background}" Effect="{DynamicResource Effect.shadow}">
+                        <Border Width="{DynamicResource Size.More.Circle}" Height="{DynamicResource Size.More.Circle}" CornerRadius="{DynamicResource Radius.More}" Background="{TemplateBinding Background}" Effect="{DynamicResource Effect.shadow}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                     </Grid>
@@ -143,13 +143,13 @@
 
     <!-- An item of the More menu: a pill with an icon and a label. -->
     <Style x:Key="MenuPill" TargetType="Button">
-        <Setter Property="Height" Value="52" />
-        <Setter Property="Padding" Value="16,0,20,0" />
+        <Setter Property="Height" Value="{DynamicResource Size.Menu.Height}" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.Menu}" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="Foreground" Value="{DynamicResource Brush.text}" />
         <Setter Property="Background" Value="{DynamicResource Brush.surface}" />
-        <Setter Property="FontSize" Value="18" />
-        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="{DynamicResource Type.Menu.Size}" />
+        <Setter Property="FontWeight" Value="{DynamicResource Type.Weight.Bold}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="FocusVisualStyle" Value="{DynamicResource FocusRing}" />
         <Setter Property="Template">
@@ -174,8 +174,8 @@
 
     <!-- Back button of a pushed screen (UX-N-016): a 48 px circle. -->
     <Style x:Key="BackButton" TargetType="Button">
-        <Setter Property="Width" Value="48" />
-        <Setter Property="Height" Value="48" />
+        <Setter Property="Width" Value="{DynamicResource Size.Back}" />
+        <Setter Property="Height" Value="{DynamicResource Size.Back}" />
         <Setter Property="Foreground" Value="{DynamicResource Brush.text}" />
         <Setter Property="Background" Value="{DynamicResource Brush.surface-2}" />
         <Setter Property="Cursor" Value="Hand" />
@@ -183,7 +183,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Circle" CornerRadius="24" Background="{TemplateBinding Background}">
+                    <Border x:Name="Circle" CornerRadius="{DynamicResource Radius.Back}" Background="{TemplateBinding Background}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <ControlTemplate.Triggers>
@@ -198,8 +198,8 @@
 
     <!-- Minimize, maximize, and close. -->
     <Style x:Key="CaptionButton" TargetType="Button">
-        <Setter Property="Width" Value="46" />
-        <Setter Property="Height" Value="48" />
+        <Setter Property="Width" Value="{DynamicResource Size.Caption.Width}" />
+        <Setter Property="Height" Value="{DynamicResource Size.Caption.Height}" />
         <Setter Property="Foreground" Value="{DynamicResource Brush.muted}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="IsTabStop" Value="False" />
@@ -230,8 +230,8 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Area" Property="Background" Value="#C42B1C" />
-                            <Setter Property="Foreground" Value="White" />
+                            <Setter TargetName="Area" Property="Background" Value="{DynamicResource Brush.caption-close}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Brush.on-caption-close}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -244,40 +244,40 @@
     <!-- Title bar (UX-N-006): the app name and the window buttons. -->
     <Style x:Key="Shell.TitleBarBrand" TargetType="StackPanel">
         <Setter Property="Orientation" Value="Horizontal" />
-        <Setter Property="Margin" Value="16,0,0,0" />
+        <Setter Property="Margin" Value="{DynamicResource Inset.TitleBar.Brand}" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style x:Key="Shell.TitleBarDot" TargetType="Ellipse">
-        <Setter Property="Width" Value="14" />
-        <Setter Property="Height" Value="14" />
+        <Setter Property="Width" Value="{DynamicResource Size.TitleBar.Dot}" />
+        <Setter Property="Height" Value="{DynamicResource Size.TitleBar.Dot}" />
         <Setter Property="Fill" Value="{DynamicResource Brush.accent}" />
     </Style>
     <Style x:Key="Shell.TitleBarName" TargetType="TextBlock">
-        <Setter Property="Margin" Value="10,0,0,0" />
+        <Setter Property="Margin" Value="{DynamicResource Inset.TitleBar.Name}" />
         <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontSize" Value="{DynamicResource Type.TitleBar.Size}" />
         <Setter Property="Foreground" Value="{DynamicResource Brush.muted}" />
     </Style>
     <Style x:Key="Shell.CaptionGlyph" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource SymbolThemeFontFamily}" />
-        <Setter Property="FontSize" Value="10" />
+        <Setter Property="FontSize" Value="{DynamicResource Type.Glyph.Size}" />
     </Style>
 
     <!-- The three tab placements (UX-N-010). -->
     <Style x:Key="Shell.Sidebar" TargetType="Border">
-        <Setter Property="Width" Value="240" />
-        <Setter Property="Padding" Value="12,16" />
+        <Setter Property="Width" Value="{DynamicResource Size.Sidebar.Width}" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.Sidebar}" />
         <Setter Property="Background" Value="{DynamicResource Brush.surface-2}" />
     </Style>
     <Style x:Key="Shell.Rail" TargetType="Border">
-        <Setter Property="Width" Value="112" />
-        <Setter Property="Padding" Value="0,24,0,0" />
+        <Setter Property="Width" Value="{DynamicResource Size.Rail.Width}" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.Rail}" />
         <Setter Property="Background" Value="{DynamicResource Brush.surface-2}" />
     </Style>
     <Style x:Key="Shell.BottomBar" TargetType="Border">
         <Setter Property="VerticalAlignment" Value="Bottom" />
-        <Setter Property="Margin" Value="12,0,12,16" />
-        <Setter Property="Padding" Value="4" />
+        <Setter Property="Margin" Value="{DynamicResource Inset.BottomBar.Margin}" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.BottomBar}" />
         <Setter Property="CornerRadius" Value="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource PillRadius}}" />
         <Setter Property="Background" Value="{DynamicResource Brush.surface-2}" />
         <Setter Property="Effect" Value="{DynamicResource Effect.shadow}" />
@@ -285,39 +285,39 @@
 
     <!-- An icon in the More menu: 20 px (UX-V-054). -->
     <Style x:Key="Shell.MenuIcon" TargetType="Viewbox">
-        <Setter Property="Width" Value="20" />
-        <Setter Property="Height" Value="20" />
+        <Setter Property="Width" Value="{DynamicResource Size.Icon.Menu}" />
+        <Setter Property="Height" Value="{DynamicResource Size.Icon.Menu}" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style x:Key="Shell.MenuIconFill" TargetType="Path">
-        <Setter Property="Width" Value="24" />
-        <Setter Property="Height" Value="24" />
+        <Setter Property="Width" Value="{DynamicResource Size.Icon}" />
+        <Setter Property="Height" Value="{DynamicResource Size.Icon}" />
         <Setter Property="Fill" Value="{DynamicResource Brush.text}" />
     </Style>
 
     <!-- The More button's icons, drawn in the background color on the text-colored circle. -->
     <Style x:Key="Shell.MoreIcon" TargetType="Path">
-        <Setter Property="Width" Value="24" />
-        <Setter Property="Height" Value="24" />
+        <Setter Property="Width" Value="{DynamicResource Size.Icon}" />
+        <Setter Property="Height" Value="{DynamicResource Size.Icon}" />
         <Setter Property="Fill" Value="{DynamicResource Brush.bg}" />
         <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
         <Setter Property="RenderTransform">
             <Setter.Value>
-                <ScaleTransform ScaleX="0.84" ScaleY="0.84" />
+                <ScaleTransform ScaleX="{StaticResource Scale.Icon.More}" ScaleY="{StaticResource Scale.Icon.More}" />
             </Setter.Value>
         </Setter>
     </Style>
     <Style x:Key="Shell.CloseIcon" TargetType="Path">
-        <Setter Property="Width" Value="24" />
-        <Setter Property="Height" Value="24" />
-        <Setter Property="StrokeThickness" Value="2.4" />
+        <Setter Property="Width" Value="{DynamicResource Size.Icon}" />
+        <Setter Property="Height" Value="{DynamicResource Size.Icon}" />
+        <Setter Property="StrokeThickness" Value="{DynamicResource Stroke.Icon.Heavy}" />
         <Setter Property="StrokeStartLineCap" Value="Round" />
         <Setter Property="StrokeEndLineCap" Value="Round" />
         <Setter Property="Stroke" Value="{DynamicResource Brush.bg}" />
         <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
         <Setter Property="RenderTransform">
             <Setter.Value>
-                <ScaleTransform ScaleX="0.75" ScaleY="0.75" />
+                <ScaleTransform ScaleX="{StaticResource Scale.Icon.Close}" ScaleY="{StaticResource Scale.Icon.Close}" />
             </Setter.Value>
         </Setter>
     </Style>

@@ -8,7 +8,7 @@
     <!-- Card: radius 28 (UX-V-018). -->
     <Style x:Key="Surface.Card" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource Brush.surface}" />
-        <Setter Property="CornerRadius" Value="{StaticResource Radius.Card}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource Radius.Card}" />
         <Setter Property="Padding" Value="{DynamicResource Layout.CardPadding}" />
         <Setter Property="Effect" Value="{DynamicResource Effect.shadow}" />
     </Style>
@@ -16,9 +16,9 @@
     <!-- Row: radius 20 (UX-V-017), at least 64 high. -->
     <Style x:Key="Surface.Row" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource Brush.surface}" />
-        <Setter Property="CornerRadius" Value="{StaticResource Radius.Row}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource Radius.Row}" />
         <Setter Property="Padding" Value="{DynamicResource Layout.RowPadding}" />
-        <Setter Property="MinHeight" Value="64" />
+        <Setter Property="MinHeight" Value="{DynamicResource Size.Row.Height}" />
         <Setter Property="Effect" Value="{DynamicResource Effect.shadow}" />
     </Style>
 
@@ -31,7 +31,7 @@
     <!-- Panel: radius 32 (UX-V-019), for the large areas of a tablet or desktop layout. -->
     <Style x:Key="Surface.Panel" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource Brush.surface}" />
-        <Setter Property="CornerRadius" Value="{StaticResource Radius.Panel}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource Radius.Panel}" />
         <Setter Property="Padding" Value="{DynamicResource Layout.CardPadding}" />
         <Setter Property="Effect" Value="{DynamicResource Effect.shadow}" />
     </Style>
@@ -40,8 +40,8 @@
     <Style x:Key="Surface.Chip" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource Brush.surface-2}" />
         <Setter Property="CornerRadius" Value="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource PillRadius}}" />
-        <Setter Property="Padding" Value="12,0" />
-        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.Chip}" />
+        <Setter Property="Height" Value="{DynamicResource Size.Chip.Height}" />
         <Setter Property="HorizontalAlignment" Value="Left" />
     </Style>
 

@@ -17,10 +17,6 @@ namespace GameControllerForZwift.UI.WPF.Views
     {
         #region Fields
 
-        internal const double MaximumPickerWidth = 420;
-        private const double TwoColumnBreakpointWidth = 900;
-        private const double LandscapeControllerColumnWidth = 376;
-
         public ControllerSetupViewModel ViewModel => (ControllerSetupViewModel)DataContext;
 
         private static readonly TimeSpan NoticeDuration = TimeSpan.FromSeconds(6);
@@ -62,11 +58,11 @@ namespace GameControllerForZwift.UI.WPF.Views
 
             // The gap below and beside the controller card is the card gap of the size class.
             double cardGap = TryFindResource("Layout.CardGap") as double? ?? 0;
-            bool isLandscapeTwoColumn = pageWidth >= TwoColumnBreakpointWidth;
+            bool isLandscapeTwoColumn = pageWidth >= Token("Size.Breakpoint.TwoColumn");
 
             if (isLandscapeTwoColumn)
             {
-                ControllerColumn.Width = new GridLength(LandscapeControllerColumnWidth);
+                ControllerColumn.Width = new GridLength(Token("Size.DiagramColumn"));
                 DetailsColumn.Width = new GridLength(1, GridUnitType.Star);
                 Grid.SetColumn(ControllerVisualCard, 0);
                 Grid.SetRow(ControllerVisualCard, 0);
@@ -89,8 +85,10 @@ namespace GameControllerForZwift.UI.WPF.Views
 
             // The picker never grows wider than the page minus its padding.
             double padding = TryFindResource("Layout.PagePadding") is Thickness page ? page.Left + page.Right : 0;
-            ConfigurationComboBox.Width = Math.Clamp(pageWidth - padding, 240, MaximumPickerWidth);
+            ConfigurationComboBox.Width = Math.Clamp(pageWidth - padding, Token("Size.PickerFloorWidth"), Token("Size.PickerMaxWidth"));
         }
+
+        private double Token(string key) => (double)FindResource(key);
 
         private void SetScreenActive(bool active)
         {

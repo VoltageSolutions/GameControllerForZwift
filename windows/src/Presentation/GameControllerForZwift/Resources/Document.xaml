@@ -17,19 +17,19 @@
 
     <Style x:Key="{x:Static markdig:Styles.Heading1StyleKey}" TargetType="Paragraph">
         <Setter Property="FontSize" Value="{DynamicResource Layout.TitleSize}" />
-        <Setter Property="FontWeight" Value="ExtraBold" />
-        <Setter Property="Margin" Value="0,24,0,8" />
+        <Setter Property="FontWeight" Value="{DynamicResource Type.Weight.Heavy}" />
+        <Setter Property="Margin" Value="{DynamicResource Inset.Heading}" />
     </Style>
     <Style x:Key="{x:Static markdig:Styles.Heading2StyleKey}" TargetType="Paragraph">
-        <Setter Property="FontSize" Value="20" />
-        <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="Margin" Value="0,24,0,8" />
+        <Setter Property="FontSize" Value="{DynamicResource Type.Heading2.Size}" />
+        <Setter Property="FontWeight" Value="{DynamicResource Type.Weight.Bold}" />
+        <Setter Property="Margin" Value="{DynamicResource Inset.Heading}" />
     </Style>
     <Style x:Key="{x:Static markdig:Styles.Heading3StyleKey}" TargetType="Paragraph">
-        <Setter Property="FontSize" Value="17" />
-        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="{DynamicResource Type.Heading3.Size}" />
+        <Setter Property="FontWeight" Value="{DynamicResource Type.Weight.Bold}" />
         <Setter Property="Foreground" Value="{DynamicResource Brush.muted}" />
-        <Setter Property="Margin" Value="0,16,0,4" />
+        <Setter Property="Margin" Value="{DynamicResource Inset.Heading.Minor}" />
     </Style>
     <Style x:Key="{x:Static markdig:Styles.Heading4StyleKey}" TargetType="Paragraph" BasedOn="{StaticResource {x:Static markdig:Styles.Heading3StyleKey}}" />
     <Style x:Key="{x:Static markdig:Styles.Heading5StyleKey}" TargetType="Paragraph" BasedOn="{StaticResource {x:Static markdig:Styles.Heading3StyleKey}}" />
@@ -37,7 +37,7 @@
 
     <Style x:Key="{x:Static markdig:Styles.HyperlinkStyleKey}" TargetType="Hyperlink">
         <Setter Property="Foreground" Value="{DynamicResource Brush.accent-ink}" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontWeight" Value="{DynamicResource Type.Weight.SemiBold}" />
     </Style>
 
     <Style x:Key="{x:Static markdig:Styles.CodeStyleKey}" TargetType="Run">
@@ -47,7 +47,7 @@
     <Style x:Key="{x:Static markdig:Styles.CodeBlockStyleKey}" TargetType="Paragraph">
         <Setter Property="FontFamily" Value="Consolas" />
         <Setter Property="Background" Value="{DynamicResource Brush.surface-2}" />
-        <Setter Property="Padding" Value="12" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.CodeBlock}" />
     </Style>
 
 </ResourceDictionary>
