@@ -4,6 +4,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:controls="clr-namespace:GameControllerForZwift.UI.WPF.Controls"
+    xmlns:views="clr-namespace:GameControllerForZwift.UI.WPF.Views.Setup"
     xmlns:loc="clr-namespace:GameControllerForZwift.UI.WPF.Localization"
     Title="{loc:Loc WindowTitle}"
     d:DesignHeight="650"
@@ -47,7 +48,20 @@
             </Button>
         </Grid>
 
+        <!-- First run takes the whole window: no tabs and no More button (docs/spec/screens/setup.md). -->
+        <views:SetupView x:Name="SetupHost" Grid.Row="1" DataContext="{Binding ViewModel.Setup}"
+                         Visibility="{Binding DataContext.ViewModel.IsFirstRun, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BooleanToVisibility}}" />
+
         <Grid x:Name="ShellGrid" Grid.Row="1">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding ViewModel.IsFirstRun}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />

@@ -1,0 +1,52 @@
+<UserControl x:Class="GameControllerForZwift.UI.WPF.Views.Setup.SetupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:GameControllerForZwift.UI.WPF.Controls"
+             xmlns:loc="clr-namespace:GameControllerForZwift.UI.WPF.Localization"
+             xmlns:local="clr-namespace:GameControllerForZwift.UI.WPF.Views.Setup"
+             xmlns:pages="clr-namespace:GameControllerForZwift.UI.WPF.Views"
+             xmlns:setup="clr-namespace:GameControllerForZwift.UI.WPF.ViewModels.Setup"
+             AutomationProperties.AutomationId="SetupPage">
+    <!-- docs/spec/screens/setup.md: Back and the step indicator over the screen that shows. -->
+    <UserControl.Resources>
+        <DataTemplate DataType="{x:Type setup:ConnectStepViewModel}">
+            <local:ConnectView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type setup:ChooseStepViewModel}">
+            <local:ChooseView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type setup:PairBluetoothStepViewModel}">
+            <local:PairBluetoothView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type setup:NetworkStepViewModel}">
+            <local:NetworkView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type setup:PairZwiftStepViewModel}">
+            <local:PairZwiftView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type setup:TryShiftStepViewModel}">
+            <local:TryShiftView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type setup:ChecksStepViewModel}">
+            <local:ChecksView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type setup:HelpStepViewModel}">
+            <pages:HelpPage DataContext="{Binding Help}" />
+        </DataTemplate>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <controls:Stack Orientation="Horizontal" Gap="{StaticResource Space.16}" Margin="{DynamicResource Layout.BackMargin}">
+            <Button x:Name="BackButton" Style="{StaticResource BackButton}" Command="{Binding BackCommand}"
+                    AutomationProperties.AutomationId="SetupBackButton" AutomationProperties.Name="{loc:Loc NavBack}"
+                    Visibility="{Binding CanGoBack, Converter={StaticResource BooleanToVisibility}}">
+                <Path Style="{StaticResource IconStroke}" Data="{StaticResource Icon.Back}" />
+            </Button>
+            <controls:StepIndicator x:Name="Indicator" CurrentStep="{Binding StepNumber, Mode=OneWay}" AutomationProperties.AutomationId="SetupStepIndicator" />
+        </controls:Stack>
+        <ContentControl x:Name="StepContent" Grid.Row="1" Content="{Binding Current}" IsTabStop="False" Focusable="False" />
+    </Grid>
+</UserControl>

@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using GameControllerForZwift.UI.WPF.Localization;
 using GameControllerForZwift.UI.WPF.Navigation;
 using GameControllerForZwift.UI.WPF.ViewModels;
+using GameControllerForZwift.UI.WPF.ViewModels.Setup;
 using System.ComponentModel;
 
 namespace GameControllerForZwift.UI.WPF
@@ -73,6 +74,7 @@ namespace GameControllerForZwift.UI.WPF
         private readonly INavigationService _navigationService;
         private readonly ZwiftStatus _zwiftStatus;
         private readonly bool _showsStyleGallery;
+        private SetupFlowViewModel? _setup;
 
         public MainWindowViewModel(INavigationService navigationService, ZwiftStatus? zwiftStatus = null)
         {
@@ -205,9 +207,57 @@ namespace GameControllerForZwift.UI.WPF
             _navigationService.NavigateTo<SupportViewModel>();
         }
 
-        [RelayCommand(CanExecute = nameof(CanGoBack))]
+        /// <summary>First run, while it is showing. It replaces the whole shell, so there are no tabs and no More button.</summary>
+        public SetupFlowViewModel? Setup
+        {
+            get => _setup;
+            set
+            {
+                if (ReferenceEquals(_setup, value))
+                {
+                    return;
+                }
+
+                if (_setup is not null)
+                {
+                    _setup.PropertyChanged -= OnSetupPropertyChanged;
+                }
+
+                _setup = value;
+                if (_setup is not null)
+                {
+                    _setup.PropertyChanged += OnSetupPropertyChanged;
+                    IsMoreMenuOpen = false;
+                }
+
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(IsFirstRun));
+                BackCommand.NotifyCanExecuteChanged();
+            }
+        }
+
+        /// <summary>True while first run is showing.</summary>
+        public bool IsFirstRun => Setup is not null;
+
+        private void OnSetupPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(SetupFlowViewModel.CanGoBack))
+            {
+                BackCommand.NotifyCanExecuteChanged();
+            }
+        }
+
+        private bool CanBack() => Setup?.CanGoBack ?? CanGoBack;
+
+        [RelayCommand(CanExecute = nameof(CanBack))]
         private void Back()
         {
+            if (Setup is not null)
+            {
+                Setup.Back();
+                return;
+            }
+
             IsMoreMenuOpen = false;
             _navigationService.GoBack();
         }

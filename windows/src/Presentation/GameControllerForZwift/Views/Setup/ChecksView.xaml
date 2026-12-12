@@ -1,0 +1,38 @@
+<UserControl x:Class="GameControllerForZwift.UI.WPF.Views.Setup.ChecksView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:GameControllerForZwift.UI.WPF.Controls"
+             xmlns:loc="clr-namespace:GameControllerForZwift.UI.WPF.Localization">
+    <controls:ScreenPage>
+        <controls:SetupColumns SideWidth="{StaticResource Size.SideColumn}" Gap="{StaticResource Space.32}">
+            <controls:Stack Gap="{DynamicResource Layout.CardGap}">
+                <TextBlock x:Name="PageTitle" Style="{StaticResource Text.PageTitle}" Text="{loc:Loc SetupChecksTitle}"
+                           AutomationProperties.AutomationId="SetupPageTitle" AutomationProperties.HeadingLevel="Level1" />
+                <TextBlock Style="{StaticResource Text.Lead}" Text="{loc:Loc SetupChecksBody}" />
+                <TextBlock x:Name="Summary" Style="{StaticResource Text.RowTitle}" Text="{Binding Summary}" />
+            </controls:Stack>
+            <Border Style="{StaticResource Surface.Card}" VerticalAlignment="Top">
+                <controls:Stack Gap="{DynamicResource Layout.CardGap}">
+                    <ItemsControl x:Name="Steps" ItemsSource="{Binding Checks}" IsTabStop="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <controls:Stack Gap="{StaticResource Space.12}" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{StaticResource Text.Body}" Text="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </controls:Stack>
+            </Border>
+            <controls:Stack Gap="{DynamicResource Layout.RowGap}">
+                <Button x:Name="TryAgainButton" Style="{StaticResource Button.Primary}" HorizontalAlignment="Stretch" MaxWidth="{StaticResource Size.ButtonMaxWidth}"
+                        Command="{Binding TryAgainCommand}" Content="{loc:Loc SetupTryAgain}" AutomationProperties.AutomationId="SetupTryAgainButton" />
+                <Button x:Name="SkipButton" Style="{StaticResource Button.Secondary}" Command="{Binding SkipCommand}" Content="{loc:Loc SetupSkip}"
+                        AutomationProperties.AutomationId="SetupSkipButton" />
+            </controls:Stack>
+        </controls:SetupColumns>
+    </controls:ScreenPage>
+</UserControl>

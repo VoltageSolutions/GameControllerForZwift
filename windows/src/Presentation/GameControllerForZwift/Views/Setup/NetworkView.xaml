@@ -1,0 +1,55 @@
+<UserControl x:Class="GameControllerForZwift.UI.WPF.Views.Setup.NetworkView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:GameControllerForZwift.UI.WPF.Controls"
+             xmlns:loc="clr-namespace:GameControllerForZwift.UI.WPF.Localization">
+    <controls:ScreenPage>
+        <controls:SetupColumns SideWidth="{StaticResource Size.SideColumn}" Gap="{StaticResource Space.32}">
+            <controls:Stack Gap="{DynamicResource Layout.CardGap}">
+                <TextBlock x:Name="PageTitle" Style="{StaticResource Text.PageTitle}" Text="{loc:Loc SetupNetworkTitle}"
+                           AutomationProperties.AutomationId="SetupPageTitle" AutomationProperties.HeadingLevel="Level1" />
+                <TextBlock Style="{StaticResource Text.Lead}" Text="{loc:Loc SetupNetworkBody}" />
+                <TextBlock Style="{StaticResource Text.Body}" Text="{loc:Loc SetupNetworkReason}" />
+            </controls:Stack>
+            <Border Style="{StaticResource Surface.Card}" VerticalAlignment="Top">
+                <controls:Stack Gap="{DynamicResource Layout.CardGap}">
+                    <TextBlock Style="{StaticResource Text.Title}" Text="{loc:Loc SetupNetworkAsks}" AutomationProperties.HeadingLevel="Level2" />
+                    <Border Style="{StaticResource Surface.Row}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="{StaticResource Gap.12}" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <controls:Stack VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource Text.RowTitle}" Text="{loc:Loc SetupNetworkPrivate}" />
+                                <TextBlock Style="{StaticResource Text.RowCaption}" Text="{loc:Loc SetupNetworkPrivateDetail}" />
+                            </controls:Stack>
+                            <Viewbox Grid.Column="2" Width="{StaticResource Size.Icon}" Height="{StaticResource Size.Icon}" VerticalAlignment="Center">
+                                <Path Style="{StaticResource IconStroke}" Data="{StaticResource Icon.Check}" Stroke="{DynamicResource Brush.text}" />
+                            </Viewbox>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource Surface.Row}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="{StaticResource Gap.12}" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <controls:Stack VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource Text.RowTitle}" Text="{loc:Loc SetupNetworkPublic}" />
+                                <TextBlock Style="{StaticResource Text.RowCaption}" Text="{loc:Loc SetupNetworkPublicDetail}" />
+                            </controls:Stack>
+                            
+                        </Grid>
+                    </Border>
+                </controls:Stack>
+            </Border>
+            <controls:Stack Gap="{DynamicResource Layout.RowGap}">
+                <Button x:Name="ContinueButton" Style="{StaticResource Button.Primary}" HorizontalAlignment="Stretch" MaxWidth="{StaticResource Size.ButtonMaxWidth}"
+                        Command="{Binding ContinueCommand}" Content="{loc:Loc SetupContinueButton}" AutomationProperties.AutomationId="SetupContinueButton" />
+            </controls:Stack>
+        </controls:SetupColumns>
+    </controls:ScreenPage>
+</UserControl>

@@ -1,0 +1,40 @@
+<UserControl x:Class="GameControllerForZwift.UI.WPF.Views.Setup.ConnectView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:GameControllerForZwift.UI.WPF.Controls"
+             xmlns:loc="clr-namespace:GameControllerForZwift.UI.WPF.Localization">
+    <controls:ScreenPage>
+        <controls:SetupColumns SideWidth="{StaticResource Size.SideColumn}" Gap="{StaticResource Space.32}">
+            <controls:Stack Gap="{DynamicResource Layout.CardGap}">
+                <controls:Stack Gap="{StaticResource Space.8}">
+                    <controls:VoltageWordmark x:Name="Wordmark" Height="{StaticResource Space.32}" HorizontalAlignment="Left"
+                                              AutomationProperties.AutomationId="SetupWordmark" AutomationProperties.Name="{loc:Loc RideWordmarkName}" />
+                    <TextBlock Style="{StaticResource Text.Lead}" Text="{loc:Loc SetupTagline}" />
+                </controls:Stack>
+                <TextBlock x:Name="PageTitle" Style="{StaticResource Text.PageTitle}" Text="{loc:Loc SetupConnectTitle}"
+                           AutomationProperties.AutomationId="SetupPageTitle" AutomationProperties.HeadingLevel="Level1" />
+                <TextBlock Style="{StaticResource Text.Body}" Text="{loc:Loc SetupConnectPrompt}" />
+            </controls:Stack>
+            <Border Style="{StaticResource Surface.Card}" VerticalAlignment="Top">
+                <controls:Stack Gap="{DynamicResource Layout.CardGap}">
+                    <Viewbox Width="{StaticResource Size.DiagramWidth}" Height="{StaticResource Size.DiagramHeight}" HorizontalAlignment="Center">
+                        <controls:ControllerDiagramView x:Name="Diagram" Width="{StaticResource Size.DiagramWidth}" Height="{StaticResource Size.DiagramHeight}"
+                                                        Kind="{Binding Kind, Mode=OneWay}" SelectedInput="{Binding PressedInput, Mode=OneWay}" />
+                    </Viewbox>
+                    <TextBlock Style="{StaticResource Text.RowTitle}" HorizontalAlignment="Center" Text="{loc:Loc SetupLooking}"
+                               Visibility="{Binding IsLooking, Converter={StaticResource BooleanToVisibility}}" />
+                    <TextBlock x:Name="PressedStatusText" Style="{StaticResource Text.RowTitle}" Text="{Binding PressedStatus, NotifyOnTargetUpdated=True}"
+                               Binding.TargetUpdated="PressedStatusText_TargetUpdated" AutomationProperties.LiveSetting="Polite"
+                               HorizontalAlignment="Center" AutomationProperties.AutomationId="SetupPressAnyButtonStatus" />
+                </controls:Stack>
+            </Border>
+            <controls:Stack Gap="{DynamicResource Layout.RowGap}">
+                <Button x:Name="ContinueButton" Style="{StaticResource Button.Primary}" HorizontalAlignment="Stretch" MaxWidth="{StaticResource Size.ButtonMaxWidth}"
+                        Command="{Binding ContinueCommand}" Content="{loc:Loc SetupContinueButton}" AutomationProperties.AutomationId="SetupContinueButton" />
+                <Button x:Name="PairButton" Style="{StaticResource Button.Secondary}" Command="{Binding PairBluetoothCommand}" Content="{loc:Loc SetupPairBluetoothButton}"
+                        AutomationProperties.AutomationId="SetupPairBluetoothButton" />
+                <TextBlock Style="{StaticResource Text.Caption}" Text="{loc:Loc SetupUsbHint}" />
+            </controls:Stack>
+        </controls:SetupColumns>
+    </controls:ScreenPage>
+</UserControl>
