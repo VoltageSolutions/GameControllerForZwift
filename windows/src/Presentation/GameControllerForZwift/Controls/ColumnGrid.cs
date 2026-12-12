@@ -13,12 +13,18 @@ namespace GameControllerForZwift.UI.WPF.Controls
         /// <summary>Identifies <see cref="MinColumnWidth"/>.</summary>
         public static readonly DependencyProperty MinColumnWidthProperty = DependencyProperty.Register(
             nameof(MinColumnWidth), typeof(double), typeof(ColumnGrid),
-            new FrameworkPropertyMetadata(320.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
+            new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
 
         /// <summary>Identifies <see cref="Gap"/>.</summary>
         public static readonly DependencyProperty GapProperty = DependencyProperty.Register(
             nameof(Gap), typeof(double), typeof(ColumnGrid),
             new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
+
+        /// <summary>Creates the panel with its least column width from the tokens.</summary>
+        public ColumnGrid()
+        {
+            SetResourceReference(MinColumnWidthProperty, "Size.RowMinWidth");
+        }
 
         /// <summary>Gets or sets the least width of a column.</summary>
         public double MinColumnWidth
@@ -36,7 +42,7 @@ namespace GameControllerForZwift.UI.WPF.Controls
 
         /// <summary>How many columns fit in a width. At least one.</summary>
         public static int ColumnCount(double width, double minColumnWidth, double gap) =>
-            double.IsInfinity(width) ? 1 : Math.Max(1, (int)Math.Floor((width + gap) / (minColumnWidth + gap)));
+            double.IsInfinity(width) || minColumnWidth + gap <= 0 ? 1 : Math.Max(1, (int)Math.Floor((width + gap) / (minColumnWidth + gap)));
 
         private List<UIElement> Shown => InternalChildren.Cast<UIElement>().Where(c => c.Visibility != Visibility.Collapsed).ToList();
 

@@ -57,4 +57,200 @@
     <Thickness x:Key="Inset.Reader">0,16,0,0</Thickness>
     <Thickness x:Key="Inset.DialogButton">6,0,6,0</Thickness>
 
+    <!-- Type roles that are one size in every size class. The sizes that vary are Layout.* keys. -->
+    <sys:Double x:Key="CaptionFontSize">12</sys:Double>
+    <sys:Double x:Key="BodyFontSize">14</sys:Double>
+    <sys:Double x:Key="SubtitleFontSize">20</sys:Double>
+    <sys:Double x:Key="TitleFontSize">28</sys:Double>
+    <sys:Double x:Key="TitleLargeFontSize">40</sys:Double>
+    <FontWeight x:Key="Type.Weight.Regular">Normal</FontWeight>
+    <FontWeight x:Key="Type.Weight.SemiBold">SemiBold</FontWeight>
+    <FontWeight x:Key="Type.Weight.Bold">Bold</FontWeight>
+    <FontWeight x:Key="Type.Weight.Heavy">ExtraBold</FontWeight>
+    <sys:Double x:Key="Type.Section.Size">17</sys:Double>
+    <sys:Double x:Key="Type.Lead.Size">20</sys:Double>
+    <sys:Double x:Key="Type.Lead.LineHeight">29</sys:Double>
+    <sys:Double x:Key="Type.RowTitle.Size">17</sys:Double>
+    <sys:Double x:Key="Type.RowCaption.Size">14</sys:Double>
+    <sys:Double x:Key="Type.Mark.Size">14</sys:Double>
+    <sys:Double x:Key="Type.Stat.Size">32</sys:Double>
+    <sys:Double x:Key="Type.Chip.Size">14</sys:Double>
+    <sys:Double x:Key="Type.Button.Size">16</sys:Double>
+    <sys:Double x:Key="Type.Button.Standard.Size">17</sys:Double>
+    <sys:Double x:Key="Type.Button.Primary.Size">18</sys:Double>
+    <sys:Double x:Key="Type.Field.Size">16</sys:Double>
+    <sys:Double x:Key="Type.Segment.Size">15</sys:Double>
+    <sys:Double x:Key="Type.Tab.Size">16</sys:Double>
+    <sys:Double x:Key="Type.Nav.Size">16</sys:Double>
+    <sys:Double x:Key="Type.Nav.Compact.Size">13</sys:Double>
+    <sys:Double x:Key="Type.Menu.Size">18</sys:Double>
+    <sys:Double x:Key="Type.TitleBar.Size">13</sys:Double>
+    <sys:Double x:Key="Type.Glyph.Size">10</sys:Double>
+    <sys:Double x:Key="Type.Heading2.Size">20</sys:Double>
+    <sys:Double x:Key="Type.Heading3.Size">17</sys:Double>
+    <Thickness x:Key="Inset.Section.Label">4,0,0,0</Thickness>
+    <Thickness x:Key="Inset.Heading">0,24,0,8</Thickness>
+    <Thickness x:Key="Inset.Heading.Minor">0,16,0,4</Thickness>
+    <Thickness x:Key="Inset.CodeBlock">12</Thickness>
+
+    <!-- Focus ring (UX-V-021): the ring is drawn outside the control by the offset plus the width. -->
+    <sys:Double x:Key="Size.Focus.Width">3</sys:Double>
+    <sys:Double x:Key="Size.Focus.Offset">2</sys:Double>
+    <Thickness x:Key="Border.Focus">3</Thickness>
+    <Thickness x:Key="Inset.Focus">-5</Thickness>
+    <CornerRadius x:Key="Radius.Focus">24</CornerRadius>
+    <CornerRadius x:Key="Radius.Focus.Field">19</CornerRadius>
+
+    <!-- Icons (UX-V-053, UX-V-054). Size.Icon is the grid an icon is drawn on. -->
+    <sys:Double x:Key="Stroke.Icon">2</sys:Double>
+    <sys:Double x:Key="Stroke.Icon.Heavy">2.4</sys:Double>
+    <sys:Double x:Key="Size.Icon.External">16</sys:Double>
+    <sys:Double x:Key="Size.Icon.Menu">20</sys:Double>
+    <sys:Double x:Key="Scale.Icon.Button">0.8</sys:Double>
+    <sys:Double x:Key="Scale.Icon.More">0.84</sys:Double>
+    <sys:Double x:Key="Scale.Icon.Close">0.75</sys:Double>
+    <Thickness x:Key="Inset.ButtonIcon">0,0,10,0</Thickness>
+
+    <!-- Buttons (UX-V-026 to UX-V-033). -->
+    <sys:Double x:Key="Size.Button.Height">48</sys:Double>
+    <sys:Double x:Key="Size.Button.Standard.Height">56</sys:Double>
+    <sys:Double x:Key="Size.Button.Primary.Height">60</sys:Double>
+    <sys:Double x:Key="Size.Button.MinWidth">120</sys:Double>
+    <sys:Double x:Key="Size.Button.Primary.MinWidth">160</sys:Double>
+    <Thickness x:Key="Inset.Button">24,0</Thickness>
+    <Thickness x:Key="Inset.Button.Standard">28,0</Thickness>
+    <Thickness x:Key="Inset.Button.Primary">28,0</Thickness>
+
+    <!-- Rows (UX-V-045). -->
+    <sys:Double x:Key="Size.Row.Height">64</sys:Double>
+    <sys:Double x:Key="Size.Row.ContentHeight">40</sys:Double>
+    <Thickness x:Key="Inset.Row.Line">0,2,0,0</Thickness>
+    <Thickness x:Key="Inset.Row.Trailing">16,0,0,0</Thickness>
+    <Thickness x:Key="Inset.Row.Mark">12,0,0,0</Thickness>
+
+    <!-- Segmented tracks and tabs (UX-V-048). -->
+    <Thickness x:Key="Inset.Track">4</Thickness>
+    <CornerRadius x:Key="Radius.Segment">22</CornerRadius>
+    <CornerRadius x:Key="Radius.Track">26</CornerRadius>
+    <Thickness x:Key="Inset.Tab">20,4</Thickness>
+
+    <!-- Fields and dropdowns (UX-V-039, UX-V-040). -->
+    <sys:Double x:Key="Size.Field.Height">48</sys:Double>
+    <sys:Double x:Key="Size.Field.MinWidth">160</sys:Double>
+    <CornerRadius x:Key="Radius.Field">14</CornerRadius>
+    <Thickness x:Key="Inset.Field.Dropdown">16,0,48,0</Thickness>
+    <Thickness x:Key="Inset.Field.Text">10,0</Thickness>
+    <Thickness x:Key="Inset.Field.Chevron">0,0,14,0</Thickness>
+    <CornerRadius x:Key="Radius.Dropdown">16</CornerRadius>
+    <Thickness x:Key="Inset.Dropdown">6</Thickness>
+    <Thickness x:Key="Inset.Dropdown.Shadow">8</Thickness>
+    <sys:Double x:Key="Offset.Dropdown.X">-8</sys:Double>
+    <sys:Double x:Key="Offset.Dropdown.Y">-2</sys:Double>
+    <sys:Double x:Key="Size.Dropdown.MaxHeight">360</sys:Double>
+    <sys:Double x:Key="Size.DropdownItem.Height">44</sys:Double>
+    <Thickness x:Key="Inset.DropdownItem">12,0</Thickness>
+    <CornerRadius x:Key="Radius.DropdownItem">10</CornerRadius>
+
+    <!-- Checkboxes, switches, and radio buttons (UX-V-041 to UX-V-043). -->
+    <sys:Double x:Key="Size.Choice.Box">22</sys:Double>
+    <CornerRadius x:Key="Radius.Choice">6</CornerRadius>
+    <Thickness x:Key="Border.Choice">2</Thickness>
+    <sys:Double x:Key="Stroke.Choice">2</sys:Double>
+    <sys:Double x:Key="Size.Choice.Check">16</sys:Double>
+    <Thickness x:Key="Inset.Choice.Check">-2</Thickness>
+    <sys:Double x:Key="Size.Choice.Dot">10</sys:Double>
+    <Thickness x:Key="Inset.Choice.Label">12,0,0,0</Thickness>
+    <Thickness x:Key="Inset.Switch.Label">0,0,16,0</Thickness>
+    <sys:Double x:Key="Size.Switch.Width">44</sys:Double>
+    <sys:Double x:Key="Size.Switch.Height">24</sys:Double>
+    <CornerRadius x:Key="Radius.Switch">12</CornerRadius>
+    <sys:Double x:Key="Size.Switch.Knob">14</sys:Double>
+    <Thickness x:Key="Inset.Switch.Knob">3,0</Thickness>
+
+    <!-- Chips and dialogs. -->
+    <sys:Double x:Key="Size.Chip.Height">32</sys:Double>
+    <Thickness x:Key="Inset.Chip">12,0</Thickness>
+    <sys:Double x:Key="Size.LiveChip.MinWidth">64</sys:Double>
+    <sys:Double x:Key="Size.LiveChip.Height">44</sys:Double>
+    <Thickness x:Key="Inset.LiveChip">10,0</Thickness>
+    <Thickness x:Key="Inset.Dialog.Body">24,20,24,24</Thickness>
+    <Thickness x:Key="Inset.Dialog.Footer">18,24</Thickness>
+
+    <!-- Picker lists. -->
+    <CornerRadius x:Key="Radius.PickerItem">14</CornerRadius>
+    <Thickness x:Key="Inset.PickerItem">12,6</Thickness>
+
+    <!-- Navigation (docs/spec/ux/navigation.md). -->
+    <sys:Double x:Key="Size.Nav.Sidebar.Height">48</sys:Double>
+    <CornerRadius x:Key="Radius.Nav.Sidebar">14</CornerRadius>
+    <Thickness x:Key="Inset.Nav.Sidebar">16,0</Thickness>
+    <Thickness x:Key="Inset.Nav.SidebarItem">0,0,0,4</Thickness>
+    <Thickness x:Key="Inset.Nav.SidebarLabel">12,0,0,0</Thickness>
+    <sys:Double x:Key="Size.Nav.Rail.Width">80</sys:Double>
+    <sys:Double x:Key="Size.Nav.Rail.Height">64</sys:Double>
+    <Thickness x:Key="Inset.Nav.RailItem">0,0,0,12</Thickness>
+    <Thickness x:Key="Inset.Nav.StackedLabel">0,2,0,0</Thickness>
+    <sys:Double x:Key="Size.Nav.Bottom.Height">56</sys:Double>
+    <CornerRadius x:Key="Radius.Nav.Bottom">28</CornerRadius>
+    <Thickness x:Key="Inset.Nav.BottomItem">1,0</Thickness>
+    <sys:Double x:Key="Size.Nav.Dot">14</sys:Double>
+    <sys:Double x:Key="Stroke.Nav.Dot">2</sys:Double>
+    <Thickness x:Key="Inset.Nav.Dot">0,-5,-6,0</Thickness>
+    <sys:Double x:Key="Size.Sidebar.Width">240</sys:Double>
+    <Thickness x:Key="Inset.Sidebar">12,16</Thickness>
+    <sys:Double x:Key="Size.Rail.Width">112</sys:Double>
+    <Thickness x:Key="Inset.Rail">0,24,0,0</Thickness>
+    <Thickness x:Key="Inset.BottomBar.Margin">12,0,12,16</Thickness>
+    <Thickness x:Key="Inset.BottomBar">4</Thickness>
+    <sys:Double x:Key="Size.More.Circle">40</sys:Double>
+    <CornerRadius x:Key="Radius.More">20</CornerRadius>
+    <sys:Double x:Key="Size.Back">48</sys:Double>
+    <CornerRadius x:Key="Radius.Back">24</CornerRadius>
+    <sys:Double x:Key="Size.Menu.Height">52</sys:Double>
+    <Thickness x:Key="Inset.Menu">16,0,20,0</Thickness>
+    <sys:Double x:Key="Size.Caption.Width">46</sys:Double>
+    <sys:Double x:Key="Size.Caption.Height">48</sys:Double>
+    <Thickness x:Key="Inset.TitleBar.Brand">16,0,0,0</Thickness>
+    <sys:Double x:Key="Size.TitleBar.Dot">14</sys:Double>
+    <Thickness x:Key="Inset.TitleBar.Name">10,0,0,0</Thickness>
+
+    <!-- Columns (UX-V-049), the controller workspace, and the legacy color tiles. -->
+    <sys:Double x:Key="Size.ColumnGap">48</sys:Double>
+    <sys:Double x:Key="Size.Breakpoint.TwoColumn">900</sys:Double>
+    <sys:Double x:Key="Size.DiagramColumn">376</sys:Double>
+    <sys:Double x:Key="Size.PickerFloorWidth">240</sys:Double>
+    <CornerRadius x:Key="Radius.Tile">8</CornerRadius>
+    <Thickness x:Key="Border.Hairline">1</Thickness>
+
+    <!-- Typefaces (UX-V-011). The app ships Figtree weights 400 to 800 in Assets/Fonts. Fluent control templates read
+         ContentControlThemeFontFamily, so every control uses Figtree too. -->
+    <FontFamily x:Key="Font.Figtree">pack://application:,,,/GameControllerForZwift;component/Assets/Fonts/#Figtree</FontFamily>
+    <FontFamily x:Key="ContentControlThemeFontFamily">pack://application:,,,/GameControllerForZwift;component/Assets/Fonts/#Figtree</FontFamily>
+    <FontFamily x:Key="Font.Mono">Consolas</FontFamily>
+
+    <!-- State opacities: the film over a control under the pointer or pressed, disabled and selected looks, and faded art. -->
+    <sys:Double x:Key="Opacity.Button.Hover">0.08</sys:Double>
+    <sys:Double x:Key="Opacity.Button.Pressed">0.16</sys:Double>
+    <sys:Double x:Key="Opacity.Row.Hover">0.06</sys:Double>
+    <sys:Double x:Key="Opacity.Row.Pressed">0.12</sys:Double>
+    <sys:Double x:Key="Opacity.Choice.Hover">0.85</sys:Double>
+    <sys:Double x:Key="Opacity.Disabled">0.5</sys:Double>
+    <sys:Double x:Key="Opacity.Selected">0.22</sys:Double>
+    <sys:Double x:Key="Opacity.Art.Faded">0.35</sys:Double>
+
+    <!-- Icons by place (UX-V-054). -->
+    <sys:Double x:Key="Size.Icon.Nav">22</sys:Double>
+    <sys:Double x:Key="Size.Icon.Back">24</sys:Double>
+
+    <!-- The window: its starting size, its least size, and the widths from which each navigation layout applies (UX-N-010). -->
+    <sys:Double x:Key="Size.Window.InitialWidth">1600</sys:Double>
+    <sys:Double x:Key="Size.Window.InitialHeight">800</sys:Double>
+    <sys:Double x:Key="Size.Window.MinWidth">400</sys:Double>
+    <sys:Double x:Key="Size.Window.MinHeight">450</sys:Double>
+    <sys:Double x:Key="Size.Breakpoint.Sidebar">1000</sys:Double>
+    <sys:Double x:Key="Size.Breakpoint.Rail">640</sys:Double>
+
+    <!-- How long a notice stays on screen (CFG-031). -->
+    <sys:Double x:Key="Duration.Notice.Seconds">6</sys:Double>
+
 </ResourceDictionary>
