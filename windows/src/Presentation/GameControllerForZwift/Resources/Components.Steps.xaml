@@ -11,6 +11,9 @@
     <sys:Double x:Key="Size.StepLineHeight">2</sys:Double>
     <CornerRadius x:Key="Radius.StepBadge">13</CornerRadius>
 
+    <!-- The space beside the text of a segment that sizes to its text. -->
+    <Thickness x:Key="Padding.Segment">12,0</Thickness>
+
     <Style TargetType="controls:StepIndicator">
         <Setter Property="Focusable" Value="False" />
         <Setter Property="IsTabStop" Value="False" />
