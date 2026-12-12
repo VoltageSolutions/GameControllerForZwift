@@ -1053,4 +1053,292 @@
     <value>Maybe later</value>
     <comment>Button on the one-time support message that dismisses it. The message does not come back.</comment>
   </data>
+  <data name="SetupStepsName" xml:space="preserve">
+    <value>Setup, step {0} of 2</value>
+    <comment>Screen reader name of the two-step setup progress indicator. {0} is the current step, 1 or 2.</comment>
+  </data>
+  <data name="SetupStepController" xml:space="preserve">
+    <value>Controller</value>
+    <comment>Setup: Setup progress indicator, a step label.</comment>
+  </data>
+  <data name="SetupStepZwift" xml:space="preserve">
+    <value>Zwift</value>
+    <comment>Setup: Setup progress indicator, a step label.</comment>
+  </data>
+  <data name="SetupTagline" xml:space="preserve">
+    <value>Shift and steer in Zwift with the controller you already own. Free, no account, no new hardware.</value>
+    <comment>Setup: Connect controller, the line that says what the app does.</comment>
+  </data>
+  <data name="SetupContinueButton" xml:space="preserve">
+    <value>Continue</value>
+    <comment>Setup: first run.</comment>
+  </data>
+  <data name="SetupConnectTitle" xml:space="preserve">
+    <value>Connect your controller</value>
+    <comment>Setup: Connect controller.</comment>
+  </data>
+  <data name="SetupConnectPrompt" xml:space="preserve">
+    <value>Press any button on your controller.</value>
+    <comment>Setup: Connect controller.</comment>
+  </data>
+  <data name="SetupPressedStatus" xml:space="preserve">
+    <value>Got it. That's your {0}.</value>
+    <comment>Setup: Connect controller, after the first press. {0} is the input name in lower case, for example left bumper.</comment>
+  </data>
+  <data name="SetupLooking" xml:space="preserve">
+    <value>Looking for your controller...</value>
+    <comment>Setup: Connect controller.</comment>
+  </data>
+  <data name="SetupPairBluetoothButton" xml:space="preserve">
+    <value>Pair a new Bluetooth controller</value>
+    <comment>Setup: Connect controller.</comment>
+  </data>
+  <data name="SetupUsbHint" xml:space="preserve">
+    <value>Or plug it in with a USB cable.</value>
+    <comment>Setup: Connect controller.</comment>
+  </data>
+  <data name="SetupChooseTitle" xml:space="preserve">
+    <value>Which controller should we use?</value>
+    <comment>Setup: Choose controller.</comment>
+  </data>
+  <data name="SetupChoosePrompt" xml:space="preserve">
+    <value>Press any button on the one you want.</value>
+    <comment>Setup: Choose controller.</comment>
+  </data>
+  <data name="SetupChooseNote" xml:space="preserve">
+    <value>The app uses one controller at a time.</value>
+    <comment>Setup: Choose controller.</comment>
+  </data>
+  <data name="SetupChooseButton" xml:space="preserve">
+    <value>Use this controller</value>
+    <comment>Setup: Choose controller.</comment>
+  </data>
+  <data name="SetupPairTitle" xml:space="preserve">
+    <value>Pair a Bluetooth controller</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupPairKindLabel" xml:space="preserve">
+    <value>What kind is it?</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupKindXbox" xml:space="preserve">
+    <value>Xbox</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupKindPlayStation" xml:space="preserve">
+    <value>PlayStation</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupKindSwitch" xml:space="preserve">
+    <value>Switch Pro</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupKindOther" xml:space="preserve">
+    <value>Something else</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupPairXbox1" xml:space="preserve">
+    <value>Press the Xbox button to turn the controller on.</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupPairXbox2" xml:space="preserve">
+    <value>Hold the pair button on the top edge until the Xbox light flashes fast.</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupPairXbox3" xml:space="preserve">
+    <value>In Windows, add the Xbox Wireless Controller.</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupPairPlayStation1" xml:space="preserve">
+    <value>Turn the controller off.</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupPairPlayStation2" xml:space="preserve">
+    <value>Hold Share or Create, then the PS button, until the light bar flashes.</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupPairPlayStation3" xml:space="preserve">
+    <value>In Windows, add the Wireless Controller.</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupPairSwitch1" xml:space="preserve">
+    <value>Charge the controller and keep it close to the computer.</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupPairSwitch2" xml:space="preserve">
+    <value>Hold the small sync button on the top edge until the lights move.</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupPairSwitch3" xml:space="preserve">
+    <value>In Windows, add the Pro Controller.</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupPairOther1" xml:space="preserve">
+    <value>Turn the controller off.</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupPairOther2" xml:space="preserve">
+    <value>Put it in pairing mode. Its manual says how.</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupPairOther3" xml:space="preserve">
+    <value>In Windows, add the controller.</value>
+    <comment>Setup: Pair a Bluetooth controller.</comment>
+  </data>
+  <data name="SetupOpenBluetooth" xml:space="preserve">
+    <value>Open Bluetooth settings</value>
+    <comment>Setup: Pair a Bluetooth controller, button that opens Windows Bluetooth settings.</comment>
+  </data>
+  <data name="SetupNetworkTitle" xml:space="preserve">
+    <value>Network permission</value>
+    <comment>Setup: Network permission.</comment>
+  </data>
+  <data name="SetupNetworkBody" xml:space="preserve">
+    <value>Windows will ask to let this app use your network. Choose Private networks.</value>
+    <comment>Setup: Network permission.</comment>
+  </data>
+  <data name="SetupNetworkReason" xml:space="preserve">
+    <value>Zwift finds the app over your local network.</value>
+    <comment>Setup: Network permission, second line.</comment>
+  </data>
+  <data name="SetupNetworkAsks" xml:space="preserve">
+    <value>When Windows asks</value>
+    <comment>Setup: Network permission.</comment>
+  </data>
+  <data name="SetupNetworkPrivate" xml:space="preserve">
+    <value>Private networks</value>
+    <comment>Setup: Network permission.</comment>
+  </data>
+  <data name="SetupNetworkPrivateDetail" xml:space="preserve">
+    <value>Your home Wi-Fi or cable. Choose this.</value>
+    <comment>Setup: Network permission.</comment>
+  </data>
+  <data name="SetupNetworkPublic" xml:space="preserve">
+    <value>Public networks</value>
+    <comment>Setup: Network permission.</comment>
+  </data>
+  <data name="SetupNetworkPublicDetail" xml:space="preserve">
+    <value>Cafés and airports. Not needed.</value>
+    <comment>Setup: Network permission.</comment>
+  </data>
+  <data name="SetupZwiftTitle" xml:space="preserve">
+    <value>Pair with Zwift</value>
+    <comment>Setup: Pair with Zwift. Keep Paired Devices, Power Source, Controls, and Voltage Gamepad as Zwift shows them.</comment>
+  </data>
+  <data name="SetupZwiftLead" xml:space="preserve">
+    <value>In Zwift, open Paired Devices and do these three steps.</value>
+    <comment>Setup: Pair with Zwift. Keep Paired Devices, Power Source, Controls, and Voltage Gamepad as Zwift shows them.</comment>
+  </data>
+  <data name="SetupZwiftWaiting" xml:space="preserve">
+    <value>Waiting for Zwift...</value>
+    <comment>Setup: Pair with Zwift, live status.</comment>
+  </data>
+  <data name="SetupZwiftConnected" xml:space="preserve">
+    <value>Zwift is connected</value>
+    <comment>Setup: Pair with Zwift, live status.</comment>
+  </data>
+  <data name="SetupZwiftTutorial" xml:space="preserve">
+    <value>The first time, Zwift shows a short Zwift Ride tutorial. Follow it with your controller.</value>
+    <comment>Setup: Pair with Zwift.</comment>
+  </data>
+  <data name="SetupZwiftSameNetwork" xml:space="preserve">
+    <value>Zwift can be on this computer or another device on the same network.</value>
+    <comment>Setup: Pair with Zwift.</comment>
+  </data>
+  <data name="SetupZwiftHelp" xml:space="preserve">
+    <value>Zwift can't find Voltage Gamepad?</value>
+    <comment>Setup: Pair with Zwift, link to help.</comment>
+  </data>
+  <data name="SetupTryTitle" xml:space="preserve">
+    <value>Try a shift</value>
+    <comment>Setup: Try a shift.</comment>
+  </data>
+  <data name="SetupTryBody" xml:space="preserve">
+    <value>Start pedaling in Zwift, then press {0}. Your gear should go up by one.</value>
+    <comment>Try a shift. {0} is the short label of the input mapped to Shift up, for example RB.</comment>
+  </data>
+  <data name="SetupTryBodyUnmapped" xml:space="preserve">
+    <value>Start pedaling in Zwift, then shift up. Your gear should go up by one.</value>
+    <comment>Setup: Try a shift.</comment>
+  </data>
+  <data name="SetupTryPressed" xml:space="preserve">
+    <value>You just pressed</value>
+    <comment>Setup: Try a shift.</comment>
+  </data>
+  <data name="SetupTryNothing" xml:space="preserve">
+    <value>Nothing pressed yet</value>
+    <comment>Setup: Try a shift.</comment>
+  </data>
+  <data name="SetupShiftQuestion" xml:space="preserve">
+    <value>Did your gear change?</value>
+    <comment>Setup: Try a shift.</comment>
+  </data>
+  <data name="SetupShiftYes" xml:space="preserve">
+    <value>Yes, it shifted</value>
+    <comment>Setup: Try a shift.</comment>
+  </data>
+  <data name="SetupShiftNo" xml:space="preserve">
+    <value>Not yet</value>
+    <comment>Setup: Try a shift.</comment>
+  </data>
+  <data name="SetupSkip" xml:space="preserve">
+    <value>Skip for now</value>
+    <comment>Setup: Try a shift and checks, link that ends setup.</comment>
+  </data>
+  <data name="SetupChecksTitle" xml:space="preserve">
+    <value>Let's find out why</value>
+    <comment>Setup: Shift did not work checks.</comment>
+  </data>
+  <data name="SetupChecksBody" xml:space="preserve">
+    <value>The fix is usually one of these, in Zwift.</value>
+    <comment>Setup: Shift did not work checks.</comment>
+  </data>
+  <data name="SetupChecksSent" xml:space="preserve">
+    <value>{0} sent to Zwift, {1}</value>
+    <comment>Checks screen. {0} is the function, for example Shift up, and {1} is how long ago, for example 2 seconds ago.</comment>
+  </data>
+  <data name="SetupChecksNothing" xml:space="preserve">
+    <value>No shift has gone to Zwift yet.</value>
+    <comment>Setup: Shift did not work checks, what the app knows.</comment>
+  </data>
+  <data name="SetupAgoNow" xml:space="preserve">
+    <value>just now</value>
+    <comment>Setup: Shift did not work checks, what the app knows.</comment>
+  </data>
+  <data name="SetupAgoSecond" xml:space="preserve">
+    <value>1 second ago</value>
+    <comment>Setup: Shift did not work checks, what the app knows.</comment>
+  </data>
+  <data name="SetupAgoSeconds" xml:space="preserve">
+    <value>{0} seconds ago</value>
+    <comment>How long ago a shift was sent. {0} is the number of seconds, 2 or more.</comment>
+  </data>
+  <data name="SetupAgoMinute" xml:space="preserve">
+    <value>1 minute ago</value>
+    <comment>Setup: Shift did not work checks, what the app knows.</comment>
+  </data>
+  <data name="SetupAgoMinutes" xml:space="preserve">
+    <value>{0} minutes ago</value>
+    <comment>How long ago a shift was sent. {0} is the number of minutes, 2 or more.</comment>
+  </data>
+  <data name="SetupCheckPedaling" xml:space="preserve">
+    <value>You are pedaling.</value>
+    <comment>Setup: Shift did not work checks.</comment>
+  </data>
+  <data name="SetupCheckControls" xml:space="preserve">
+    <value>Zwift has Voltage Gamepad under Controls.</value>
+    <comment>Setup: Shift did not work checks.</comment>
+  </data>
+  <data name="SetupCheckPowerSource" xml:space="preserve">
+    <value>Zwift has your trainer, not Voltage Gamepad, as Power Source.</value>
+    <comment>Setup: Shift did not work checks.</comment>
+  </data>
+  <data name="SetupCheckShifting" xml:space="preserve">
+    <value>Virtual shifting is on in Zwift.</value>
+    <comment>Setup: Shift did not work checks.</comment>
+  </data>
+  <data name="SetupTryAgain" xml:space="preserve">
+    <value>Try the shift again</value>
+    <comment>Setup: Shift did not work checks.</comment>
+  </data>
 </root>
