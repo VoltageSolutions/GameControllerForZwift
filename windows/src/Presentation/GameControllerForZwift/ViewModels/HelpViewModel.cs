@@ -18,9 +18,11 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
         private readonly IDialogService _dialogs;
         private readonly INavigationService _navigation;
         private readonly string _logsFolder;
+        private readonly Action? _openConnections;
 
-        public HelpViewModel(IDialogService dialogService, INavigationService navigationService, string? logsFolder = null)
+        public HelpViewModel(IDialogService dialogService, INavigationService navigationService, string? logsFolder = null, Action? openConnections = null)
         {
+            _openConnections = openConnections;
             ArgumentNullException.ThrowIfNull(dialogService);
             ArgumentNullException.ThrowIfNull(navigationService);
             _dialogs = dialogService;
@@ -40,7 +42,17 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
 
         /// <summary>Opens the Connections tab, where the steps for "Zwift can't find Voltage Gamepad" are (SCR-HELP-002).</summary>
         [RelayCommand]
-        private void OpenConnections() => _navigation.NavigateToRoot(typeof(ConnectionsViewModel));
+        private void OpenConnections()
+        {
+            // First run has no tabs, so it gives its own way back to the steps.
+            if (_openConnections is not null)
+            {
+                _openConnections();
+                return;
+            }
+
+            _navigation.NavigateToRoot(typeof(ConnectionsViewModel));
+        }
 
         /// <summary>Opens the log folder, creating it first (SCR-HELP-003).</summary>
         [RelayCommand]

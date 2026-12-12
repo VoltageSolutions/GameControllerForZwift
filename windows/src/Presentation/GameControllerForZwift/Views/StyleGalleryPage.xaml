@@ -14,6 +14,11 @@
                            Text="Every shared component in each state. Switch the app theme in Settings to see light, dark, and contrast themes. Resize the window to see the three size classes." />
             </controls:Stack>
 
+            <controls:Section Label="First run">
+                <Button x:Name="RunSetupAgainButton" Style="{StaticResource Button.Standard}" Command="{Binding RunSetupAgainCommand}"
+                        Content="Run setup again" AutomationProperties.AutomationId="RunSetupAgainButton" />
+            </controls:Section>
+
             <controls:Section Label="Type">
                 <controls:Stack Gap="{StaticResource Space.8}">
                     <TextBlock Style="{StaticResource Text.PageTitle}" Text="Page title" />

@@ -12,14 +12,15 @@ using GameControllerForZwift.UI.WPF;
 using GameControllerForZwift.UI.WPF.Controls;
 using GameControllerForZwift.UI.WPF.Dialogs;
 using GameControllerForZwift.UI.WPF.Navigation;
+using GameControllerForZwift.UI.WPF.Startup;
 using GameControllerForZwift.UI.WPF.Theme;
 using GameControllerForZwift.UI.WPF.ViewModels;
+using GameControllerForZwift.UI.WPF.ViewModels.Setup;
 using GameControllerForZwift.UI.WPF.Views;
 using GameControllerForZwift.WPF.Logging;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using System.IO;
-using System.Threading.Tasks;
 using System.Windows;
 
 namespace GameControllerForZwift
@@ -66,22 +67,8 @@ namespace GameControllerForZwift
             // Follows the controller and Zwift so a ride starts and ends by itself, whichever tab is showing (SCR-RIDE-036).
             ServiceProvider.GetRequiredService<RideViewModel>().StartTimer();
 
-            // Start the Zwift Ride output (Direct Connect server + mDNS advertisement) in the background. It always runs and is the only output.
-            {
-                var output = ServiceProvider.GetRequiredService<ZwiftRideOutputService>();
-                var logger = ServiceProvider.GetRequiredService<ILogger<App>>();
-                _ = Task.Run(async () =>
-                {
-                    try
-                    {
-                        await output.StartAsync();
-                    }
-                    catch (Exception ex)
-                    {
-                        LogStartFailed(logger, ex);
-                    }
-                });
-            }
+            // Starts the Zwift Ride output, or shows first run, which starts it later (SCR-SETUP-038).
+            ServiceProvider.GetRequiredService<FirstRun>().Run(mainWindow);
         }
 
         protected override void OnExit(ExitEventArgs e)
@@ -205,12 +192,21 @@ namespace GameControllerForZwift
             services.AddSingleton<HelpViewModel>();
             services.AddTransient<ZwiftFunctionSelectorViewModel>();
 
+            // First run (docs/spec/screens/setup.md) and the start of the network side.
+            services.AddSingleton(provider =>
+            {
+                var output = provider.GetRequiredService<ZwiftRideOutputService>();
+                return new NetworkStartup(() => output.StartAsync(), provider.GetRequiredService<ILogger<NetworkStartup>>());
+            });
+            services.AddSingleton(provider => new SetupFlowViewModel(
+                provider.GetRequiredService<ControllerSetupViewModel>(), provider.GetRequiredService<ZwiftStatus>(),
+                provider.GetRequiredService<NetworkStartup>(), provider.GetRequiredService<IDialogService>(),
+                provider.GetRequiredService<INavigationService>(), provider.GetRequiredService<TimeProvider>()));
+            services.AddSingleton<FirstRun>();
+
             // Register MainWindow with DI so it can receive MainWindowViewModel
             services.AddTransient<MainWindow>();
         }
-
-        [LoggerMessage(Level = LogLevel.Error, Message = "Failed to start the Zwift Ride output.")]
-        private static partial void LogStartFailed(ILogger logger, Exception exception);
     }
 
 }

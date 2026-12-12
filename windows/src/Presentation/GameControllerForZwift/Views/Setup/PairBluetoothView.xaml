@@ -1,0 +1,38 @@
+<UserControl x:Class="GameControllerForZwift.UI.WPF.Views.Setup.PairBluetoothView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:GameControllerForZwift.UI.WPF.Controls"
+             xmlns:loc="clr-namespace:GameControllerForZwift.UI.WPF.Localization">
+    <controls:ScreenPage>
+        <controls:SetupColumns SideWidth="{StaticResource Size.SideColumn}" Gap="{StaticResource Space.32}">
+            <controls:Stack Gap="{DynamicResource Layout.CardGap}">
+                <TextBlock x:Name="PageTitle" Style="{StaticResource Text.PageTitle}" Text="{loc:Loc SetupPairTitle}"
+                           AutomationProperties.AutomationId="SetupPageTitle" AutomationProperties.HeadingLevel="Level1" />
+                <controls:Section Label="{loc:Loc SetupPairKindLabel}">
+                    <ListBox x:Name="Kinds" Style="{StaticResource Segmented}" ItemsSource="{Binding Kinds}" DisplayMemberPath="Name"
+                             SelectedItem="{Binding SelectedKind}" AutomationProperties.Name="{loc:Loc SetupPairKindLabel}" />
+                </controls:Section>
+            </controls:Stack>
+            <Border Style="{StaticResource Surface.Card}" VerticalAlignment="Top">
+                <controls:Stack Gap="{DynamicResource Layout.CardGap}">
+                    <Viewbox Width="{StaticResource Size.DiagramWidth}" Height="{StaticResource Size.DiagramHeight}" HorizontalAlignment="Center">
+                        <controls:ControllerDiagramView Width="{StaticResource Size.DiagramWidth}" Height="{StaticResource Size.DiagramHeight}"
+                                                        Kind="{Binding SelectedKind.Kind, Mode=OneWay}" />
+                    </Viewbox>
+                    <ItemsControl ItemsSource="{Binding SelectedKind.Steps}" IsTabStop="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{StaticResource Text.Body}" Text="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </controls:Stack>
+            </Border>
+            <controls:Stack Gap="{DynamicResource Layout.RowGap}">
+                <Button x:Name="OpenBluetoothButton" Style="{StaticResource Button.Primary}" HorizontalAlignment="Stretch" MaxWidth="{StaticResource Size.ButtonMaxWidth}"
+                        Command="{Binding OpenBluetoothCommand}" Content="{loc:Loc SetupOpenBluetooth}" AutomationProperties.AutomationId="SetupOpenBluetoothButton" />
+                <TextBlock Style="{StaticResource Text.Caption}" Text="{loc:Loc SetupUsbHint}" />
+            </controls:Stack>
+        </controls:SetupColumns>
+    </controls:ScreenPage>
+</UserControl>

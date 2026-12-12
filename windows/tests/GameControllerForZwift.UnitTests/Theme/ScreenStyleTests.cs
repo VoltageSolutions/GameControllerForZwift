@@ -178,7 +178,7 @@ namespace GameControllerForZwift.UnitTests.Theme
         private static IEnumerable<string> ScreenFiles()
         {
             string root = RepoPaths.App();
-            return Directory.EnumerateFiles(Path.Combine(root, "Views"), "*.xaml")
+            return Directory.EnumerateFiles(Path.Combine(root, "Views"), "*.xaml", SearchOption.AllDirectories)
                 .Concat(Directory.EnumerateFiles(Path.Combine(root, "Dialogs"), "*.xaml"))
                 .Append(Path.Combine(root, "MainWindow.xaml"))
                 .Order(StringComparer.Ordinal);

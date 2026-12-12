@@ -68,5 +68,11 @@ namespace GameControllerForZwift.Core.Configurations
 
         /// <summary>Records that the donation ask has been shown (SCR-RIDE-031).</summary>
         void SetDonationAskShown();
+
+        /// <summary>Returns whether first run has finished or been skipped. False if unset (SCR-SETUP-040).</summary>
+        bool GetFirstRunFinished();
+
+        /// <summary>Records whether first run has finished (SCR-SETUP-040).</summary>
+        void SetFirstRunFinished(bool finished);
     }
 }

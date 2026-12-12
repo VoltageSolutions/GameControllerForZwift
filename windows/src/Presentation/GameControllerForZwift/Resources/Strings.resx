@@ -1341,4 +1341,8 @@
     <value>Try the shift again</value>
     <comment>Setup: Shift did not work checks.</comment>
   </data>
+  <data name="SetupChosen" xml:space="preserve">
+    <value>Selected</value>
+    <comment>Setup: Choose controller, the line under the picked controller.</comment>
+  </data>
 </root>

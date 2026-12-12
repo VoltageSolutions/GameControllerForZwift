@@ -228,6 +228,7 @@ The three Zwift steps use the same strings as [Connections](connections.md).
 | `SetupChooseTitle` | Which controller should we use? | SCR-SETUP-007 |
 | `SetupChoosePrompt` | Press any button on the one you want. | SCR-SETUP-008 |
 | `SetupChooseNote` | The app uses one controller at a time. | SCR-SETUP-009 |
+| `SetupChosen` | Selected | SCR-SETUP-008 |
 | `SetupChooseButton` | Use this controller | SCR-SETUP-008 |
 | `SetupPairTitle` | Pair a Bluetooth controller | SCR-SETUP-010 |
 | `SetupPairKindLabel` | What kind is it? | SCR-SETUP-010 |
