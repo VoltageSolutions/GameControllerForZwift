@@ -19,8 +19,6 @@ namespace GameControllerForZwift.UI.WPF
     public partial class MainWindow : Window
     {
         // The window opens at a desktop size and does not go below a phone's.
-        private const double InitialWidth = 1600;
-        private const double InitialHeight = 800;
 
         public MainWindowViewModel ViewModel { get; }
         private readonly IServiceProvider _serviceProvider;
@@ -55,8 +53,8 @@ namespace GameControllerForZwift.UI.WPF
             _serviceProvider = serviceProvider;
             _layout = serviceProvider.GetService<LayoutService>() ?? new LayoutService();
             DataContext = this;
-            Width = InitialWidth;
-            Height = InitialHeight;
+            Width = (double)FindResource("Size.Window.InitialWidth");
+            Height = (double)FindResource("Size.Window.InitialHeight");
             MinWidth = (double)FindResource("Size.Window.MinWidth");
             MinHeight = (double)FindResource("Size.Window.MinHeight");
 
@@ -76,6 +74,7 @@ namespace GameControllerForZwift.UI.WPF
                     CaptionHeight = (double)FindResource("Size.Caption.Height"),
                     CornerRadius = default,
                     GlassFrameThickness = new Thickness(-1),
+                    // Works around how Windows draws a borderless window; this is not a style choice.
                     ResizeBorderThickness = ResizeMode == ResizeMode.NoResize ? default : new Thickness(4),
                     // The window paints its own background, so the app draws the caption buttons.
                     UseAeroCaptionButtons = false,
@@ -86,6 +85,7 @@ namespace GameControllerForZwift.UI.WPF
 
         private void MainWindow_StateChanged(object? sender, EventArgs e)
         {
+            // Works around how Windows draws a borderless window; this is not a style choice.
             MainGrid.Margin = WindowState == WindowState.Maximized ? new Thickness(8) : default;
             MaximizeIcon.Text = WindowState == WindowState.Maximized ? "" : "";
             System.Windows.Automation.AutomationProperties.SetName(MaximizeButton, Localizer.Get(WindowState == WindowState.Maximized ? "CaptionRestore" : "CaptionMaximize"));

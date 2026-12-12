@@ -138,6 +138,7 @@ namespace GameControllerForZwift.UnitTests.Theme
             ("Controller column width in two columns", ["Size.DiagramColumn"]),
             ("Controller drawing width, height", ["Size.DiagramWidth", "Size.DiagramHeight"]),
             ("Color tile radius, border", ["Radius.Tile", "Border.Hairline"]),
+            ("Window starting width, height", ["Size.Window.InitialWidth", "Size.Window.InitialHeight"]),
             ("Window minimum width, height", ["Size.Window.MinWidth", "Size.Window.MinHeight"]),
             ("Window width from which the layout is desktop, tablet (UX-N-010)", ["Size.Breakpoint.Sidebar", "Size.Breakpoint.Rail"]),
             ("Icon size: navigation, back button (UX-V-054)", ["Size.Icon.Nav", "Size.Icon.Back"]),

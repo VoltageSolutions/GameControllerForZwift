@@ -253,6 +253,7 @@ The components take these sizes, state opacities, typefaces, and times from toke
 | Controller column width in two columns | 376 |
 | Controller drawing width, height | 296, 249 |
 | Color tile radius, border | 8, 1 |
+| Window starting width, height | 1600, 800 |
 | Window minimum width, height | 400, 450 |
 | Window width from which the layout is desktop, tablet (UX-N-010) | 1000, 640 |
 | Icon size: navigation, back button (UX-V-054) | 22, 24 |
@@ -293,7 +294,7 @@ On Windows the values live in `Resources/Space.xaml`, and the close button color
 | Rule | ID |
 |---|---|
 | The app must use one icon set. Each icon must be drawn on a 24 px grid with a 2 px stroke and round caps and joins, in the current text color. | UX-V-053 |
-| Icons must be 22 px in the navigation, 18 to 20 px in buttons and rows (UX-V-026), and 24 px for the back button. | UX-V-054 |
+| Icons must be 22 px in the navigation, 18 to 20 px in buttons and rows (UX-V-026), and 24 px for the back button. As an exception, a mark that sits inline next to link text, such as the external-link mark of a row, must match the size of the text (`Size.Icon.External`). The 18 to 20 px range applies to the other icons in buttons and rows. | UX-V-054 |
 | Icons must mark navigation and actions only. An icon must never show a status: no check marks, plugs, or warning signs for a state. | UX-V-055 |
 
 ## Status

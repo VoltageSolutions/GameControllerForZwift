@@ -242,7 +242,9 @@
     <sys:Double x:Key="Size.Icon.Nav">22</sys:Double>
     <sys:Double x:Key="Size.Icon.Back">24</sys:Double>
 
-    <!-- The window: its least size, and the widths from which each navigation layout applies (UX-N-010). -->
+    <!-- The window: its starting size, its least size, and the widths from which each navigation layout applies (UX-N-010). -->
+    <sys:Double x:Key="Size.Window.InitialWidth">1600</sys:Double>
+    <sys:Double x:Key="Size.Window.InitialHeight">800</sys:Double>
     <sys:Double x:Key="Size.Window.MinWidth">400</sys:Double>
     <sys:Double x:Key="Size.Window.MinHeight">450</sys:Double>
     <sys:Double x:Key="Size.Breakpoint.Sidebar">1000</sys:Double>
