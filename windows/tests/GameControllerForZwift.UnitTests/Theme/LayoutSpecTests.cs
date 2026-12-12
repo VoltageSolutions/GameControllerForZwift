@@ -138,6 +138,17 @@ namespace GameControllerForZwift.UnitTests.Theme
             ("Controller column width in two columns", ["Size.DiagramColumn"]),
             ("Controller drawing width, height", ["Size.DiagramWidth", "Size.DiagramHeight"]),
             ("Color tile radius, border", ["Radius.Tile", "Border.Hairline"]),
+            ("Window minimum width, height", ["Size.Window.MinWidth", "Size.Window.MinHeight"]),
+            ("Window width from which the layout is desktop, tablet (UX-N-010)", ["Size.Breakpoint.Sidebar", "Size.Breakpoint.Rail"]),
+            ("Icon size: navigation, back button (UX-V-054)", ["Size.Icon.Nav", "Size.Icon.Back"]),
+            ("Seconds a notice stays on screen (CFG-031)", ["Duration.Notice.Seconds"]),
+            ("Film over a pill button: hover, press", ["Opacity.Button.Hover", "Opacity.Button.Pressed"]),
+            ("Film over a row or picker item: hover, press", ["Opacity.Row.Hover", "Opacity.Row.Pressed"]),
+            ("Opacity of a choice under the pointer, of a disabled choice", ["Opacity.Choice.Hover", "Opacity.Disabled"]),
+            ("Opacity of the accent tint of a selected row", ["Opacity.Selected"]),
+            ("Opacity of a faded controller drawing", ["Opacity.Art.Faded"]),
+            ("Body typeface, and the typeface of the system controls (UX-V-011)", ["Font.Figtree", "ContentControlThemeFontFamily"]),
+            ("Monospace typeface", ["Font.Mono"]),
         ];
 
         private static readonly (string Item, string[] Keys)[] FixedTypeSizes =
@@ -260,7 +271,10 @@ namespace GameControllerForZwift.UnitTests.Theme
                 string[] actual = keys.SelectMany(key =>
                 {
                     Assert.True(tokens.ContainsKey(key), $"UX-V-070: the tokens have no key {key}.");
-                    return tokens[key].Split(',', StringSplitOptions.TrimEntries);
+                    // A typeface token is a font URI that ends in the family name.
+                    string value = tokens[key];
+                    value = value.StartsWith("pack:", StringComparison.Ordinal) ? value[(value.IndexOf('#') + 1)..] : value;
+                    return value.Split(',', StringSplitOptions.TrimEntries);
                 }).ToArray();
 
                 Assert.True(spec.SequenceEqual(actual, StringComparer.OrdinalIgnoreCase),
@@ -308,12 +322,26 @@ namespace GameControllerForZwift.UnitTests.Theme
         }
 
         [Fact]
-        public void UXV054_ButtonIconsFallInTheSpecRange()
+        public void UXV054_IconSizesMatchTheSpecRule()
         {
             Dictionary<string, string> tokens = Tokens("Space.xaml");
 
             Assert.InRange(Parse(tokens["Size.Icon"]) * Parse(tokens["Scale.Icon.Button"]), 18, 20);
             Assert.InRange(Parse(tokens["Size.IconSmall"]), 18, 20);
+
+            Match rule = Regex.Match(SpecText(), @"Icons must be (?<nav>\d+) px in the navigation.*and (?<back>\d+) px for the back button");
+            Assert.True(rule.Success, "UX-V-054: the spec states no navigation and back icon sizes.");
+            Assert.Equal(Parse(rule.Groups["nav"].Value), Parse(tokens["Size.Icon.Nav"]));
+            Assert.Equal(Parse(rule.Groups["back"].Value), Parse(tokens["Size.Icon.Back"]));
+        }
+
+        [Fact]
+        public void UXN010_TheViewModelBreakpointsMatchTheTokens()
+        {
+            Dictionary<string, string> tokens = Tokens("Space.xaml");
+
+            Assert.Equal(UI.WPF.MainWindowViewModel.SidebarMinWidth, Parse(tokens["Size.Breakpoint.Sidebar"]));
+            Assert.Equal(UI.WPF.MainWindowViewModel.RailMinWidth, Parse(tokens["Size.Breakpoint.Rail"]));
         }
 
         [Fact]

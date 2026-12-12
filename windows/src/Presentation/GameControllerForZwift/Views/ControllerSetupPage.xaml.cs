@@ -19,7 +19,6 @@ namespace GameControllerForZwift.UI.WPF.Views
 
         public ControllerSetupViewModel ViewModel => (ControllerSetupViewModel)DataContext;
 
-        private static readonly TimeSpan NoticeDuration = TimeSpan.FromSeconds(6);
         private readonly DispatcherTimer _noticeTimer;
         private ControllerSetupViewModel? _subscribedViewModel;
         private IInputElement? _focusBeforePanel;
@@ -32,7 +31,7 @@ namespace GameControllerForZwift.UI.WPF.Views
         {
             InitializeComponent();
 
-            _noticeTimer = new DispatcherTimer { Interval = NoticeDuration };
+            _noticeTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(Token("Duration.Notice.Seconds")) };
             _noticeTimer.Tick += NoticeTimer_Tick;
             DataContextChanged += OnDataContextChanged;
             SizeChanged += (_, e) => UpdateLayoutWidths(e.NewSize.Width);

@@ -51,7 +51,9 @@
     <!-- The Connections dot, drawn at the top right of the tab icon (UX-N-002, UX-V-004). -->
     <DataTemplate x:Key="NavIcon">
         <Grid Width="{DynamicResource Size.Icon}" Height="{DynamicResource Size.Icon}">
-            <Path x:Name="Icon" Style="{StaticResource IconStroke}" />
+            <Viewbox Width="{DynamicResource Size.Icon.Nav}" Height="{DynamicResource Size.Icon.Nav}">
+                <Path x:Name="Icon" Style="{StaticResource IconStroke}" />
+            </Viewbox>
             <Ellipse Width="{DynamicResource Size.Nav.Dot}" Height="{DynamicResource Size.Nav.Dot}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="{DynamicResource Inset.Nav.Dot}"
                      Fill="{DynamicResource Brush.err}" Stroke="{DynamicResource Brush.surface-2}" StrokeThickness="{DynamicResource Stroke.Nav.Dot}"
                      Visibility="{Binding HasAlert, Converter={StaticResource BooleanToVisibility}}" />
@@ -194,6 +196,12 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <!-- The arrow of the back button (UX-V-054). -->
+    <Style x:Key="Shell.BackIcon" TargetType="Viewbox">
+        <Setter Property="Width" Value="{DynamicResource Size.Icon.Back}" />
+        <Setter Property="Height" Value="{DynamicResource Size.Icon.Back}" />
     </Style>
 
     <!-- Minimize, maximize, and close. -->

@@ -6,7 +6,7 @@ namespace GameControllerForZwift.UnitTests.Theme
 {
     /// <summary>
     /// Keeps raw style values in the token files (UX-S-012 to UX-S-014, UX-S-016 to UX-S-020). Screens and components set
-    /// no size, spacing, radius, font size, font weight, or color of their own. They use tokens. A value that is not a
+    /// no size, spacing, radius, font, opacity, or color of their own. They use tokens. A value that is not a
     /// style decision, such as 0, Auto, a star size, or a binding, is fine. An exception goes in
     /// <c>StyleSystemAllowlist.txt</c> with a reason. The art (the controller drawings and the wordmark) is exempt.
     /// </summary>
@@ -15,7 +15,7 @@ namespace GameControllerForZwift.UnitTests.Theme
         private static readonly HashSet<string> SizeAttributes = new(StringComparer.Ordinal)
         {
             "Margin", "Padding", "BorderThickness", "FontSize", "FontWeight", "CornerRadius", "Height", "Width", "MinHeight", "MinWidth", "MaxHeight", "MaxWidth", "LineHeight",
-            "StrokeThickness", "MaxDropDownHeight", "HorizontalOffset", "VerticalOffset", "Gap", "SideWidth", "SideOffset", "StackBelow", "MinColumnWidth", "ScaleX", "ScaleY",
+            "StrokeThickness", "MaxDropDownHeight", "HorizontalOffset", "VerticalOffset", "Gap", "SideWidth", "SideOffset", "StackBelow", "MinColumnWidth", "ScaleX", "ScaleY", "Opacity", "FontFamily",
         };
 
         private static readonly HashSet<string> ColorAttributes = new(StringComparer.Ordinal)
@@ -26,7 +26,7 @@ namespace GameControllerForZwift.UnitTests.Theme
         // A resource of one of these types is a token, so it belongs in a token file.
         private static readonly HashSet<string> TokenTypes = new(StringComparer.Ordinal)
         {
-            "Double", "Int32", "Thickness", "CornerRadius", "FontWeight", "GridLength", "Color", "SolidColorBrush",
+            "Double", "Int32", "Thickness", "CornerRadius", "FontWeight", "GridLength", "Color", "SolidColorBrush", "FontFamily",
         };
 
         private static readonly string[] TokenFiles =
@@ -129,6 +129,9 @@ namespace GameControllerForZwift.UnitTests.Theme
         [InlineData("Background", "Transparent", false)]
         [InlineData("Foreground", "{DynamicResource Brush.text}", false)]
         [InlineData("StrokeThickness", "2", true)]
+        [InlineData("Opacity", "0.5", true)]
+        [InlineData("Opacity", "0", false)]
+        [InlineData("FontFamily", "Consolas", true)]
         public void UXS012_TheRuleClassifiesValues(string attribute, string value, bool isRaw)
         {
             Assert.Equal(isRaw, IsRaw(attribute, value));

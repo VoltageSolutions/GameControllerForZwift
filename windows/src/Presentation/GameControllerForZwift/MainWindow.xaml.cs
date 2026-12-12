@@ -21,8 +21,6 @@ namespace GameControllerForZwift.UI.WPF
         // The window opens at a desktop size and does not go below a phone's.
         private const double InitialWidth = 1600;
         private const double InitialHeight = 800;
-        private const double MinimumWidth = 400;
-        private const double MinimumHeight = 450;
 
         public MainWindowViewModel ViewModel { get; }
         private readonly IServiceProvider _serviceProvider;
@@ -59,8 +57,8 @@ namespace GameControllerForZwift.UI.WPF
             DataContext = this;
             Width = InitialWidth;
             Height = InitialHeight;
-            MinWidth = MinimumWidth;
-            MinHeight = MinimumHeight;
+            MinWidth = (double)FindResource("Size.Window.MinWidth");
+            MinHeight = (double)FindResource("Size.Window.MinHeight");
 
             InitializeComponent();
             _layout.Apply(ViewModel.NavLayout);
@@ -75,7 +73,7 @@ namespace GameControllerForZwift.UI.WPF
                 this,
                 new WindowChrome
                 {
-                    CaptionHeight = 48,
+                    CaptionHeight = (double)FindResource("Size.Caption.Height"),
                     CornerRadius = default,
                     GlassFrameThickness = new Thickness(-1),
                     ResizeBorderThickness = ResizeMode == ResizeMode.NoResize ? default : new Thickness(4),

@@ -7,7 +7,7 @@
          700 (UX-V-012), body text at the body size of the size class, and links in the accent text color. -->
 
     <Style x:Key="{x:Static markdig:Styles.DocumentStyleKey}" TargetType="FlowDocument">
-        <Setter Property="FontFamily" Value="{StaticResource Font.Figtree}" />
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Figtree}" />
         <Setter Property="FontSize" Value="{DynamicResource Layout.BodySize}" />
         <Setter Property="Foreground" Value="{DynamicResource Brush.text}" />
         <Setter Property="PagePadding" Value="0" />
@@ -41,11 +41,11 @@
     </Style>
 
     <Style x:Key="{x:Static markdig:Styles.CodeStyleKey}" TargetType="Run">
-        <Setter Property="FontFamily" Value="Consolas" />
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}" />
         <Setter Property="Background" Value="{DynamicResource Brush.surface-2}" />
     </Style>
     <Style x:Key="{x:Static markdig:Styles.CodeBlockStyleKey}" TargetType="Paragraph">
-        <Setter Property="FontFamily" Value="Consolas" />
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}" />
         <Setter Property="Background" Value="{DynamicResource Brush.surface-2}" />
         <Setter Property="Padding" Value="{DynamicResource Inset.CodeBlock}" />
     </Style>

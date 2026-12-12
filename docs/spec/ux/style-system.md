@@ -7,7 +7,7 @@ last-updated: 2026-12-11
 # Style system
 
 !!! tldr "TL;DR"
-    Every app has a style system in its own language, in four layers: tokens, size classes, components, and screens. A screen only composes components and tokens. Raw sizes, spacing, radii, font sizes, font weights, and colors live only in token files, so neither a screen nor a component sets one. A change to the style system reaches every screen with no page edits, and tests on each platform catch drift: spec to tokens, and screens and components to style system.
+    Every app has a style system in its own language, in four layers: tokens, size classes, components, and screens. A screen only composes components and tokens. Raw sizes, spacing, radii, fonts, opacities, and colors live only in token files, so neither a screen nor a component sets one. A change to the style system reaches every screen with no page edits, and tests on each platform catch drift: spec to tokens, and screens and components to style system.
 
 In the rules, "must", "should", and "may" have the meaning given in [how to read a spec](../index.md).
 
@@ -79,7 +79,7 @@ Each component maps to a rule in the [visual system](visual-system.md) and to a 
 
 | Rule | ID |
 |---|---|
-| A screen file must not set a raw size, spacing, radius, font size, font weight, or color. | UX-S-012 |
+| A screen file must not set a raw size, spacing, radius, font family, font size, font weight, opacity, or color. | UX-S-012 |
 | A screen may use a value that is not a style decision, such as `0`, `Auto`, a star size in a grid, a binding, or a token reference. | UX-S-013 |
 | An exception must live in an allowlist, and every entry must carry a reason. | UX-S-014 |
 
@@ -110,7 +110,8 @@ The tokens and components live in the WPF app under `windows/src/Presentation/Ga
 | Tokens | Color | `Resources/Theme/Tokens.Dark.xaml`, `Tokens.Light.xaml` | `Color.<token>`, `Brush.<token>` |
 | Tokens | Spacing scale | `Resources/Space.xaml` | `Space.4` to `Space.48`, `Gap.*` |
 | Tokens | Component sizes, insets, and radii | `Resources/Space.xaml` | `Size.*`, `Inset.*`, `Radius.*`, `Border.*`, `Stroke.*`, `Scale.*`, `Offset.*` |
-| Tokens | Fixed type sizes and weights | `Resources/Space.xaml` | `Type.*` |
+| Tokens | Typefaces, fixed type sizes, and weights | `Resources/Space.xaml` | `Font.*`, `Type.*` |
+| Tokens | State opacities and times | `Resources/Space.xaml` | `Opacity.*`, `Duration.*` |
 | Tokens | Radius | `Resources/Space.xaml`, `Converters/PillRadiusConverter.cs` | `Radius.Row`, `Radius.Card`, `Radius.Panel`, and `PillRadius` (half the height of a pill) |
 | Tokens | Elevation | `Resources/Theme/Tokens.Light.xaml` | `Effect.shadow` |
 | Tokens | Type roles | `Resources/Typography.xaml` | `Text.*` |
@@ -141,7 +142,7 @@ On Windows a screen or a component refers to a token by key and never writes a n
 The token files on Windows are:
 
 - `Resources/Theme/Tokens.Dark.xaml` and `Tokens.Light.xaml`: colors and effects.
-- `Resources/Space.xaml`: the spacing scale, radii, fixed sizes, insets, and type sizes and weights.
+- `Resources/Space.xaml`: the spacing scale, radii, fixed sizes, insets, typefaces, type sizes and weights, state opacities, and times.
 - `Resources/Layout.Phone.xaml`, `Layout.Tablet.xaml`, and `Layout.Desktop.xaml`: the values that vary by size class.
 
 The art files on Windows are `ControllerDiagramView`, `ControllerSvgLoader`, and `VoltageWordmark` in `Controls/`.

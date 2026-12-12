@@ -59,10 +59,10 @@
         </Grid>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="Film" Property="Opacity" Value="0.08" />
+                <Setter TargetName="Film" Property="Opacity" Value="{DynamicResource Opacity.Button.Hover}" />
             </Trigger>
             <Trigger Property="IsPressed" Value="True">
-                <Setter TargetName="Film" Property="Opacity" Value="0.16" />
+                <Setter TargetName="Film" Property="Opacity" Value="{DynamicResource Opacity.Button.Pressed}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
                 <Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.surface-2}" />
@@ -161,10 +161,10 @@
                             <Setter TargetName="MarkPath" Property="StrokeThickness" Value="{DynamicResource Stroke.Icon}" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Film" Property="Opacity" Value="0.06" />
+                            <Setter TargetName="Film" Property="Opacity" Value="{DynamicResource Opacity.Row.Hover}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Film" Property="Opacity" Value="0.12" />
+                            <Setter TargetName="Film" Property="Opacity" Value="{DynamicResource Opacity.Row.Pressed}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.surface-2}" />
@@ -197,10 +197,10 @@
                             <Setter TargetName="DescriptionText" Property="Visibility" Value="Collapsed" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Film" Property="Opacity" Value="0.06" />
+                            <Setter TargetName="Film" Property="Opacity" Value="{DynamicResource Opacity.Row.Hover}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Film" Property="Opacity" Value="0.12" />
+                            <Setter TargetName="Film" Property="Opacity" Value="{DynamicResource Opacity.Row.Pressed}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.surface-2}" />
@@ -467,11 +467,11 @@
                             <Setter TargetName="Check" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Box" Property="Opacity" Value="0.85" />
+                            <Setter TargetName="Box" Property="Opacity" Value="{DynamicResource Opacity.Choice.Hover}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Foreground" Value="{DynamicResource Brush.muted}" />
-                            <Setter TargetName="Box" Property="Opacity" Value="0.5" />
+                            <Setter TargetName="Box" Property="Opacity" Value="{DynamicResource Opacity.Disabled}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -505,7 +505,7 @@
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Foreground" Value="{DynamicResource Brush.muted}" />
-                            <Setter TargetName="Track" Property="Opacity" Value="0.5" />
+                            <Setter TargetName="Track" Property="Opacity" Value="{DynamicResource Opacity.Disabled}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -543,7 +543,7 @@
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Foreground" Value="{DynamicResource Brush.muted}" />
-                            <Setter TargetName="Ring" Property="Opacity" Value="0.5" />
+                            <Setter TargetName="Ring" Property="Opacity" Value="{DynamicResource Opacity.Disabled}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -636,7 +636,7 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Film" Property="Opacity" Value="0.06" />
+                            <Setter TargetName="Film" Property="Opacity" Value="{DynamicResource Opacity.Row.Hover}" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="Chosen" Property="Visibility" Value="Visible" />

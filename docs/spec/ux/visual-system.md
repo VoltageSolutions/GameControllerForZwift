@@ -94,10 +94,12 @@ The last two rows are below 3:1, so they carry extra cues. See [Accessibility](a
 | Rule | ID |
 |---|---|
 | The typeface must be Figtree. | UX-V-011 |
-| Headings must use weight 800 with slightly negative tracking. Body text must use weight 400 to 600. | UX-V-012 |
+| Headings must use weight 800, with slightly negative tracking where the platform supports it. Body text must use weight 400 to 600. | UX-V-012 |
 | Numbers must use tabular figures so readouts do not jitter. | UX-V-013 |
 | Text must be sentence case. The app must not use all caps. | UX-V-014 |
 | Text must wrap to fit its container. The app must never cut off or clip a word, at any window width or text size. A row or card grows taller instead. | UX-V-044 |
+
+WPF has no letter spacing for text, so the Windows app sets no tracking.
 
 *Example: on a narrow window the Buttons list drops from two columns to one. A long function name wraps to a second line inside its row, and the row grows taller.*
 
@@ -156,11 +158,11 @@ On Windows the card, row, and chip styles live in `Resources/Surfaces.xaml`, and
 
 ## Component sizes
 
-The components take these values from tokens. A cell with more than one number lists them in the order the item names them. A padding or margin of two numbers is left and right, then top and bottom. Four numbers are left, top, right, and bottom.
+The components take these sizes, state opacities, typefaces, and times from tokens. A cell with more than one number lists them in the order the item names them. A padding or margin of two numbers is left and right, then top and bottom. Four numbers are left, top, right, and bottom.
 
 | Rule | ID |
 |---|---|
-| Every app must take the sizes of its components from tokens that hold the values in this section. | UX-V-070 |
+| Every app must take the values of its components from tokens that hold the values in this section. | UX-V-070 |
 
 | Item | Values |
 |---|---|
@@ -251,6 +253,17 @@ The components take these values from tokens. A cell with more than one number l
 | Controller column width in two columns | 376 |
 | Controller drawing width, height | 296, 249 |
 | Color tile radius, border | 8, 1 |
+| Window minimum width, height | 400, 450 |
+| Window width from which the layout is desktop, tablet (UX-N-010) | 1000, 640 |
+| Icon size: navigation, back button (UX-V-054) | 22, 24 |
+| Seconds a notice stays on screen (CFG-031) | 6 |
+| Film over a pill button: hover, press | 0.08, 0.16 |
+| Film over a row or picker item: hover, press | 0.06, 0.12 |
+| Opacity of a choice under the pointer, of a disabled choice | 0.85, 0.5 |
+| Opacity of the accent tint of a selected row | 0.22 |
+| Opacity of a faded controller drawing | 0.35 |
+| Body typeface, and the typeface of the system controls (UX-V-011) | Figtree, Figtree |
+| Monospace typeface | Consolas |
 
 ### Fixed type sizes
 

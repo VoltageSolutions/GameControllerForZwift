@@ -117,7 +117,7 @@
         <Setter Property="Width" Value="{DynamicResource Size.DialogWidth}" />
         <Setter Property="Background" Value="{DynamicResource Brush.bg}" />
         <Setter Property="Foreground" Value="{DynamicResource Brush.text}" />
-        <Setter Property="FontFamily" Value="{StaticResource Font.Figtree}" />
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Figtree}" />
     </Style>
     <Style x:Key="Dialog.Body" TargetType="Border">
         <Setter Property="Padding" Value="{DynamicResource Inset.Dialog.Body}" />
@@ -147,7 +147,7 @@
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
-    <converters:PullFillConverter x:Key="PullFill" />
+    <converters:PullFillConverter x:Key="PullFill" FallbackHeight="{StaticResource Size.KeyChipHeight}" />
 
     <!-- MappingRow: the input's chip, what it does, a Changed mark, and a chevron (SCR-BTN-003). A row with no action uses
          the disabled row look: surface-2, muted text, no outline, no shadow (UX-V-046). -->
@@ -162,7 +162,7 @@
                 <ControlTemplate TargetType="Button">
                     <Grid SnapsToDevicePixels="True">
                         <Border x:Name="Fill" CornerRadius="{DynamicResource Radius.Row}" Background="{DynamicResource Brush.surface}" Effect="{DynamicResource Effect.shadow}" />
-                        <Border x:Name="Tint" CornerRadius="{DynamicResource Radius.Row}" Background="{DynamicResource Brush.accent}" Opacity="0.22" Visibility="Collapsed" />
+                        <Border x:Name="Tint" CornerRadius="{DynamicResource Radius.Row}" Background="{DynamicResource Brush.accent}" Opacity="{DynamicResource Opacity.Selected}" Visibility="Collapsed" />
                         <Border x:Name="Film" CornerRadius="{DynamicResource Radius.Row}" Background="{DynamicResource Brush.text}" Opacity="0" />
                         <Grid Margin="{DynamicResource Layout.RowPadding}">
                             <Grid.ColumnDefinitions>
@@ -212,10 +212,10 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Film" Property="Opacity" Value="0.06" />
+                            <Setter TargetName="Film" Property="Opacity" Value="{DynamicResource Opacity.Row.Hover}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Film" Property="Opacity" Value="0.12" />
+                            <Setter TargetName="Film" Property="Opacity" Value="{DynamicResource Opacity.Row.Pressed}" />
                         </Trigger>
                         <DataTrigger Binding="{Binding IsFree}" Value="True">
                             <Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.surface-2}" />
