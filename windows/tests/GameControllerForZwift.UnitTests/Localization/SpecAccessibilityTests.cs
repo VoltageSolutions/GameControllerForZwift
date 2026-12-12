@@ -24,8 +24,6 @@ namespace GameControllerForZwift.UnitTests.Localization
             "| `Ignored` | x |",
         ];
 
-        // The first-run screens of setup.md are not built, so the app has none of their elements.
-        private static readonly string[] ScreensNotBuilt = ["setup.md"];
 
         public static TheoryData<string> ScreenSpecs()
         {
@@ -41,7 +39,7 @@ namespace GameControllerForZwift.UnitTests.Localization
         private static List<string> ScreenSpecNames()
         {
             string screens = Path.Combine(SpecStringTests.RepositoryRoot(), "docs", "spec", "screens");
-            return Directory.EnumerateFiles(screens, "*.md").Where(f => !ScreensNotBuilt.Contains(Path.GetFileName(f)) && Ids(File.ReadAllLines(f)).Count > 0).Select(f => Path.GetFileName(f)).ToList();
+            return Directory.EnumerateFiles(screens, "*.md").Where(f => Ids(File.ReadAllLines(f)).Count > 0).Select(f => Path.GetFileName(f)).ToList();
         }
 
         [Theory]

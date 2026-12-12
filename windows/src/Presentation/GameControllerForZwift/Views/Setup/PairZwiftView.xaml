@@ -1,0 +1,45 @@
+<UserControl x:Class="GameControllerForZwift.UI.WPF.Views.Setup.PairZwiftView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:GameControllerForZwift.UI.WPF.Controls"
+             xmlns:loc="clr-namespace:GameControllerForZwift.UI.WPF.Localization">
+    <controls:ScreenPage>
+        <controls:SetupColumns SideWidth="{StaticResource Size.SideColumn}" Gap="{StaticResource Space.32}">
+            <controls:Stack Gap="{DynamicResource Layout.CardGap}">
+                <TextBlock x:Name="PageTitle" Style="{StaticResource Text.PageTitle}" Text="{loc:Loc SetupZwiftTitle}"
+                           AutomationProperties.AutomationId="SetupPageTitle" AutomationProperties.HeadingLevel="Level1" />
+                <TextBlock Style="{StaticResource Text.Lead}" Text="{loc:Loc SetupZwiftLead}" />
+                <controls:Stack Orientation="Horizontal" Gap="{StaticResource Space.12}">
+                    <controls:StatusDot IsOk="{Binding IsZwiftConnected, Mode=OneWay}" />
+                    <TextBlock x:Name="ZwiftStatusText" Style="{StaticResource Text.RowTitle}" Text="{Binding ZwiftStatusText, NotifyOnTargetUpdated=True}"
+                               Binding.TargetUpdated="ZwiftStatusText_TargetUpdated" AutomationProperties.LiveSetting="Polite"
+                               AutomationProperties.AutomationId="SetupZwiftStatus" />
+                </controls:Stack>
+            </controls:Stack>
+            <Border Style="{StaticResource Surface.Card}" VerticalAlignment="Top">
+                <controls:Stack Gap="{DynamicResource Layout.CardGap}">
+                    <ItemsControl x:Name="Steps" ItemsSource="{Binding Steps}" IsTabStop="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <controls:Stack Gap="{StaticResource Space.12}" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{StaticResource Text.Body}" Text="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Style="{StaticResource Text.Caption}" Text="{loc:Loc SetupZwiftSameNetwork}" />
+                    <TextBlock Style="{StaticResource Text.Caption}" Text="{loc:Loc SetupZwiftTutorial}" />
+                </controls:Stack>
+            </Border>
+            <controls:Stack Gap="{DynamicResource Layout.RowGap}">
+                <Button x:Name="ContinueButton" Style="{StaticResource Button.Primary}" HorizontalAlignment="Stretch" MaxWidth="{StaticResource Size.ButtonMaxWidth}"
+                        Command="{Binding ContinueCommand}" Content="{loc:Loc SetupContinueButton}" AutomationProperties.AutomationId="SetupContinueButton" />
+                <Button x:Name="HelpLink" Style="{StaticResource Button.Secondary}" Command="{Binding HelpCommand}" Content="{loc:Loc SetupZwiftHelp}"
+                        AutomationProperties.AutomationId="SetupHelpLink" />
+            </controls:Stack>
+        </controls:SetupColumns>
+    </controls:ScreenPage>
+</UserControl>
