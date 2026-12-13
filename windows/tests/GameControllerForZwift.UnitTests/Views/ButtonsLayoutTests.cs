@@ -61,7 +61,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Views
         }
 
         [Fact]
-        public void SCRBTN049_TheControllerColumnIsTheDrawingPlusTheCardPaddingAndGap()
+        public void SCRBTN056_TheControllerColumnIsTheDrawingPlusTheCardPaddingAndGap()
         {
             OnDesktopButtonsPage(page =>
             {
