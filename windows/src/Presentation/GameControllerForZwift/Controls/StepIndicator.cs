@@ -8,7 +8,7 @@ namespace GameControllerForZwift.UI.WPF.Controls
     /// <summary>
     /// The StepIndicator component: the two steps of first run, "1 Controller" and "2 Zwift", with the current one marked
     /// and the finished one checked (SCR-SETUP-031). A screen reader reads it as "Setup, step N of 2" (SCR-SETUP-032).
-    /// Its template is in Resources/Components.Steps.xaml.
+    /// Its template is in Resources/Components.xaml.
     /// </summary>
     public class StepIndicator : Control
     {

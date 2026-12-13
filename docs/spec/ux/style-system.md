@@ -66,6 +66,8 @@ Each component maps to a rule in the [visual system](visual-system.md) and to a 
 | Buttons | Primary, standard, secondary, and icon buttons. | UX-V-026 to UX-V-033 |
 | Fields and choices | Dropdowns, text boxes, checkboxes, switches, and radio buttons. | UX-V-039 to UX-V-043 |
 | AdaptiveColumns | One column on a narrow window and two on a wide one. | UX-V-049 |
+| SetupColumns | A first-run screen: the header and actions in one column with the card beside them on a wide window, stacked on a narrow one. | UX-V-049 |
+| StepIndicator | The two steps of first run, with the current one marked. | SCR-SETUP-031, SCR-SETUP-032 |
 | Icon | One icon on a 24 px grid with a 2 px stroke. | UX-V-053, UX-V-054 |
 
 | Rule | ID |
@@ -134,6 +136,8 @@ The tokens and components live in the WPF app under `windows/src/Presentation/Ga
 | Components | Buttons | `Resources/Controls.xaml` | `Button.Primary`, `Button.Standard`, `Button.Secondary`, `Button.Icon`, `Button.AccentWhenEnabled` |
 | Components | Fields and choices | `Resources/Controls.xaml` | Implicit styles, `Switch` |
 | Components | AdaptiveColumns | `Controls/AdaptiveColumns.cs` | `AdaptiveColumns` |
+| Components | SetupColumns | `Controls/SetupColumns.cs` | `SetupColumns` |
+| Components | StepIndicator | `Controls/StepIndicator.cs`, `Resources/Components.xaml` | `StepIndicator` |
 | Components | Icon | `Resources/Icons.xaml`, `Resources/Controls.xaml` | `Icon.*`, `IconStroke` |
 | Screens | Shell and pages | `MainWindow.xaml`, `Views/`, `Dialogs/` | none |
 

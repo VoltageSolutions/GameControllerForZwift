@@ -1,7 +1,7 @@
 ---
 id: SPEC-UX-VISUAL
 title: Visual system
-last-updated: 2026-12-11
+last-updated: 2026-12-12
 ---
 
 # Visual system
@@ -214,6 +214,9 @@ The components take these sizes, state opacities, typefaces, and times from toke
 | Key chip width, height | 80, 32 |
 | Live key chip minimum width, height | 64, 44 |
 | Live key chip padding | 10, 0 |
+| Step badge size, radius | 26, 13 |
+| Step line width, height | 20, 2 |
+| Segment label padding | 12, 0 |
 | Dialog width | 460 |
 | Dialog body padding | 24, 20, 24, 24 |
 | Dialog footer padding | 18, 24 |

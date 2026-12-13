@@ -13,17 +13,25 @@ namespace GameControllerForZwift.UI.WPF.Controls
         /// <summary>Identifies <see cref="SideWidth"/>.</summary>
         public static readonly DependencyProperty SideWidthProperty = DependencyProperty.Register(
             nameof(SideWidth), typeof(double), typeof(SetupColumns),
-            new FrameworkPropertyMetadata(520.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
+            new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
 
         /// <summary>Identifies <see cref="Gap"/>.</summary>
         public static readonly DependencyProperty GapProperty = DependencyProperty.Register(
             nameof(Gap), typeof(double), typeof(SetupColumns),
-            new FrameworkPropertyMetadata(24.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
+            new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
 
         /// <summary>Identifies <see cref="StackBelow"/>.</summary>
         public static readonly DependencyProperty StackBelowProperty = DependencyProperty.Register(
             nameof(StackBelow), typeof(double), typeof(SetupColumns),
-            new FrameworkPropertyMetadata(900.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
+            new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
+
+        /// <summary>Creates the panel with its column width, gap, and breakpoint from the tokens.</summary>
+        public SetupColumns()
+        {
+            SetResourceReference(SideWidthProperty, "Size.SideColumn");
+            SetResourceReference(GapProperty, "Space.32");
+            SetResourceReference(StackBelowProperty, "Size.Breakpoint.TwoColumn");
+        }
 
         /// <summary>Gets or sets the width of the card's column.</summary>
         public double SideWidth

@@ -19,7 +19,7 @@
                         </ListBox.ItemsPanel>
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <TextBlock Margin="{StaticResource Padding.Segment}" Text="{Binding Name}" />
+                                <TextBlock Margin="{StaticResource Inset.Segment}" Text="{Binding Name}" />
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
