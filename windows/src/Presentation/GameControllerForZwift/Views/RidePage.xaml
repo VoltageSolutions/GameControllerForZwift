@@ -71,7 +71,7 @@
                         AutomationProperties.AutomationId="RideControllerCard" AutomationProperties.Name="{Binding ControllerText}">
                     <controls:Stack Gap="{DynamicResource Layout.CardGap}">
                         <!-- Without a controller the card shows a faded controller (SCR-RIDE-008). It only decorates. -->
-                        <controls:ControllerDiagramView x:Name="FadedController" Opacity="0.35" IsHitTestVisible="False"
+                        <controls:ControllerDiagramView x:Name="FadedController" Opacity="{DynamicResource Opacity.Art.Faded}" IsHitTestVisible="False"
                                                         Width="{StaticResource Size.DiagramWidth}" Height="{StaticResource Size.DiagramHeight}" HorizontalAlignment="Center"
                                                         Visibility="{Binding ShowNoControllerActions, Converter={StaticResource BooleanToVisibility}}" />
                         <controls:Stack Gap="{StaticResource Space.4}">

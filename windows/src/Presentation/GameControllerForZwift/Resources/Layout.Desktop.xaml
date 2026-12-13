@@ -20,6 +20,9 @@
     <Thickness x:Key="Layout.RowPadding">20,12,20,12</Thickness>
     <sys:Double x:Key="Layout.ButtonGap">12</sys:Double>
 
+    <!-- The padding inside a segmented pill, so a label stays on one line (UX-V-029). -->
+    <Thickness x:Key="Layout.SegmentPadding">8,4,8,4</Thickness>
+
     <!-- Status chip (UX-V-056). -->
     <sys:Double x:Key="Layout.ChipHeight">40</sys:Double>
     <Thickness x:Key="Layout.ChipPadding">16,0,16,0</Thickness>

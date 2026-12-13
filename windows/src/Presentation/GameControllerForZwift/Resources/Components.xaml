@@ -1,9 +1,11 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="clr-namespace:GameControllerForZwift.UI.WPF.Controls">
+                    xmlns:controls="clr-namespace:GameControllerForZwift.UI.WPF.Controls"
+                    xmlns:converters="clr-namespace:GameControllerForZwift.UI.WPF.Converters"
+                    xmlns:loc="clr-namespace:GameControllerForZwift.UI.WPF.Localization">
 
-    <!-- Components of the style system (docs/spec/ux/style-system.md): Page, Section, StatusDot, StatusChip, Stat, and
-         the key chip. Each is built from tokens, and the values that vary by size class come from the Layout.* keys. -->
+    <!-- Components of the style system (docs/spec/ux/style-system.md): Page, Section, StatusDot, StatusChip, Stat,
+         the key chip, the mapping row, and the sheet. Each is built from tokens, and the values that vary by size class come from the Layout.* keys. -->
 
     <!-- Page: a scroll area that spans the window, with the page padding inside it so a shadow never clips
          (UX-V-051, UX-V-052). The bottom clearance keeps the content above the floating bottom bar. -->
@@ -53,7 +55,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="controls:StatusDot">
-                    <Ellipse x:Name="Dot" Width="{StaticResource Size.StatusDot}" Height="{StaticResource Size.StatusDot}" Fill="{DynamicResource Brush.err}" />
+                    <Ellipse x:Name="Dot" Width="{DynamicResource Size.StatusDot}" Height="{DynamicResource Size.StatusDot}" Fill="{DynamicResource Brush.err}" />
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsOk" Value="True">
                             <Setter TargetName="Dot" Property="Fill" Value="{DynamicResource Brush.ok}" />
@@ -74,7 +76,7 @@
                 <ControlTemplate TargetType="controls:StatusChip">
                     <Border Height="{DynamicResource Layout.ChipHeight}" Padding="{DynamicResource Layout.ChipPadding}"
                             CornerRadius="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource PillRadius}}" Background="{DynamicResource Brush.surface-2}">
-                        <controls:Stack Orientation="Horizontal" Gap="{StaticResource Space.8}" VerticalAlignment="Center">
+                        <controls:Stack Orientation="Horizontal" Gap="{DynamicResource Space.8}" VerticalAlignment="Center">
                             <controls:StatusDot IsOk="{TemplateBinding IsOk}" />
                             <TextBlock VerticalAlignment="Center" Style="{StaticResource Text.Status}" Text="{TemplateBinding Text}" />
                         </controls:Stack>
@@ -104,33 +106,33 @@
     <Style x:Key="Chip.Key" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource Brush.surface-2}" />
         <Setter Property="CornerRadius" Value="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource PillRadius}}" />
-        <Setter Property="Width" Value="{StaticResource Size.KeyChipWidth}" />
-        <Setter Property="Height" Value="{StaticResource Size.KeyChipHeight}" />
+        <Setter Property="Width" Value="{DynamicResource Size.KeyChipWidth}" />
+        <Setter Property="Height" Value="{DynamicResource Size.KeyChipHeight}" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
     <!-- Dialogs: a window with a body and a footer of buttons, separated by color and not by an outline (UX-V-022).
          A dialog is its own window, so it always covers the navigation (UX-N-013). -->
     <Style x:Key="Dialog.Window" TargetType="Window">
-        <Setter Property="Width" Value="{StaticResource Size.DialogWidth}" />
+        <Setter Property="Width" Value="{DynamicResource Size.DialogWidth}" />
         <Setter Property="Background" Value="{DynamicResource Brush.bg}" />
         <Setter Property="Foreground" Value="{DynamicResource Brush.text}" />
-        <Setter Property="FontFamily" Value="{StaticResource Font.Figtree}" />
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Figtree}" />
     </Style>
     <Style x:Key="Dialog.Body" TargetType="Border">
-        <Setter Property="Padding" Value="24,20,24,24" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.Dialog.Body}" />
     </Style>
     <Style x:Key="Dialog.Footer" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource Brush.surface-2}" />
-        <Setter Property="Padding" Value="18,24" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.Dialog.Footer}" />
     </Style>
     <Style x:Key="Dialog.ButtonCell" TargetType="Button" BasedOn="{StaticResource Button.Secondary}">
-        <Setter Property="Margin" Value="{StaticResource Inset.DialogButton}" />
+        <Setter Property="Margin" Value="{DynamicResource Inset.DialogButton}" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style x:Key="Dialog.ButtonCellPrimary" TargetType="Button" BasedOn="{StaticResource Button.Primary}">
-        <Setter Property="Margin" Value="{StaticResource Inset.DialogButton}" />
+        <Setter Property="Margin" Value="{DynamicResource Inset.DialogButton}" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
@@ -139,10 +141,122 @@
     <Style x:Key="Chip.Live" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource Brush.accent}" />
         <Setter Property="CornerRadius" Value="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource PillRadius}}" />
-        <Setter Property="MinWidth" Value="64" />
-        <Setter Property="Height" Value="44" />
-        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="MinWidth" Value="{DynamicResource Size.LiveChip.MinWidth}" />
+        <Setter Property="Height" Value="{DynamicResource Size.LiveChip.Height}" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.LiveChip}" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
+
+    <converters:PullFillConverter x:Key="PullFill" FallbackHeight="{StaticResource Size.KeyChipHeight}" />
+
+    <!-- MappingRow: the input's chip, what it does, a Changed mark, and a chevron (SCR-BTN-003). A row with no action uses
+         the disabled row look: surface-2, muted text, no outline, no shadow (UX-V-046). -->
+    <Style x:Key="MappingRow" TargetType="Button">
+        <Setter Property="MinHeight" Value="{DynamicResource Size.Row.Height}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid SnapsToDevicePixels="True">
+                        <Border x:Name="Fill" CornerRadius="{DynamicResource Radius.Row}" Background="{DynamicResource Brush.surface}" Effect="{DynamicResource Effect.shadow}" />
+                        <Border x:Name="Tint" CornerRadius="{DynamicResource Radius.Row}" Background="{DynamicResource Brush.accent}" Opacity="{DynamicResource Opacity.Selected}" Visibility="Collapsed" />
+                        <Border x:Name="Film" CornerRadius="{DynamicResource Radius.Row}" Background="{DynamicResource Brush.text}" Opacity="0" />
+                        <Grid Margin="{DynamicResource Layout.RowPadding}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="{DynamicResource Gap.16}" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="{DynamicResource Gap.12}" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="{DynamicResource Gap.12}" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <!-- The chip. A trigger's chip also fills with the accent from left to right as the trigger is pulled: an accent
+                                 chip, clipped so a straight edge moves across (SCR-BTN-041). -->
+                            <Grid x:Name="ChipHost" VerticalAlignment="Center">
+                                <Border x:Name="Chip" Style="{StaticResource Chip.Key}" />
+                                <Border x:Name="PullFill" Style="{StaticResource Chip.Key}" Background="{DynamicResource Brush.accent}" Visibility="Collapsed">
+                                    <Border.Clip>
+                                        <MultiBinding Converter="{StaticResource PullFill}">
+                                            <Binding Path="PullRatio" />
+                                            <Binding Path="ActualWidth" ElementName="ChipHost" />
+                                            <Binding Path="ActualHeight" ElementName="ChipHost" />
+                                        </MultiBinding>
+                                    </Border.Clip>
+                                </Border>
+                                <TextBlock x:Name="ChipText" Style="{StaticResource Text.Chip}" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Chip}" />
+                                <TextBlock x:Name="ChipTextOnFill" Style="{StaticResource Text.Chip}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource Brush.on-accent}" Text="{Binding Chip}" Visibility="Collapsed">
+                                    <TextBlock.Clip>
+                                        <MultiBinding Converter="{StaticResource PullFill}">
+                                            <Binding Path="PullRatio" />
+                                            <Binding Path="ActualWidth" ElementName="ChipHost" />
+                                            <Binding Path="ActualHeight" ElementName="ChipHost" />
+                                        </MultiBinding>
+                                    </TextBlock.Clip>
+                                </TextBlock>
+                            </Grid>
+                            <TextBlock x:Name="FunctionText" Grid.Column="2" VerticalAlignment="Center" Style="{StaticResource Text.RowTitle}"
+                                       Text="{Binding FunctionTitle}" />
+                            <controls:Stack x:Name="ChangedMark" Grid.Column="4" Orientation="Horizontal" Gap="{DynamicResource Space.8}" VerticalAlignment="Center"
+                                            Visibility="{Binding IsChanged, Converter={StaticResource BooleanToVisibility}}">
+                                <Ellipse Width="{DynamicResource Size.StatusDot}" Height="{DynamicResource Size.StatusDot}" Fill="{DynamicResource Brush.accent}" VerticalAlignment="Center" />
+                                <TextBlock VerticalAlignment="Center" Style="{StaticResource Text.Mark}" Text="{loc:Loc ButtonsChanged}" />
+                            </controls:Stack>
+                            <Path Grid.Column="6" VerticalAlignment="Center" Style="{StaticResource IconStroke}" Data="{StaticResource Icon.Chevron}"
+                                  Stroke="{DynamicResource Brush.text}" />
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Film" Property="Opacity" Value="{DynamicResource Opacity.Row.Hover}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Film" Property="Opacity" Value="{DynamicResource Opacity.Row.Pressed}" />
+                        </Trigger>
+                        <DataTrigger Binding="{Binding IsFree}" Value="True">
+                            <Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.surface-2}" />
+                            <Setter TargetName="Fill" Property="Effect" Value="{x:Null}" />
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource Brush.surface}" />
+                            <Setter TargetName="FunctionText" Property="Foreground" Value="{DynamicResource Brush.muted}" />
+                            <Setter TargetName="ChipText" Property="Foreground" Value="{DynamicResource Brush.muted}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                            <Setter TargetName="Tint" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource Brush.accent}" />
+                            <Setter TargetName="ChipText" Property="Foreground" Value="{DynamicResource Brush.on-accent}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsAnalogTrigger}" Value="True">
+                            <Setter TargetName="PullFill" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="ChipTextOnFill" Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsPressed}" Value="True" />
+                                <Condition Binding="{Binding IsAnalogTrigger}" Value="False" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource Brush.accent}" />
+                            <Setter TargetName="ChipText" Property="Foreground" Value="{DynamicResource Brush.on-accent}" />
+                        </MultiDataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- The function picker sheet: a panel on the right edge of the window over a scrim (SCR-BTN-004). -->
+    <Style x:Key="Sheet.Panel" TargetType="Border">
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="Width" Value="{DynamicResource Size.SheetWidth}" />
+        <Setter Property="Background" Value="{DynamicResource Brush.surface}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource Radius.Sheet}" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.Sheet}" />
+    </Style>
+
+    <!-- Alias. -->
+    <Style x:Key="Buttons.RowStyle" TargetType="Button" BasedOn="{StaticResource MappingRow}" />
 
 </ResourceDictionary>

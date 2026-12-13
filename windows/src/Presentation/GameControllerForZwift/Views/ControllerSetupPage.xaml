@@ -11,7 +11,7 @@
         <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
 
         <DataTemplate x:Key="Buttons.RowTemplate" DataType="{x:Type vm:ButtonRowViewModel}">
-            <Button Style="{StaticResource Buttons.RowStyle}"
+            <Button Style="{StaticResource MappingRow}"
                     Command="{Binding DataContext.SelectRowCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                     CommandParameter="{Binding}"
                     AutomationProperties.AutomationId="{Binding AutomationId}"
@@ -71,7 +71,7 @@
                                 </DataTemplate>
                             </ComboBox.ItemTemplate>
                         </ComboBox>
-                        <Button x:Name="SaveConfigurationButton" Style="{StaticResource Buttons.SaveStyle}"
+                        <Button x:Name="SaveConfigurationButton" Style="{StaticResource Button.AccentWhenEnabled}"
                                 Command="{Binding SaveCommand}" Content="{loc:Loc ButtonsSave}"
                                 AutomationProperties.AutomationId="ButtonsSaveButton" />
                         <Button x:Name="SaveConfigurationAsButton" Command="{Binding SaveAsCommand}" Content="{loc:Loc ButtonsSaveAs}"
@@ -125,10 +125,10 @@
                     <!-- Tabs: a segmented track that fits the page width (UX-V-048, UX-V-044). -->
                     <Border Style="{StaticResource Segmented.Track}" AutomationProperties.Name="{loc:Loc ButtonsTabs}">
                         <UniformGrid Rows="1">
-                            <RadioButton x:Name="ButtonsTabButton" GroupName="ButtonsTabs" Style="{StaticResource Buttons.TabStyle}"
+                            <RadioButton x:Name="ButtonsTabButton" GroupName="ButtonsTabs" Style="{StaticResource Segmented.Tab}"
                                          IsChecked="{Binding IsButtonsTabSelected}" Content="{loc:Loc ButtonsTabButtons}"
                                          AutomationProperties.AutomationId="ButtonsButtonsTab" />
-                            <RadioButton x:Name="SticksTabButton" GroupName="ButtonsTabs" Style="{StaticResource Buttons.TabStyle}"
+                            <RadioButton x:Name="SticksTabButton" GroupName="ButtonsTabs" Style="{StaticResource Segmented.Tab}"
                                          IsChecked="{Binding IsSticksTabSelected}" Content="{loc:Loc ButtonsTabSticks}"
                                          AutomationProperties.AutomationId="ButtonsSticksTab" />
                         </UniformGrid>
@@ -229,7 +229,7 @@
                                         <ItemsControl ItemsSource="{Binding Items}" ItemsPanel="{StaticResource Buttons.ItemsPanel}" IsTabStop="False">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate DataType="{x:Type vm:FunctionItemViewModel}">
-                                                    <RadioButton GroupName="ButtonsFunctions" Style="{StaticResource Buttons.FunctionStyle}"
+                                                    <RadioButton GroupName="ButtonsFunctions" Style="{StaticResource PickerItem}"
                                                                  IsChecked="{Binding IsSelected, Mode=OneWay}" Checked="FunctionItem_Checked"
                                                                  AutomationProperties.AutomationId="{Binding AutomationId}"
                                                                  AutomationProperties.Name="{Binding AccessibleName}" />

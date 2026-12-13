@@ -184,7 +184,9 @@
                         Style="{StaticResource BackButton}" Command="{Binding ViewModel.BackCommand}"
                         AutomationProperties.AutomationId="NavBackButton" AutomationProperties.Name="{loc:Loc NavBack}"
                         Visibility="{Binding ViewModel.IsPushedScreen, Converter={StaticResource BooleanToVisibility}}">
-                    <Path Style="{StaticResource IconStroke}" Data="{StaticResource Icon.Back}" />
+                    <Viewbox Style="{StaticResource Shell.BackIcon}">
+                        <Path Style="{StaticResource IconStroke}" Data="{StaticResource Icon.Back}" />
+                    </Viewbox>
                 </Button>
 
                 <ContentControl x:Name="RootContent" Grid.Row="1" IsTabStop="False" Focusable="False" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />

@@ -11,14 +11,15 @@ namespace GameControllerForZwift.UI.WPF.Converters
     /// </summary>
     public sealed class PullFillConverter : IMultiValueConverter
     {
-        private const double ChipHeight = 30;
+        /// <summary>Gets or sets the height of the clip when the chip's height is not measured.</summary>
+        public double FallbackHeight { get; set; }
 
         public object Convert(object?[]? values, Type targetType, object? parameter, CultureInfo culture)
         {
             if (values is null || values.Length < 2 || values[0] is not double ratio || values[1] is not double width || double.IsNaN(width))
                 return DependencyProperty.UnsetValue;
 
-            double height = values.Length > 2 && values[2] is double measured && !double.IsNaN(measured) ? measured : ChipHeight;
+            double height = values.Length > 2 && values[2] is double measured && !double.IsNaN(measured) ? measured : FallbackHeight;
             double filled = Math.Max(0, width) * Math.Clamp(ratio, 0.0, 1.0);
             return new RectangleGeometry(new Rect(0, 0, filled, Math.Max(0, height)));
         }
