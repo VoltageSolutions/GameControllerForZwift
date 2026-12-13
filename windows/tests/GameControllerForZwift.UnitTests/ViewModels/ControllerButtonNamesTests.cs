@@ -14,8 +14,8 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels
             {
                 foreach (ButtonsInputInfo info in ButtonsCatalog.Inputs)
                 {
-                    string shortName = ControllerButtonNames.Short(kind, info.Input);
-                    string fullName = ControllerButtonNames.Full(kind, info.Input);
+                    string shortName = ControllerButtonNames.ShortName(kind, info.Input);
+                    string fullName = ControllerButtonNames.FullName(kind, info.Input);
 
                     Assert.False(string.IsNullOrWhiteSpace(shortName), $"{kind} {info.Input} short");
                     Assert.False(string.IsNullOrWhiteSpace(fullName), $"{kind} {info.Input} full");
@@ -48,8 +48,8 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels
         [InlineData(ControllerKind.PlayStationDualSense, ControllerInput.DPadUp, "D-pad \u2191", "D-pad up")]
         public void SCRBTN050_SCRBTN051_SCRBTN053_NamesFollowTheFamily(ControllerKind kind, ControllerInput input, string expectedShort, string expectedFull)
         {
-            Assert.Equal(expectedShort, ControllerButtonNames.Short(kind, input));
-            Assert.Equal(expectedFull, ControllerButtonNames.Full(kind, input));
+            Assert.Equal(expectedShort, ControllerButtonNames.ShortName(kind, input));
+            Assert.Equal(expectedFull, ControllerButtonNames.FullName(kind, input));
         }
 
         [Fact]
@@ -57,8 +57,8 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels
         {
             foreach (ButtonsInputInfo info in ButtonsCatalog.Inputs)
             {
-                Assert.Equal(ControllerButtonNames.Short(ControllerKind.Xbox, info.Input), ControllerButtonNames.Short(ControllerKind.Generic, info.Input));
-                Assert.Equal(ControllerButtonNames.Full(ControllerKind.Xbox, info.Input), ControllerButtonNames.Full(ControllerKind.Generic, info.Input));
+                Assert.Equal(ControllerButtonNames.ShortName(ControllerKind.Xbox, info.Input), ControllerButtonNames.ShortName(ControllerKind.Generic, info.Input));
+                Assert.Equal(ControllerButtonNames.FullName(ControllerKind.Xbox, info.Input), ControllerButtonNames.FullName(ControllerKind.Generic, info.Input));
             }
         }
 
@@ -69,7 +69,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels
             {
                 foreach (ButtonsInputInfo info in ButtonsCatalog.Inputs)
                 {
-                    Assert.Equal(ControllerButtonNames.Short(ControllerKind.SwitchPro, info.Input), ControllerButtonNames.Short(kind, info.Input));
+                    Assert.Equal(ControllerButtonNames.ShortName(ControllerKind.SwitchPro, info.Input), ControllerButtonNames.ShortName(kind, info.Input));
                 }
             }
         }

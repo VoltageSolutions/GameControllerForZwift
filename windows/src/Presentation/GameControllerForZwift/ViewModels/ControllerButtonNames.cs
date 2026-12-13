@@ -29,13 +29,13 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
         /// <summary>The short name for a chip, for example ✕, L1, or RB (SCR-BTN-050).</summary>
         /// <param name="kind">The kind of the controller in hand.</param>
         /// <param name="input">The input.</param>
-        public static string Short(ControllerKind kind, ControllerInput input) =>
+        public static string ShortName(ControllerKind kind, ControllerInput input) =>
             Localizer.Get(KeyFor(kind, input, ButtonsCatalog.Input(input).ChipKey));
 
         /// <summary>The full name for a sentence, for example "Cross button" or "Left bumper" (SCR-BTN-051).</summary>
         /// <param name="kind">The kind of the controller in hand.</param>
         /// <param name="input">The input.</param>
-        public static string Full(ControllerKind kind, ControllerInput input) =>
+        public static string FullName(ControllerKind kind, ControllerInput input) =>
             Localizer.Get(KeyFor(kind, input, ButtonsCatalog.Input(input).NameKey));
 
         /// <summary>The string key of a name. Xbox and unknown controllers use the catalog's own key (SCR-BTN-053).</summary>
