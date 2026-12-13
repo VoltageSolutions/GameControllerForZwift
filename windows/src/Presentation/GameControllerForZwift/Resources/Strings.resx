@@ -649,6 +649,206 @@
     <value>Right trigger</value>
     <comment>Spoken name of a controller input, read out by screen readers on the Buttons screen.</comment>
   </data>
+  <data name="ButtonsInputAChip_PlayStation" xml:space="preserve">
+    <value>✕</value>
+    <comment>Short label of a controller input on a PlayStation controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputAName_PlayStation" xml:space="preserve">
+    <value>Cross button</value>
+    <comment>Name of a controller input on a PlayStation controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputBChip_PlayStation" xml:space="preserve">
+    <value>○</value>
+    <comment>Short label of a controller input on a PlayStation controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputBName_PlayStation" xml:space="preserve">
+    <value>Circle button</value>
+    <comment>Name of a controller input on a PlayStation controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputXChip_PlayStation" xml:space="preserve">
+    <value>□</value>
+    <comment>Short label of a controller input on a PlayStation controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputXName_PlayStation" xml:space="preserve">
+    <value>Square button</value>
+    <comment>Name of a controller input on a PlayStation controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputYChip_PlayStation" xml:space="preserve">
+    <value>△</value>
+    <comment>Short label of a controller input on a PlayStation controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputYName_PlayStation" xml:space="preserve">
+    <value>Triangle button</value>
+    <comment>Name of a controller input on a PlayStation controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputMenuChip_PlayStation" xml:space="preserve">
+    <value>Options</value>
+    <comment>Short label of a controller input on a PlayStation controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputMenuName_PlayStation" xml:space="preserve">
+    <value>Options button</value>
+    <comment>Name of a controller input on a PlayStation controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputViewChip_PlayStation" xml:space="preserve">
+    <value>Share</value>
+    <comment>Short label of a controller input on a PlayStation controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputViewName_PlayStation" xml:space="preserve">
+    <value>Share button</value>
+    <comment>Name of a controller input on a PlayStation controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputLeftBumperChip_PlayStation" xml:space="preserve">
+    <value>L1</value>
+    <comment>Short label of a controller input on a PlayStation controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputLeftBumperName_PlayStation" xml:space="preserve">
+    <value>L1 button</value>
+    <comment>Name of a controller input on a PlayStation controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputRightBumperChip_PlayStation" xml:space="preserve">
+    <value>R1</value>
+    <comment>Short label of a controller input on a PlayStation controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputRightBumperName_PlayStation" xml:space="preserve">
+    <value>R1 button</value>
+    <comment>Name of a controller input on a PlayStation controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputLeftTriggerChip_PlayStation" xml:space="preserve">
+    <value>L2</value>
+    <comment>Short label of a controller input on a PlayStation controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputLeftTriggerName_PlayStation" xml:space="preserve">
+    <value>L2 button</value>
+    <comment>Name of a controller input on a PlayStation controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputRightTriggerChip_PlayStation" xml:space="preserve">
+    <value>R2</value>
+    <comment>Short label of a controller input on a PlayStation controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputRightTriggerName_PlayStation" xml:space="preserve">
+    <value>R2 button</value>
+    <comment>Name of a controller input on a PlayStation controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputLeftThumbstickClickChip_PlayStation" xml:space="preserve">
+    <value>L3</value>
+    <comment>Short label of a controller input on a PlayStation controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputLeftThumbstickClickName_PlayStation" xml:space="preserve">
+    <value>L3 button</value>
+    <comment>Name of a controller input on a PlayStation controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputRightThumbstickClickChip_PlayStation" xml:space="preserve">
+    <value>R3</value>
+    <comment>Short label of a controller input on a PlayStation controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputRightThumbstickClickName_PlayStation" xml:space="preserve">
+    <value>R3 button</value>
+    <comment>Name of a controller input on a PlayStation controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputAChip_Switch" xml:space="preserve">
+    <value>A</value>
+    <comment>Short label of a controller input on a Nintendo Switch controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputAName_Switch" xml:space="preserve">
+    <value>A button</value>
+    <comment>Name of a controller input on a Nintendo Switch controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputBChip_Switch" xml:space="preserve">
+    <value>B</value>
+    <comment>Short label of a controller input on a Nintendo Switch controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputBName_Switch" xml:space="preserve">
+    <value>B button</value>
+    <comment>Name of a controller input on a Nintendo Switch controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputXChip_Switch" xml:space="preserve">
+    <value>X</value>
+    <comment>Short label of a controller input on a Nintendo Switch controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputXName_Switch" xml:space="preserve">
+    <value>X button</value>
+    <comment>Name of a controller input on a Nintendo Switch controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputYChip_Switch" xml:space="preserve">
+    <value>Y</value>
+    <comment>Short label of a controller input on a Nintendo Switch controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputYName_Switch" xml:space="preserve">
+    <value>Y button</value>
+    <comment>Name of a controller input on a Nintendo Switch controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputMenuChip_Switch" xml:space="preserve">
+    <value>Plus</value>
+    <comment>Short label of a controller input on a Nintendo Switch controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputMenuName_Switch" xml:space="preserve">
+    <value>Plus button</value>
+    <comment>Name of a controller input on a Nintendo Switch controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputViewChip_Switch" xml:space="preserve">
+    <value>Minus</value>
+    <comment>Short label of a controller input on a Nintendo Switch controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputViewName_Switch" xml:space="preserve">
+    <value>Minus button</value>
+    <comment>Name of a controller input on a Nintendo Switch controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputLeftBumperChip_Switch" xml:space="preserve">
+    <value>L</value>
+    <comment>Short label of a controller input on a Nintendo Switch controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputLeftBumperName_Switch" xml:space="preserve">
+    <value>L button</value>
+    <comment>Name of a controller input on a Nintendo Switch controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputRightBumperChip_Switch" xml:space="preserve">
+    <value>R</value>
+    <comment>Short label of a controller input on a Nintendo Switch controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputRightBumperName_Switch" xml:space="preserve">
+    <value>R button</value>
+    <comment>Name of a controller input on a Nintendo Switch controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputLeftTriggerChip_Switch" xml:space="preserve">
+    <value>ZL</value>
+    <comment>Short label of a controller input on a Nintendo Switch controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputLeftTriggerName_Switch" xml:space="preserve">
+    <value>ZL button</value>
+    <comment>Name of a controller input on a Nintendo Switch controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputRightTriggerChip_Switch" xml:space="preserve">
+    <value>ZR</value>
+    <comment>Short label of a controller input on a Nintendo Switch controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputRightTriggerName_Switch" xml:space="preserve">
+    <value>ZR button</value>
+    <comment>Name of a controller input on a Nintendo Switch controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputLeftThumbstickClickChip_Switch" xml:space="preserve">
+    <value>Left stick</value>
+    <comment>Short label of a controller input on a Nintendo Switch controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputLeftThumbstickClickName_Switch" xml:space="preserve">
+    <value>Left stick click</value>
+    <comment>Name of a controller input on a Nintendo Switch controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputRightThumbstickClickChip_Switch" xml:space="preserve">
+    <value>Right stick</value>
+    <comment>Short label of a controller input on a Nintendo Switch controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputRightThumbstickClickName_Switch" xml:space="preserve">
+    <value>Right stick click</value>
+    <comment>Name of a controller input on a Nintendo Switch controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputViewChip_DualSense" xml:space="preserve">
+    <value>Create</value>
+    <comment>Short label of a controller input on a PlayStation 5 DualSense controller, in a row on the Buttons screen, in the heading of the picker panel, and in setup. Keep it short. Use the name printed on the controller.</comment>
+  </data>
+  <data name="ButtonsInputViewName_DualSense" xml:space="preserve">
+    <value>Create button</value>
+    <comment>Name of a controller input on a PlayStation 5 DualSense controller, in a sentence such as "Got it. That's the {0}." and read out by screen readers. Use the name printed on the controller.</comment>
+  </data>
   <data name="FunctionItemName" xml:space="preserve">
     <value>{0}, {1}</value>
     <comment>Screen reader name of a function in the panel where the person picks what a button does. {0} is the function, for example Shift up, and {1} is the line that says what it does, for example Harder gear.</comment>

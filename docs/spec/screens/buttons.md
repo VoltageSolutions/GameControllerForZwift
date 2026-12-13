@@ -164,6 +164,40 @@ Sticks and triggers are analog. A small tilt steers a little. A light squeeze br
 ??? note "Edge cases"
     Per-mapping dead zones or curves are out of scope in the saved configurations spec. Dead zones are global.
 
+## Button names by controller
+
+**What it is for:** call each input what is printed on the controller in your hand.
+
+The app has one set of inputs for every controller, so only the name changes. The controller kind comes from the controller resolver (CTRL-011 to CTRL-015). Each input has a short name for chips, such as "L1", and a full name for sentences, such as "the L1 button". Xbox and unknown controllers use the Xbox names. The Joy-Con kinds use the Switch names.
+
+| Input | Xbox and unknown | PlayStation | Switch |
+|---|---|---|---|
+| A input (south on Xbox and PlayStation) | A | ✕, Cross button | A |
+| B input (east on Xbox and PlayStation) | B | ○, Circle button | B |
+| X input (west on Xbox and PlayStation) | X | □, Square button | X |
+| Y input (north on Xbox and PlayStation) | Y | △, Triangle button | Y |
+| Left and right bumpers | LB, RB (Left bumper, Right bumper) | L1, R1 (L1 button, R1 button) | L, R (L button, R button) |
+| Left and right triggers | LT, RT (Left trigger, Right trigger) | L2, R2 (L2 button, R2 button) | ZL, ZR (ZL button, ZR button) |
+| Left and right stick clicks | LS click, RS click (Left stick click, Right stick click) | L3, R3 (L3 button, R3 button) | Left stick, Right stick (Left stick click, Right stick click) |
+| Small left button | View (View button) | Share, or Create on a DualSense (Share button, Create button) | Minus (Minus button) |
+| Small right button | Menu (Menu button) | Options (Options button) | Plus (Plus button) |
+
+Where a cell has two parts, the short name comes first, and the full name follows in brackets or after the comma. An Xbox face button's short and full names are "A" and "A button", and the same pattern holds for the other face buttons in every family. The D-pad directions and stick tilts are named the same on every controller. The Guide button is not an input the app reads, so it has no name here.
+
+SDL reports the face buttons of an Xbox or PlayStation controller by position: the A input is the south button, which is Cross on a PlayStation controller. The app asks SDL to report a Switch controller's face buttons by the label printed on them, so the A input is the button labeled A, which sits in the east position. That is why a face button has the same letter on Xbox and Switch, and why the Switch column does not swap A with B or X with Y.
+
+| Rule | ID |
+|---|---|
+| Every input the app reads must have a short name and a full name in every family, in the table above. | SCR-BTN-049 |
+| A chip, the picker's heading, and the setup, Try a shift, and Ride screens must show an input's short name in the selected controller's family, for example "L1" on a PlayStation controller and "LB" on an Xbox controller. | SCR-BTN-050 |
+| A sentence and a screen reader name must use the full name, for example "Got it. That's the Circle button." | SCR-BTN-051 |
+| An unknown or generic controller must use the Xbox names. The Joy-Con kinds must use the Switch names. | SCR-BTN-052 |
+| A Switch controller's face buttons must be named by the label printed on them (A, B, X, and Y for the inputs of the same letter), because the app asks SDL to report them that way. | SCR-BTN-053 |
+| The rows on the Buttons screen and the function picker must use the selected controller's family. When you select a controller of another family, the names change with it. | SCR-BTN-054 |
+| Where a screen names the pressed button, it must use the family of the controller that was pressed. | SCR-BTN-055 |
+
+*Example: you select a DualSense. The A row reads "✕" and its name is "Cross button". The Menu row reads "Options". You select an Xbox controller, and the same rows read "A" and "Menu".*
+
 ## Controller input on these screens
 
 A controller press lights the matching row. Dialogs work with touch, mouse, and keyboard. See [Controller input](../ux/controller-input.md).
