@@ -56,6 +56,8 @@ namespace GameControllerForZwift.UnitTests.Controls
             return null;
         }
 
+        private static readonly string[] ThreeItems = ["First", "Second", "Third"];
+
         private static IEnumerable<TextBlock> TextBlocks(DependencyObject root)
         {
             for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
@@ -78,7 +80,7 @@ namespace GameControllerForZwift.UnitTests.Controls
         {
             TestApplication.Run(() =>
             {
-                var list = new NumberedList { ItemsSource = new[] { "First", "Second", "Third" } };
+                var list = new NumberedList { ItemsSource = ThreeItems };
 
                 Hosted(list, 300, () =>
                 {
