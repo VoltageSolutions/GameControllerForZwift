@@ -363,7 +363,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
 
             Assert.Equal("Shift up sent to Zwift, 2 seconds ago", checks.Summary);
             Assert.Equal(4, checks.Checks.Count);
-            Assert.StartsWith("1. You are pedaling", checks.Checks[0], StringComparison.Ordinal);
+            Assert.Equal("You are pedaling.", checks.Checks[0]);
 
             checks.TryAgainCommand.Execute(null);
             Assert.True(context.Step<TryShiftStepViewModel>().HasNoPress);

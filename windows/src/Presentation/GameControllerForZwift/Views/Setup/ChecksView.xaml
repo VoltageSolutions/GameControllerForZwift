@@ -13,18 +13,7 @@
             </controls:Stack>
             <Border Style="{StaticResource Surface.Card}" VerticalAlignment="Top">
                 <controls:Stack Gap="{DynamicResource Layout.CardGap}">
-                    <ItemsControl x:Name="Steps" ItemsSource="{Binding Checks}" IsTabStop="False">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <controls:Stack Gap="{StaticResource Space.12}" />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Style="{StaticResource Text.Body}" Text="{Binding}" />
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                    <controls:NumberedList x:Name="Steps" ItemsSource="{Binding Checks}" />
                 </controls:Stack>
             </Border>
             <controls:Stack Gap="{DynamicResource Layout.RowGap}">

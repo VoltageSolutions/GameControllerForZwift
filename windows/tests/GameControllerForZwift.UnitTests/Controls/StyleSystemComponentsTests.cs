@@ -56,6 +56,39 @@ namespace GameControllerForZwift.UnitTests.Controls
             return null;
         }
 
+        private static IEnumerable<TextBlock> TextBlocks(DependencyObject root)
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                DependencyObject child = VisualTreeHelper.GetChild(root, i);
+                if (child is TextBlock text)
+                {
+                    yield return text;
+                }
+
+                foreach (TextBlock nested in TextBlocks(child))
+                {
+                    yield return nested;
+                }
+            }
+        }
+
+        [Fact]
+        public void SCRSETUP050_ANumberedListDrawsTheNumbersBesideItsItems()
+        {
+            TestApplication.Run(() =>
+            {
+                var list = new NumberedList { ItemsSource = new[] { "First", "Second", "Third" } };
+
+                Hosted(list, 300, () =>
+                {
+                    string[] texts = [.. TextBlocks(list).Select(t => t.Text)];
+
+                    Assert.Equal(["1", "First", "2", "Second", "3", "Third"], texts);
+                });
+            });
+        }
+
         [Fact]
         public void UXV015_AVerticalStackPutsTheGapBetweenChildren()
         {

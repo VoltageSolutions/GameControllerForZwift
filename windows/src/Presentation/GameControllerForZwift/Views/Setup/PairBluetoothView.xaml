@@ -31,13 +31,7 @@
                         <controls:ControllerDiagramView Width="{StaticResource Size.DiagramWidth}" Height="{StaticResource Size.DiagramHeight}"
                                                         Kind="{Binding SelectedKind.Kind, Mode=OneWay}" />
                     </Viewbox>
-                    <ItemsControl ItemsSource="{Binding SelectedKind.Steps}" IsTabStop="False">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Style="{StaticResource Text.Body}" Text="{Binding}" />
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                    <controls:NumberedList ItemsSource="{Binding SelectedKind.Steps}" />
                 </controls:Stack>
             </Border>
             <controls:Stack Gap="{DynamicResource Layout.RowGap}">

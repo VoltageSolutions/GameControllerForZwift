@@ -54,7 +54,7 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
         }
 
         private static PairingKind Create(string nameKey, ControllerKind kind, params string[] stepKeys) =>
-            new(Localizer.Get(nameKey), kind, [.. stepKeys.Select((key, i) => $"{i + 1}. {Localizer.Get(key)}")]);
+            new(Localizer.Get(nameKey), kind, [.. stepKeys.Select(Localizer.Get)]);
 
         protected override void Release()
         {

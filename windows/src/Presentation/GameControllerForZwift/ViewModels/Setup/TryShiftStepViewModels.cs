@@ -103,10 +103,10 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
 
         public IReadOnlyList<string> Checks { get; } =
         [
-            "1. " + Localizer.Get("SetupCheckPedaling"),
-            "2. " + Localizer.Get("SetupCheckControls"),
-            "3. " + Localizer.Get("SetupCheckPowerSource"),
-            "4. " + Localizer.Get("SetupCheckShifting"),
+            Localizer.Get("SetupCheckPedaling"),
+            Localizer.Get("SetupCheckControls"),
+            Localizer.Get("SetupCheckPowerSource"),
+            Localizer.Get("SetupCheckShifting"),
         ];
 
         public override void Tick() => Summary = Describe();

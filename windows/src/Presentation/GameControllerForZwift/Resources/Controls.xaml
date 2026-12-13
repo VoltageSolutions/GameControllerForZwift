@@ -9,6 +9,7 @@
 
     <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
     <converters:PillRadiusConverter x:Key="PillRadius" />
+    <converters:OneBasedNumberConverter x:Key="OneBasedNumber" />
 
     <!-- Focus ring: 3 px, 2 px outside the control (UX-V-021). -->
     <Style x:Key="FocusRing">

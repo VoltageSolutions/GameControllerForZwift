@@ -302,4 +302,36 @@
         </Setter>
     </Style>
 
+    <!-- NumberedList: each item sits beside a numbered badge, so the numbers are not part of the strings (SCR-SETUP-050). -->
+    <Style TargetType="controls:NumberedList">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <controls:Stack Gap="{StaticResource Space.12}" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ItemTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="{StaticResource Gap.12}" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="{StaticResource Size.StepBadge}" Height="{StaticResource Size.StepBadge}" VerticalAlignment="Top"
+                                CornerRadius="{StaticResource Radius.StepBadge}" Background="{DynamicResource Brush.surface-2}">
+                            <TextBlock Style="{StaticResource Text.Chip}"
+                                       Text="{Binding (ItemsControl.AlternationIndex), RelativeSource={RelativeSource AncestorType=ContentPresenter}, Converter={StaticResource OneBasedNumber}}" />
+                        </Border>
+                        <TextBlock Grid.Column="2" VerticalAlignment="Center" Style="{StaticResource Text.Body}" Text="{Binding}" />
+                    </Grid>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
 </ResourceDictionary>

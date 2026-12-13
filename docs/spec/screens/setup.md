@@ -89,6 +89,12 @@ This screen does something: once it sees a controller, it asks you to press any 
 | While Continue is disabled, the screen must show "Press a button on your controller first." beside it (`SetupContinueHint`) and set the same text as the button's help text, so a screen reader says why it is disabled. | SCR-SETUP-045 |
 | The illustration must draw the live values of the controller, as it does on [Buttons](buttons.md): sticks move with the real sticks and triggers fill as they are pulled. | SCR-SETUP-049 |
 
+## Numbered steps on these screens
+
+| Rule | ID |
+|---|---|
+| The pairing-mode steps and the four checks must use the NumberedList component, which draws the numbers. The numbers must not be part of their strings. | SCR-SETUP-050 |
+
 ## Choose controller
 
 **What it is for:** pick one controller when several are connected. It appears only then.
