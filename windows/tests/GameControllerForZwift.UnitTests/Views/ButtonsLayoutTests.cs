@@ -1,8 +1,10 @@
+using GameControllerForZwift.UI.WPF.Controls;
 using GameControllerForZwift.UI.WPF.Tests.Screenshots;
 using GameControllerForZwift.UI.WPF.Theme;
 using GameControllerForZwift.UI.WPF.Views;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace GameControllerForZwift.UI.WPF.Tests.Views
 {
@@ -71,6 +73,86 @@ namespace GameControllerForZwift.UI.WPF.Tests.Views
 
                 Assert.Equal(GridUnitType.Pixel, column.Width.GridUnitType);
                 Assert.Equal(expected, column.Width.Value, 0.01);
+            });
+        }
+
+        [Fact]
+        public void UXS022_TheControllerDrawingOnButtonsIsNotClipped()
+        {
+            OnDesktopButtonsPage(page =>
+            {
+                ControllerDiagramView diagram = Descendants<ControllerDiagramView>(page).Single();
+                Assert.Equal("ButtonsControllerImage", System.Windows.Automation.AutomationProperties.GetAutomationId(diagram));
+
+                IReadOnlyList<Clip> clips = ClippingCheck.Find(page);
+
+                Assert.Empty(clips);
+            });
+        }
+
+        [Fact]
+        public void UXS021_TheCheckFindsADrawingWiderThanItsCard()
+        {
+            GameControllerForZwift.UnitTests.TestApplication.Run(() =>
+            {
+                // The old Buttons card: 288 px inside, and a 296 px drawing.
+                var card = new Grid { Width = 288, Height = 300, Children = { new ControllerDiagramView { Width = 296, Height = 249, HorizontalAlignment = HorizontalAlignment.Center } } };
+                var window = new Window { Content = card, Width = 600, Height = 500, ShowActivated = false, ShowInTaskbar = false };
+                window.Show();
+                window.Dispatcher.Invoke(DispatcherPriority.ApplicationIdle, () => { });
+                try
+                {
+                    Clip clip = Assert.Single(ClippingCheck.Find(window));
+                    Assert.Contains("ControllerDiagramView", clip.Element, StringComparison.Ordinal);
+                    Assert.Equal(8, clip.Width, 0.5);
+                    Assert.Equal(0, clip.Height);
+                }
+                finally
+                {
+                    window.Close();
+                }
+            });
+        }
+
+        [Fact]
+        public void UXS021_TheCheckFindsTextWiderThanItsSpace()
+        {
+            GameControllerForZwift.UnitTests.TestApplication.Run(() =>
+            {
+                var label = new TextBlock { Text = "A label that is much wider than the space it was given", TextWrapping = TextWrapping.NoWrap };
+                var window = new Window { Content = new Grid { Width = 60, Height = 40, Children = { label } }, Width = 600, Height = 500, ShowActivated = false, ShowInTaskbar = false };
+                window.Show();
+                window.Dispatcher.Invoke(DispatcherPriority.ApplicationIdle, () => { });
+                try
+                {
+                    Clip clip = Assert.Single(ClippingCheck.Find(window));
+                    Assert.StartsWith("TextBlock", clip.Element, StringComparison.Ordinal);
+                    Assert.True(clip.Width > 0);
+                }
+                finally
+                {
+                    window.Close();
+                }
+            });
+        }
+
+        [Fact]
+        public void UXS021_TheCheckPassesContentThatFits()
+        {
+            GameControllerForZwift.UnitTests.TestApplication.Run(() =>
+            {
+                var card = new Grid { Width = 400, Height = 300, Children = { new ControllerDiagramView { Width = 296, Height = 249, HorizontalAlignment = HorizontalAlignment.Center } } };
+                var window = new Window { Content = card, Width = 600, Height = 500, ShowActivated = false, ShowInTaskbar = false };
+                window.Show();
+                window.Dispatcher.Invoke(DispatcherPriority.ApplicationIdle, () => { });
+                try
+                {
+                    Assert.Empty(ClippingCheck.Find(window));
+                }
+                finally
+                {
+                    window.Close();
+                }
             });
         }
     }

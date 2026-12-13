@@ -401,6 +401,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
             var skipped = SkippedStates.Select(s => $"{s.Screen}-{s.State}: {s.Reason}").ToList();
             var images = new Dictionary<string, BitmapSource>();
             var reasons = new Dictionary<string, string>();
+            var clipped = new List<string>();
 
             try
             {
@@ -433,6 +434,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
                             }
 
                             string name = $"{key}-{themeName}-{size.Name}";
+                            clipped.AddRange(ClippingCheck.Find(harness.Window).Select(clip => $"{key}, {themeName}, {size.Name}: {clip}"));
                             BitmapSource image = Capture(harness.Window);
                             Save(image, Path.Join(folder, name + ".png"));
                             files.Add(name + ".png");
@@ -466,7 +468,8 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
                     sheets.Add(sheet);
                 }
 
-                WriteIndex(folder, files, sheets, skipped);
+                WriteIndex(folder, files, sheets, skipped, clipped);
+                Assert.True(clipped.Count == 0, "Content is clipped by the space its parent gave it (UX-S-021):" + Environment.NewLine + string.Join(Environment.NewLine, clipped));
             }
             finally
             {
@@ -569,7 +572,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
             context.DrawText(formatted, new Point(x, y));
         }
 
-        private static void WriteIndex(string folder, List<string> files, List<string> sheets, List<string> skipped)
+        private static void WriteIndex(string folder, List<string> files, List<string> sheets, List<string> skipped, List<string> clipped)
         {
             var text = new StringBuilder();
             text.AppendLine("# Screen catalog");
@@ -598,6 +601,19 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
             }
 
             foreach (string line in skipped)
+            {
+                text.AppendLine(CultureInfo.InvariantCulture, $"- {line}");
+            }
+
+            text.AppendLine();
+            text.AppendLine("## Clipped content");
+            text.AppendLine();
+            if (clipped.Count == 0)
+            {
+                text.AppendLine("None.");
+            }
+
+            foreach (string line in clipped)
             {
                 text.AppendLine(CultureInfo.InvariantCulture, $"- {line}");
             }
