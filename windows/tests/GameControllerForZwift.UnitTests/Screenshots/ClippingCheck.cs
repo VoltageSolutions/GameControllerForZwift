@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 
 namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
@@ -10,9 +11,12 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
     /// <summary>One element whose content is cut off by the space its parent gave it, and by how many pixels.</summary>
     internal sealed record Clip(string Element, double Width, double Height)
     {
-        public override string ToString() => string.Create(CultureInfo.InvariantCulture, $"{Element}: {Describe("wide", Width)}{Describe("high", Height)}".TrimEnd(',', ' '));
-
-        private static string Describe(string axis, double pixels) => pixels > 0 ? string.Create(CultureInfo.InvariantCulture, $"{pixels:0.#} px {axis}, ") : string.Empty;
+        public override string ToString()
+        {
+            string wide = Width > 0 ? string.Create(CultureInfo.InvariantCulture, $"{Width:0.#} px wide") : string.Empty;
+            string high = Height > 0 ? string.Create(CultureInfo.InvariantCulture, $"{Height:0.#} px high") : string.Empty;
+            return $"{Element}: {string.Join(", ", new[] { wide, high }.Where(part => part.Length > 0))}";
+        }
     }
 
     /// <summary>
