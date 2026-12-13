@@ -155,6 +155,23 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
         }
 
         [Fact]
+        public void SCRSETUP049_TheIllustrationGetsTheLiveValues()
+        {
+            var pad = new PressableController();
+            using var context = new SetupTestContext(pad);
+            context.StartAtConnect();
+            var step = context.Step<ConnectStepViewModel>();
+            var changed = new List<string?>();
+            step.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+            var values = new ControllerData { LeftTrigger = 20000 };
+
+            context.Controllers.CurrentControllerValues = values;
+
+            Assert.Same(values, step.ControllerValues);
+            Assert.Contains(nameof(ConnectStepViewModel.ControllerValues), changed);
+        }
+
+        [Fact]
         public void SCRSETUP002_ContinueIsDisabledAgainWhenThePressedControllerLeaves()
         {
             var pad = new PressableController();

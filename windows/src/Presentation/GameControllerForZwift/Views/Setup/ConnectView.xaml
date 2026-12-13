@@ -14,7 +14,8 @@
                 <controls:Stack Gap="{DynamicResource Layout.CardGap}">
                     <Viewbox Width="{StaticResource Size.DiagramWidth}" Height="{StaticResource Size.DiagramHeight}" HorizontalAlignment="Center">
                         <controls:ControllerDiagramView x:Name="Diagram" Width="{StaticResource Size.DiagramWidth}" Height="{StaticResource Size.DiagramHeight}"
-                                                        Kind="{Binding Kind, Mode=OneWay}" SelectedInput="{Binding PressedInput, Mode=OneWay}" />
+                                                        Kind="{Binding Kind, Mode=OneWay}" SelectedInput="{Binding PressedInput, Mode=OneWay}"
+                                                        ControllerValues="{Binding ControllerValues, Mode=OneWay}" />
                     </Viewbox>
                     <TextBlock x:Name="PressedStatusText" Style="{StaticResource Text.RowTitle}" Text="{Binding PressedStatus, NotifyOnTargetUpdated=True}"
                                Binding.TargetUpdated="PressedStatusText_TargetUpdated" AutomationProperties.LiveSetting="Polite"

@@ -87,6 +87,7 @@ This screen does something: once it sees a controller, it asks you to press any 
 | With a controller connected, the title must be "Let's check your controller" and the line under it must be "Your {controller name} is connected. Press any button so we know the app can see it.", with the controller name the Buttons screen shows. With none, the title must be "Connect your controller" and the line must be "Looking for your controller...". | SCR-SETUP-043 |
 | With a controller connected, the Bluetooth button and the USB line must give way to one small link, "Using a different controller?" (`SetupDifferentControllerLink`), which opens Pair a new Bluetooth controller. | SCR-SETUP-044 |
 | While Continue is disabled, the screen must show "Press a button on your controller first." beside it (`SetupContinueHint`) and set the same text as the button's help text, so a screen reader says why it is disabled. | SCR-SETUP-045 |
+| The illustration must draw the live values of the controller, as it does on [Buttons](buttons.md): sticks move with the real sticks and triggers fill as they are pulled. | SCR-SETUP-049 |
 
 ## Choose controller
 

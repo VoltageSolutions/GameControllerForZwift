@@ -305,6 +305,13 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
                 h.StartSetupAtConnect();
                 h.SetupPress(d => d.LeftBumper = true);
             }),
+            new("setup", "connect-live", "Setup, connect, stick tilted and trigger pulled", false, true, h =>
+            {
+                h.StartSetupAtConnect();
+                h.SetupPress(d => d.LeftBumper = true);
+                h.Setup.CurrentControllerValues = new ControllerData { LeftThumbstickX = 20000, LeftThumbstickY = -13000, RightTrigger = 20000 };
+                h.Pump();
+            }),
             new("setup", "connect-nocontroller", "Setup, connect, no controller found", false, false, h => h.StartSetupAtConnect()),
             new("setup", "choose", "Setup, several controllers, one picked", false, true, h =>
             {

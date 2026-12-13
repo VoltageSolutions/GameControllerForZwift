@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using GameControllerForZwift.Core.Controller;
 using GameControllerForZwift.UI.WPF.Localization;
 using System.Collections.Specialized;
+using System.ComponentModel;
 
 namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
 {
@@ -17,6 +18,7 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
             ArgumentNullException.ThrowIfNull(flow);
             _flow = flow;
             _flow.Controllers.Controllers.CollectionChanged += OnControllersChanged;
+            _flow.Controllers.PropertyChanged += OnControllersPropertyChanged;
         }
 
         public override int StepNumber => 1;
@@ -32,6 +34,9 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
         public bool HasController => _flow.Controllers.Controllers.Count > 0;
 
         public bool IsLooking => !HasController;
+
+        /// <summary>The live stick and trigger values the illustration draws, as on the Buttons screen (SCR-SETUP-049).</summary>
+        public ControllerData? ControllerValues => _flow.Controllers.CurrentControllerValues;
 
         /// <summary>The title: "Let's check your controller" with a controller, "Connect your controller" without (SCR-SETUP-043).</summary>
         public string Title => Localizer.Get(HasController ? "SetupConnectedTitle" : "SetupConnectTitle");
@@ -98,6 +103,14 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
             NotifyContinue();
         }
 
+        private void OnControllersPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(ControllerSetupViewModel.CurrentControllerValues))
+            {
+                OnPropertyChanged(nameof(ControllerValues));
+            }
+        }
+
         private void NotifyContinue()
         {
             ContinueCommand.NotifyCanExecuteChanged();
@@ -108,6 +121,7 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
         protected override void Release()
         {
             _flow.Controllers.Controllers.CollectionChanged -= OnControllersChanged;
+            _flow.Controllers.PropertyChanged -= OnControllersPropertyChanged;
             base.Release();
         }
     }
