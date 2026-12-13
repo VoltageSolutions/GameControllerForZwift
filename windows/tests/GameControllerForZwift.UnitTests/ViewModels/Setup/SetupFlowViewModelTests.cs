@@ -58,6 +58,37 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
         }
 
         [Fact]
+        public void SCRSETUP051_SCRBTN055_ThePressedLineNamesTheButtonInThePressedControllersWords()
+        {
+            var pad = new PressableController("DualSense Wireless Controller", ControllerKind.PlayStationDualSense);
+            using var context = new SetupTestContext(pad);
+            context.StartAtConnect();
+            var step = context.Step<ConnectStepViewModel>();
+
+            context.Press(pad, d => d.B = true);
+            Assert.Equal("Got it. That's the Circle button.", step.PressedStatus);
+
+            context.Press(pad, d => d.LeftBumper = true);
+            Assert.Equal("Got it. That's the L1 button.", step.PressedStatus);
+        }
+
+        [Fact]
+        public void SCRSETUP051_TryAShiftNamesTheButtonInTheSelectedControllersWords()
+        {
+            var pad = new PressableController("DualSense Wireless Controller", ControllerKind.PlayStationDualSense);
+            using var context = new SetupTestContext(pad);
+            context.MapBumperToShiftUp();
+            context.WalkToTryShift(pad);
+            var step = context.Step<TryShiftStepViewModel>();
+
+            Assert.Equal("Start pedaling in Zwift, then press R1. Your gear should go up by one.", step.Instruction);
+
+            context.Press(pad, d => d.RightBumper = true);
+
+            Assert.Equal("R1", step.PressedChip);
+        }
+
+        [Fact]
         public void SCRSETUP030_APressOnlyFinds_ItNeverMovesOn()
         {
             var pad = new PressableController();

@@ -63,7 +63,7 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
             _pressedController = controller;
             OnPropertyChanged(nameof(Kind));
             PressedInput = input;
-            PressedStatus = Localizer.Format("SetupPressedStatus", Localizer.Get(ButtonsCatalog.Input(input).NameKey));
+            PressedStatus = Localizer.Format("SetupPressedStatus", ControllerButtonNames.FullName(controller.Kind, input));
             OnPropertyChanged(nameof(Body));
             NotifyContinue();
         }

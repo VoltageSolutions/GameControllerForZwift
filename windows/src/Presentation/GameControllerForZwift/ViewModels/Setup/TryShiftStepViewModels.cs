@@ -30,7 +30,7 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
 
                 // The right bumper is where a shift up usually is, so it is named when it is one of several.
                 ControllerInput named = inputs.Contains(ControllerInput.RightBumper) ? ControllerInput.RightBumper : inputs[0];
-                return Localizer.Format("SetupTryBody", SetupFlowViewModel.Chip(named));
+                return Localizer.Format("SetupTryBody", Flow.Chip(named));
             }
         }
 
@@ -58,7 +58,7 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
             }
 
             PressedFunction = Localizer.Get(ButtonsCatalog.Function(function).TitleKey);
-            PressedChip = SetupFlowViewModel.Chip(input);
+            PressedChip = Flow.Chip(input);
             if (IsZwiftConnected)
             {
                 _lastSent = new SentShift(PressedFunction, Flow.Time.GetUtcNow());

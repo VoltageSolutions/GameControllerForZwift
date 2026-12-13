@@ -1,7 +1,7 @@
 ---
 id: SPEC-SCR-SETUP
 title: Setup screens
-last-updated: 2026-12-12
+last-updated: 2026-12-13
 ---
 
 # Setup screens
@@ -66,14 +66,14 @@ Welcome sits outside the two numbered steps, so it has no step indicator and no 
 
 This screen does something: once it sees a controller, it asks you to press any button, and the controller illustration lights the one you pressed. You are never asked what kind of controller you have.
 
-*Example: you press the left bumper. The illustration lights it, and the app says "Got it. That's the Left bumper." You press A, and it says "Got it. That's the A button."*
+*Example: you press the left bumper. The illustration lights it, and the app says "Got it. That's the Left bumper." You press A, and it says "Got it. That's the A button." On a PlayStation controller, the same presses give "Got it. That's the L1 button." and "Got it. That's the Cross button."*
 
 **Content, top to bottom:** the indicator, the title, a line under it, the controller illustration, a status line, and the main action **Continue** with a hint beside it while it is disabled. With a controller connected, a small link "Using a different controller?" follows. Without one, a button "Pair a new Bluetooth controller" follows, and under it the line "Or plug it in with a USB cable."
 
 | State | What you see |
 |---|---|
 | Controller connected, waiting | Title "Let's check your controller". Line: "Your {controller name} is connected. Press any button so we know the app can see it." A neutral controller illustration. Continue is disabled, with the hint "Press a button on your controller first." beside it. The small link "Using a different controller?" opens Pair a new Bluetooth controller. |
-| Pressed | The pressed button lights up. Status: "Got it. That's the Left bumper." Every later press lights its button and updates the status. Continue is enabled. |
+| Pressed | The pressed button lights up. Status: "Got it. That's the Left bumper." Every later press lights its button and updates the status. The name follows the pressed controller's family (SCR-BTN-055). Continue is enabled. |
 | No controller found | Title "Connect your controller". Line: "Looking for your controller..." The button "Pair a new Bluetooth controller" and the line "Or plug it in with a USB cable." Continue is disabled, with the same hint. |
 
 | Rule | ID |
@@ -94,6 +94,7 @@ This screen does something: once it sees a controller, it asks you to press any 
 | Rule | ID |
 |---|---|
 | The pairing-mode steps and the four checks must use the NumberedList component, which draws the numbers. The numbers must not be part of their strings. | SCR-SETUP-050 |
+| Wherever setup names a button, it must use the controller's own names, as [Buttons](buttons.md#button-names-by-controller) says (SCR-BTN-050, SCR-BTN-051, SCR-BTN-055). The pressed line and the Try a shift instruction must name the button that way, for example "press R1" on a PlayStation controller. | SCR-SETUP-051 |
 
 ## Choose controller
 

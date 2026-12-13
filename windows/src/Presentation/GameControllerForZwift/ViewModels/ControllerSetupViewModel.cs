@@ -131,6 +131,7 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
             // One row per input, in the order the screen lists them (SCR-BTN-003).
             var selectors = AllSelectors.ToDictionary(vm => vm.SelectedInput);
             _rows = ButtonsCatalog.Inputs.Select(info => new ButtonRowViewModel(info, selectors[info.Input])).ToList();
+            ApplyKindToRows();
             ButtonRows = Tab(ButtonsTab.Buttons);
             SticksAndTriggersRows = SticksAndTriggersOrder.Select(input => _rows.Single(r => r.Input == input)).ToList();
 
@@ -185,6 +186,15 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
 
         /// <summary>Gets the kind of the selected controller, which picks the illustration (SCR-BTN-046), or Generic when none is selected.</summary>
         public ControllerKind ControllerKind => _selectedController?.Kind ?? ControllerKind.Generic;
+
+        /// <summary>Names the rows in the selected controller's words (SCR-BTN-054).</summary>
+        private void ApplyKindToRows()
+        {
+            foreach (ButtonRowViewModel row in _rows)
+            {
+                row.Kind = ControllerKind;
+            }
+        }
 
         /// <summary>Gets the selected row, which a click or tap picks and closing the picker clears (SCR-BTN-005 and SCR-BTN-044).</summary>
         public ButtonRowViewModel? SelectedRow
@@ -281,6 +291,7 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
                 OnPropertyChanged(nameof(HasController));
                 OnPropertyChanged(nameof(ControllerName));
                 OnPropertyChanged(nameof(ControllerKind));
+                ApplyKindToRows();
                 ResetToDefaultCommand.NotifyCanExecuteChanged();
                 if (value is null)
                     FunctionPicker.Close();

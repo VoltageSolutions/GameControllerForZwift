@@ -23,6 +23,27 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels
         }
 
         [Fact]
+        public void SCRBTN054_RowsUseTheSelectedControllersNames()
+        {
+            IController xbox = TestControllers.Create(Xbox.VendorId, Xbox.ProductId, Xbox.Name, ControllerKind.Xbox);
+            IController dualSense = TestControllers.Create(DualSense.VendorId, DualSense.ProductId, DualSense.Name, ControllerKind.PlayStationDualSense);
+            var viewModel = _context.CreateViewModel(xbox, dualSense);
+            ButtonRowViewModel a = viewModel.Rows.Single(r => r.Input == ControllerInput.A);
+            ButtonRowViewModel rightBumper = viewModel.Rows.Single(r => r.Input == ControllerInput.RightBumper);
+
+            Assert.Equal("A", a.Chip);
+            Assert.Equal("RB", rightBumper.Chip);
+
+            viewModel.SelectedController = dualSense;
+
+            Assert.Equal("\u2715", a.Chip);
+            Assert.Equal("Cross button", a.InputName);
+            Assert.StartsWith("Cross button: ", a.AccessibleName, StringComparison.Ordinal);
+            Assert.Equal("R1", rightBumper.Chip);
+            Assert.Equal("R1 button", rightBumper.InputName);
+        }
+
+        [Fact]
         public void SCRBTN001_RowsCoverTheCatalogAndSplitAcrossTabs()
         {
             var viewModel = _context.CreateViewModel(Xbox);
