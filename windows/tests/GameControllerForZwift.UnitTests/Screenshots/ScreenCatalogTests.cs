@@ -93,7 +93,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
                 services.AddSingleton<SupportViewModel>();
                 services.AddSingleton(_ => new SettingsViewModel(_context.Store, _context.Settings, _context.Dialogs, theme));
                 services.AddSingleton(sp => new HelpViewModel(
-                    _context.Dialogs, sp.GetRequiredService<INavigationService>(), Path.Join(Path.GetTempPath(), "GameControllerForZwift.Screenshots", "logs")));
+                    _context.Dialogs, sp.GetRequiredService<INavigationService>(), Path.Join(Path.GetTempPath(), "GameControllerForZwift.Screenshots", "logs"), restartSetup: () => { }));
                 services.AddSingleton<StyleGalleryViewModel>();
                 services.AddSingleton(_ => new NetworkStartup(() => Task.CompletedTask, NullLogger<NetworkStartup>.Instance));
                 services.AddSingleton(sp => new SetupFlowViewModel(
@@ -261,7 +261,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
             new("connections", "notconnected", "Connections, Zwift not connected, steps shown", false, true, h => h.Shell.SelectTab(ShellTab.Connections),
                 h => h.Shell.CurrentViewModel is ConnectionsViewModel { ShowSteps: true } ? null : "the steps did not show"),
             new("settings", "default", "Settings", true, true, h => h.Shell.OpenSettingsCommand.Execute(null), null),
-            new("help", "default", "Help and feedback", true, true, h => h.Shell.OpenHelpCommand.Execute(null),
+            new("help", "default", "Help and feedback, with Set up again", true, true, h => h.Shell.OpenHelpCommand.Execute(null),
                 h => h.Shell.CurrentViewModel is HelpViewModel ? null : "the Help screen did not open"),
             new("about", "default", "About", true, true, h => h.Shell.OpenCreditsCommand.Execute(null), null),
             new("credits", "list", "About, Credits list", true, true, h =>

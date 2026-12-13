@@ -765,6 +765,14 @@
     <value>Press a button to wake it. For Bluetooth, pair it in Windows first, or plug it in with a USB cable.</value>
     <comment>Fix for a controller that is not listed.</comment>
   </data>
+  <data name="HelpSetupAgain" xml:space="preserve">
+    <value>Set up again</value>
+    <comment>Help and feedback, title of the row that shows the first-run steps again.</comment>
+  </data>
+  <data name="HelpSetupAgainDescription" xml:space="preserve">
+    <value>Walk through the first-run steps again: controller, network, and Zwift. Your mappings and settings stay as they are.</value>
+    <comment>Help and feedback, line under Set up again. The steps are the first-run screens: connect the controller, allow the network, pair with Zwift.</comment>
+  </data>
   <data name="HelpContactSection" xml:space="preserve">
     <value>Get in touch</value>
     <comment>Heading over the log folder, Report a problem, and Send feedback on the Help and feedback screen.</comment>

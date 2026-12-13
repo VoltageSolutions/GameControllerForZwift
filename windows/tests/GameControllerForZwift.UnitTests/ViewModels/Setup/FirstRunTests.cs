@@ -94,12 +94,12 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
         });
 
         [Fact]
-        public void Restart_ShowsFirstRunAgain() => Run(context =>
+        public void SCRHELP008_SetUpAgain_ShowsFirstRunAgain() => Run(context =>
         {
             context.Configuration.Settings.SetFirstRunFinished(true);
-            var gallery = new StyleGalleryViewModel(context.FirstRun);
+            var help = new HelpViewModel(context.Configuration.Dialogs, context.Navigation, restartSetup: context.FirstRun.Restart);
 
-            gallery.RunSetupAgainCommand.Execute(null);
+            help.RestartSetupCommand.Execute(null);
 
             Assert.False(context.Configuration.Settings.GetFirstRunFinished());
             Assert.True(context.Shell.IsFirstRun);

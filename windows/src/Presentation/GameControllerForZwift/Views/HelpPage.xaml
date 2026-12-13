@@ -36,6 +36,9 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
+                        <controls:ActionRow x:Name="SetupAgainButton" Title="{loc:Loc HelpSetupAgain}" Description="{loc:Loc HelpSetupAgainDescription}" Trailing="Chevron"
+                                            Command="{Binding RestartSetupCommand}" Visibility="{Binding CanRestartSetup, Converter={StaticResource BooleanToVisibility}}"
+                                            AutomationProperties.AutomationId="HelpSetupAgainRow" />
                     </controls:Stack>
                 </controls:Section>
 

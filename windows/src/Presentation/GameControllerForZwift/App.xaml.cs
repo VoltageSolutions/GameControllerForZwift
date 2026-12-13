@@ -189,7 +189,9 @@ namespace GameControllerForZwift
             services.AddSingleton<SupportViewModel>();
             services.AddSingleton<ControllerSetupViewModel>();
             services.AddSingleton<SettingsViewModel>();
-            services.AddSingleton<HelpViewModel>();
+            services.AddSingleton(provider => new HelpViewModel(
+                provider.GetRequiredService<IDialogService>(), provider.GetRequiredService<INavigationService>(),
+                restartSetup: () => provider.GetRequiredService<FirstRun>().Restart()));
             services.AddTransient<ZwiftFunctionSelectorViewModel>();
 
             // First run (docs/spec/screens/setup.md) and the start of the network side.

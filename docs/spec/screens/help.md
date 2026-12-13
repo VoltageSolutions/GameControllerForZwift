@@ -1,13 +1,13 @@
 ---
 id: SPEC-SCR-HELP
 title: Help and feedback screen
-last-updated: 2026-11-22
+last-updated: 2026-12-12
 ---
 
 # Help and feedback screen
 
 !!! tldr "TL;DR"
-    Help and feedback opens from the More menu as a pushed screen with a back button. It lists common problems with plain fixes, and it is where you open the log folder and reach the maintainer on GitHub.
+    Help and feedback opens from the More menu as a pushed screen with a back button. It lists common problems with plain fixes, and it is where you open the log folder, reach the maintainer on GitHub, and walk through setup again.
 
 In the rules, "must", "should", and "may" have the meaning given in [how to read a spec](../index.md).
 
@@ -15,7 +15,7 @@ In the rules, "must", "should", and "may" have the meaning given in [how to read
 
 **What it is for:** solve common problems and reach the maintainer.
 
-**Content:** common problems, **Open log folder**, **Report a problem** (opens GitHub, with what to attach), **Send feedback** (the Issues page of the project on GitHub), and a link to "Zwift can't find Voltage Gamepad".
+**Content:** common problems, **Set up again**, **Open log folder**, **Report a problem** (opens GitHub, with what to attach), **Send feedback** (the Issues page of the project on GitHub), and a link to "Zwift can't find Voltage Gamepad".
 
 | Rule | ID |
 |---|---|
@@ -25,6 +25,9 @@ In the rules, "must", "should", and "may" have the meaning given in [how to read
 | **Report a problem** must open GitHub and say what to attach: the app version, the controller, and the log file. | SCR-HELP-004 |
 | The screen should tell you to check the log before sharing it publicly, because it lists local network addresses. | SCR-HELP-005 |
 | **Send feedback** must open the Issues page of the project on GitHub (`https://github.com/VoltageSolutions/GameControllerForZwift/issues`). | SCR-HELP-006 |
+| Help must offer a row "Set up again" (`HelpSetupAgainRow`) with the line "Walk through the first-run steps again: controller, network, and Zwift. Your mappings and settings stay as they are." The row must not show on the Help screen that first run opens. | SCR-HELP-007 |
+| **Set up again** must show first run again from its first screen. It must not change your mappings, saved configurations, or settings. | SCR-HELP-008 |
+| Help must be the one place to start setup again. No other screen, including the Debug-only style gallery, may carry its own item for it. | SCR-HELP-009 |
 
 ## Controller input on this screen
 
@@ -37,6 +40,7 @@ On Help and feedback, a controller press goes to Zwift as mapped. See [Controlle
 | `MenuHelpItem` | The More menu item that opens this screen |
 | `HelpPageTitle` | The screen title |
 | `HelpFindLink` | The row that opens the steps for "Zwift can't find Voltage Gamepad" on Connections |
+| `HelpSetupAgainRow` | **Set up again** |
 | `HelpOpenLogsButton` | **Open log folder** |
 | `HelpReportButton` | **Report a problem** |
 | `HelpFeedbackButton` | **Send feedback** |
@@ -56,6 +60,8 @@ On Help and feedback, a controller press goes to Zwift as mapped. See [Controlle
 | `HelpProblemButtonFix` | Open Buttons and look at the row for that button. A row that says No action does nothing in Zwift. | SCR-HELP-001 |
 | `HelpProblemMissingTitle` | My controller isn't showing up | SCR-HELP-001 |
 | `HelpProblemMissingFix` | Press a button to wake it. For Bluetooth, pair it in Windows first, or plug it in with a USB cable. | SCR-HELP-001 |
+| `HelpSetupAgain` | Set up again | SCR-HELP-007 |
+| `HelpSetupAgainDescription` | Walk through the first-run steps again: controller, network, and Zwift. Your mappings and settings stay as they are. | SCR-HELP-007 |
 | `HelpContactSection` | Get in touch | SCR-HELP-003 |
 | `HelpOpenLogs` | Open log folder | SCR-HELP-003 |
 | `HelpOpenLogsDescription` | Check the log before you share it publicly. It lists local network addresses. | SCR-HELP-005 |
