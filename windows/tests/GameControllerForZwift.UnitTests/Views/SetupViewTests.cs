@@ -100,5 +100,30 @@ namespace GameControllerForZwift.UI.WPF.Tests.Views
                 }
             });
         }
+
+        [Fact]
+        public void SCRSETUP042_TheMainActionSitsAtTheStartAtItsOwnWidth()
+        {
+            GameControllerForZwift.UnitTests.TestApplication.Run(() =>
+            {
+                var pad = new PressableController();
+                using var context = new SetupTestContext(pad);
+                var view = new SetupView { DataContext = context.Flow };
+                var window = new Window { Content = view, Width = 1280, Height = 800, Left = -20000, ShowActivated = false, ShowInTaskbar = false };
+                window.Show();
+                try
+                {
+                    context.Flow.Start();
+                    Pump(window);
+                    var button = (Button)ById(view, "SetupContinueButton");
+                    Assert.Equal(HorizontalAlignment.Left, button.HorizontalAlignment);
+                    Assert.True(double.IsPositiveInfinity(button.MaxWidth));
+                }
+                finally
+                {
+                    window.Close();
+                }
+            });
+        }
     }
 }

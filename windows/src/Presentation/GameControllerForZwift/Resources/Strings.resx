@@ -1082,8 +1082,8 @@
     <comment>Setup: Connect controller.</comment>
   </data>
   <data name="SetupPressedStatus" xml:space="preserve">
-    <value>Got it. That's your {0}.</value>
-    <comment>Setup: Connect controller, after the first press. {0} is the input name in lower case, for example left bumper.</comment>
+    <value>Got it. That's the {0}.</value>
+    <comment>Setup: Connect controller, after a press. {0} is the name of the pressed input as the Buttons screen shows it, for example Left bumper.</comment>
   </data>
   <data name="SetupLooking" xml:space="preserve">
     <value>Looking for your controller...</value>

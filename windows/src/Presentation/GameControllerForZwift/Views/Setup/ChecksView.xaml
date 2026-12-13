@@ -28,7 +28,7 @@
                 </controls:Stack>
             </Border>
             <controls:Stack Gap="{DynamicResource Layout.RowGap}">
-                <Button x:Name="TryAgainButton" Style="{StaticResource Button.Primary}" HorizontalAlignment="Stretch" MaxWidth="{StaticResource Size.ButtonMaxWidth}"
+                <Button x:Name="TryAgainButton" Style="{StaticResource Button.Primary}"
                         Command="{Binding TryAgainCommand}" Content="{loc:Loc SetupTryAgain}" AutomationProperties.AutomationId="SetupTryAgainButton" />
                 <Button x:Name="SkipButton" Style="{StaticResource Button.Secondary}" Command="{Binding SkipCommand}" Content="{loc:Loc SetupSkip}"
                         AutomationProperties.AutomationId="SetupSkipButton" />

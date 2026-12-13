@@ -41,7 +41,7 @@
                 </controls:Stack>
             </Border>
             <controls:Stack Gap="{DynamicResource Layout.RowGap}">
-                <Button x:Name="OpenBluetoothButton" Style="{StaticResource Button.Primary}" HorizontalAlignment="Stretch" MaxWidth="{StaticResource Size.ButtonMaxWidth}"
+                <Button x:Name="OpenBluetoothButton" Style="{StaticResource Button.Primary}"
                         Command="{Binding OpenBluetoothCommand}" Content="{loc:Loc SetupOpenBluetooth}" AutomationProperties.AutomationId="SetupOpenBluetoothButton" />
                 <TextBlock Style="{StaticResource Text.Caption}" Text="{loc:Loc SetupUsbHint}" />
             </controls:Stack>

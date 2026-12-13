@@ -25,7 +25,7 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
         [ObservableProperty]
         private ControllerInput? _pressedInput;
 
-        /// <summary>"Got it. That's your left bumper." after the first press, and it stays (SCR-SETUP-003).</summary>
+        /// <summary>"Got it. That's the Left bumper." for the latest press (SCR-SETUP-003).</summary>
         [ObservableProperty]
         private string _pressedStatus = string.Empty;
 
@@ -42,12 +42,8 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
             _pressedController = controller;
             OnPropertyChanged(nameof(Kind));
             PressedInput = input;
-            if (PressedStatus.Length == 0)
-            {
-                PressedStatus = Localizer.Format("SetupPressedStatus",
-                    Localizer.Get(ButtonsCatalog.Input(input).NameKey).ToLower(Localizer.Instance.Culture));
-                ContinueCommand.NotifyCanExecuteChanged();
-            }
+            PressedStatus = Localizer.Format("SetupPressedStatus", Localizer.Get(ButtonsCatalog.Input(input).NameKey));
+            ContinueCommand.NotifyCanExecuteChanged();
         }
 
         private bool CanContinue() => PressedStatus.Length > 0 && HasController;

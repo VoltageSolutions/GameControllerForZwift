@@ -23,13 +23,13 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
             context.Press(pad, d => d.LeftBumper = true);
 
             Assert.Equal(ControllerInput.LeftBumper, step.PressedInput);
-            Assert.Equal("Got it. That's your left bumper.", step.PressedStatus);
+            Assert.Equal("Got it. That's the Left bumper.", step.PressedStatus);
             Assert.True(step.ContinueCommand.CanExecute(null));
 
-            // Later presses move the light. The announced line stays (UX-A-025).
+            // Every press moves the light and names the latest button, in the case the Buttons screen uses.
             context.Press(pad, d => d.A = true);
             Assert.Equal(ControllerInput.A, step.PressedInput);
-            Assert.Equal("Got it. That's your left bumper.", step.PressedStatus);
+            Assert.Equal("Got it. That's the A button.", step.PressedStatus);
         }
 
         [Fact]

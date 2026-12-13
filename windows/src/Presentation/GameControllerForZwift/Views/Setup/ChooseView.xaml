@@ -25,7 +25,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
             <controls:Stack Gap="{DynamicResource Layout.RowGap}">
-                <Button x:Name="ContinueButton" Style="{StaticResource Button.Primary}" HorizontalAlignment="Stretch" MaxWidth="{StaticResource Size.ButtonMaxWidth}"
+                <Button x:Name="ContinueButton" Style="{StaticResource Button.Primary}"
                         Command="{Binding ContinueCommand}" Content="{loc:Loc SetupChooseButton}" AutomationProperties.AutomationId="SetupContinueButton" />
             </controls:Stack>
         </controls:SetupColumns>

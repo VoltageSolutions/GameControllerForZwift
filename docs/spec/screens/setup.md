@@ -50,7 +50,7 @@ A two-step indicator sits at the top of every first-run screen: **1 Controller**
 
 The first screen does something: it asks you to press any button, and the controller illustration lights the one you pressed. You are never asked what kind of controller you have.
 
-*Example: you press the left bumper. The illustration lights it, and the app says "Got it. That's your left bumper."*
+*Example: you press the left bumper. The illustration lights it, and the app says "Got it. That's the Left bumper." You press A, and it says "Got it. That's the A button."*
 
 The first screen also welcomes you: the VOLTAGE wordmark and one line that says what the app does sit above its content.
 
@@ -59,14 +59,14 @@ The first screen also welcomes you: the VOLTAGE wordmark and one line that says 
 | State | What you see |
 |---|---|
 | Waiting | "Press any button on your controller." A neutral controller illustration. |
-| Pressed | The pressed button lights up. Status: "Got it. That's your left bumper." Continue is enabled. |
+| Pressed | The pressed button lights up. Status: "Got it. That's the Left bumper." Every later press lights its button and updates the status. Continue is enabled. |
 | No controller found | "Looking for your controller..." with the same ways out: use a different controller, pair a new Bluetooth controller, or plug one in with a USB cable. |
 
 | Rule | ID |
 |---|---|
 | The first screen must say "Press any button on your controller." and light the pressed button on the illustration. | SCR-SETUP-001 |
 | The screen must have one main action, Continue, enabled after the first press. | SCR-SETUP-002 |
-| The app must announce the first press (`SetupPressAnyButtonStatus`). | SCR-SETUP-003 |
+| The status line must name the latest press, with the button's name in the case the Buttons screen shows it (`SetupPressAnyButtonStatus`). The app must announce it each time it names a different button, and not when you press the same button again. | SCR-SETUP-003 |
 | The screen must offer "Pair a new Bluetooth controller" (`SetupPairBluetoothButton`) and, under it, say that a wired controller works: "Or plug it in with a USB cable." | SCR-SETUP-004 |
 | The screen must not show a controller hint bar. A controller press only finds a button. | SCR-SETUP-005 |
 | The screen must not use a drop-down list or a "Refresh list" button to pick a controller. | SCR-SETUP-006 |
@@ -188,6 +188,12 @@ On all setup screens, a controller press only finds or assigns a button. Moving 
 |---|---|
 | A controller press on a setup screen must only find a button. It must not move focus or press Continue. | SCR-SETUP-030 |
 
+## Main actions on these screens
+
+| Rule | ID |
+|---|---|
+| The main action on every first-run screen must sit at the start of its column, at its own width, like a main action elsewhere in the app. It must not stretch to the column. | SCR-SETUP-042 |
+
 ## Accessibility IDs
 
 | ID | Where |
@@ -221,7 +227,7 @@ The three Zwift steps use the same strings as [Connections](connections.md).
 | `SetupContinueButton` | Continue | SCR-SETUP-002 |
 | `SetupConnectTitle` | Connect your controller | SCR-SETUP-001 |
 | `SetupConnectPrompt` | Press any button on your controller. | SCR-SETUP-001 |
-| `SetupPressedStatus` | Got it. That's your {0}. | SCR-SETUP-003 |
+| `SetupPressedStatus` | Got it. That's the {0}. | SCR-SETUP-003 |
 | `SetupLooking` | Looking for your controller... | SCR-SETUP-001 |
 | `SetupPairBluetoothButton` | Pair a new Bluetooth controller | SCR-SETUP-004 |
 | `SetupUsbHint` | Or plug it in with a USB cable. | SCR-SETUP-004 |

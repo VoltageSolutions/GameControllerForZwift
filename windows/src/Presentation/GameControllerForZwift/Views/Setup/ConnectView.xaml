@@ -29,7 +29,7 @@
                 </controls:Stack>
             </Border>
             <controls:Stack Gap="{DynamicResource Layout.RowGap}">
-                <Button x:Name="ContinueButton" Style="{StaticResource Button.Primary}" HorizontalAlignment="Stretch" MaxWidth="{StaticResource Size.ButtonMaxWidth}"
+                <Button x:Name="ContinueButton" Style="{StaticResource Button.Primary}"
                         Command="{Binding ContinueCommand}" Content="{loc:Loc SetupContinueButton}" AutomationProperties.AutomationId="SetupContinueButton" />
                 <Button x:Name="PairButton" Style="{StaticResource Button.Secondary}" Command="{Binding PairBluetoothCommand}" Content="{loc:Loc SetupPairBluetoothButton}"
                         AutomationProperties.AutomationId="SetupPairBluetoothButton" />
