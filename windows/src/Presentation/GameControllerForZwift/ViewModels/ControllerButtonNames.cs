@@ -9,48 +9,71 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
     /// </summary>
     public static class ControllerButtonNames
     {
-        /// <summary>The inputs whose name depends on the controller's family. Every other input is named the same everywhere.</summary>
-        private static readonly HashSet<ControllerInput> FamilyInputs =
-        [
-            ControllerInput.A,
-            ControllerInput.B,
-            ControllerInput.X,
-            ControllerInput.Y,
-            ControllerInput.Menu,
-            ControllerInput.View,
-            ControllerInput.LeftBumper,
-            ControllerInput.RightBumper,
-            ControllerInput.LeftTrigger,
-            ControllerInput.RightTrigger,
-            ControllerInput.LeftThumbstickClick,
-            ControllerInput.RightThumbstickClick,
-        ];
+        private sealed record NameKeys(string ShortKey, string FullKey);
+
+        private static readonly Dictionary<ControllerInput, NameKeys> PlayStationKeys = new()
+        {
+            [ControllerInput.A] = new("ButtonsInputAChip_PlayStation", "ButtonsInputAName_PlayStation"),
+            [ControllerInput.B] = new("ButtonsInputBChip_PlayStation", "ButtonsInputBName_PlayStation"),
+            [ControllerInput.X] = new("ButtonsInputXChip_PlayStation", "ButtonsInputXName_PlayStation"),
+            [ControllerInput.Y] = new("ButtonsInputYChip_PlayStation", "ButtonsInputYName_PlayStation"),
+            [ControllerInput.Menu] = new("ButtonsInputMenuChip_PlayStation", "ButtonsInputMenuName_PlayStation"),
+            [ControllerInput.View] = new("ButtonsInputViewChip_PlayStation", "ButtonsInputViewName_PlayStation"),
+            [ControllerInput.LeftBumper] = new("ButtonsInputLeftBumperChip_PlayStation", "ButtonsInputLeftBumperName_PlayStation"),
+            [ControllerInput.RightBumper] = new("ButtonsInputRightBumperChip_PlayStation", "ButtonsInputRightBumperName_PlayStation"),
+            [ControllerInput.LeftTrigger] = new("ButtonsInputLeftTriggerChip_PlayStation", "ButtonsInputLeftTriggerName_PlayStation"),
+            [ControllerInput.RightTrigger] = new("ButtonsInputRightTriggerChip_PlayStation", "ButtonsInputRightTriggerName_PlayStation"),
+            [ControllerInput.LeftThumbstickClick] = new("ButtonsInputLeftThumbstickClickChip_PlayStation", "ButtonsInputLeftThumbstickClickName_PlayStation"),
+            [ControllerInput.RightThumbstickClick] = new("ButtonsInputRightThumbstickClickChip_PlayStation", "ButtonsInputRightThumbstickClickName_PlayStation"),
+        };
+
+        private static readonly Dictionary<ControllerInput, NameKeys> DualSenseKeys = new()
+        {
+            [ControllerInput.View] = new("ButtonsInputViewChip_DualSense", "ButtonsInputViewName_DualSense"),
+        };
+
+        private static readonly Dictionary<ControllerInput, NameKeys> SwitchKeys = new()
+        {
+            [ControllerInput.A] = new("ButtonsInputAChip_Switch", "ButtonsInputAName_Switch"),
+            [ControllerInput.B] = new("ButtonsInputBChip_Switch", "ButtonsInputBName_Switch"),
+            [ControllerInput.X] = new("ButtonsInputXChip_Switch", "ButtonsInputXName_Switch"),
+            [ControllerInput.Y] = new("ButtonsInputYChip_Switch", "ButtonsInputYName_Switch"),
+            [ControllerInput.Menu] = new("ButtonsInputMenuChip_Switch", "ButtonsInputMenuName_Switch"),
+            [ControllerInput.View] = new("ButtonsInputViewChip_Switch", "ButtonsInputViewName_Switch"),
+            [ControllerInput.LeftBumper] = new("ButtonsInputLeftBumperChip_Switch", "ButtonsInputLeftBumperName_Switch"),
+            [ControllerInput.RightBumper] = new("ButtonsInputRightBumperChip_Switch", "ButtonsInputRightBumperName_Switch"),
+            [ControllerInput.LeftTrigger] = new("ButtonsInputLeftTriggerChip_Switch", "ButtonsInputLeftTriggerName_Switch"),
+            [ControllerInput.RightTrigger] = new("ButtonsInputRightTriggerChip_Switch", "ButtonsInputRightTriggerName_Switch"),
+            [ControllerInput.LeftThumbstickClick] = new("ButtonsInputLeftThumbstickClickChip_Switch", "ButtonsInputLeftThumbstickClickName_Switch"),
+            [ControllerInput.RightThumbstickClick] = new("ButtonsInputRightThumbstickClickChip_Switch", "ButtonsInputRightThumbstickClickName_Switch"),
+        };
 
         /// <summary>The short name for a chip, for example ✕, L1, or RB (SCR-BTN-050).</summary>
         /// <param name="kind">The kind of the controller in hand.</param>
         /// <param name="input">The input.</param>
         public static string ShortName(ControllerKind kind, ControllerInput input) =>
-            Localizer.Get(KeyFor(kind, input, ButtonsCatalog.Input(input).ChipKey));
+            Localizer.Get(KeysFor(kind, input)?.ShortKey ?? ButtonsCatalog.Input(input).ChipKey);
 
         /// <summary>The full name for a sentence, for example "Cross button" or "Left bumper" (SCR-BTN-051).</summary>
         /// <param name="kind">The kind of the controller in hand.</param>
         /// <param name="input">The input.</param>
         public static string FullName(ControllerKind kind, ControllerInput input) =>
-            Localizer.Get(KeyFor(kind, input, ButtonsCatalog.Input(input).NameKey));
+            Localizer.Get(KeysFor(kind, input)?.FullKey ?? ButtonsCatalog.Input(input).NameKey);
 
-        /// <summary>The string key of a name. Xbox and unknown controllers use the catalog's own key (SCR-BTN-053).</summary>
-        internal static string KeyFor(ControllerKind kind, ControllerInput input, string catalogKey)
+        /// <summary>
+        /// The keys of a family's name for an input, or null when the input is named the same everywhere or the controller
+        /// uses the Xbox names, which are the catalog's own keys (SCR-BTN-052).
+        /// </summary>
+        private static NameKeys? KeysFor(ControllerKind kind, ControllerInput input)
         {
-            string? family = Family(kind, input);
-            return family is null || !FamilyInputs.Contains(input) ? catalogKey : catalogKey + "_" + family;
+            Dictionary<ControllerInput, NameKeys>? family = kind switch
+            {
+                ControllerKind.PlayStationDualShock4 => PlayStationKeys,
+                ControllerKind.PlayStationDualSense => DualSenseKeys.ContainsKey(input) ? DualSenseKeys : PlayStationKeys,
+                ControllerKind.SwitchPro or ControllerKind.JoyConLeft or ControllerKind.JoyConRight or ControllerKind.JoyConPair => SwitchKeys,
+                _ => null,
+            };
+            return family is not null && family.TryGetValue(input, out NameKeys? keys) ? keys : null;
         }
-
-        private static string? Family(ControllerKind kind, ControllerInput input) => kind switch
-        {
-            ControllerKind.PlayStationDualShock4 => "PlayStation",
-            ControllerKind.PlayStationDualSense => input == ControllerInput.View ? "DualSense" : "PlayStation",
-            ControllerKind.SwitchPro or ControllerKind.JoyConLeft or ControllerKind.JoyConRight or ControllerKind.JoyConPair => "Switch",
-            _ => null,
-        };
     }
 }
