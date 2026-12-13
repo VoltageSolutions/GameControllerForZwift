@@ -1,7 +1,7 @@
 ---
 id: SPEC-UX-VISUAL
 title: Visual system
-last-updated: 2026-12-12
+last-updated: 2026-12-13
 ---
 
 # Visual system
@@ -341,6 +341,7 @@ Status is a dot plus words.
 | Buttons in a group must be 8 px apart (12 px on tablet and desktop). | UX-V-031 |
 | Button order must follow the platform: Windows dialogs put the primary action first, Android and iOS put it last. | UX-V-032 |
 | A screen must have at most one primary (accent) button. | UX-V-033 |
+| A disabled secondary button must use `surface-2` and `muted`. A disabled primary button must keep its accent fill and its label color, and show them at the disabled opacity (`Opacity.Disabled`), so it never looks like an enabled secondary button. | UX-V-071 |
 
 *Example: a German label for "Pair with Zwift" is longer. The button grows, and if the row is full, the button moves to its own line instead of breaking the label.*
 

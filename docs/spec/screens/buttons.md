@@ -1,7 +1,7 @@
 ---
 id: SPEC-SCR-BTN
 title: Buttons screens
-last-updated: 2026-11-24
+last-updated: 2026-12-13
 ---
 
 # Buttons screens
@@ -70,7 +70,7 @@ Default is listed first and is locked. Saved mappings follow, sorted by name. Th
 | The picker must list Default first, then saved mappings by name, and select the last-used one. See `CFG-015` to `CFG-019`. | SCR-BTN-011 |
 | Default must show as locked. It cannot be overwritten, renamed, or deleted. See `CFG-020`. | SCR-BTN-012 |
 | The selected mapping must show "Unsaved changes" in words when its mappings differ from what is saved. See `CFG-021`. | SCR-BTN-013 |
-| The app must disable buttons that do not apply instead of hiding them. See `CFG-037`. | SCR-BTN-014 |
+| The app must disable buttons that do not apply instead of hiding them. See `CFG-037`. A disabled button that is the screen's main action, such as **Save**, must keep its accent shape and label colors at the disabled opacity. It must not turn gray like a secondary button. | SCR-BTN-014 |
 | The picker must offer **Import a mapping**. See `CFG-030`. | SCR-BTN-015 |
 | On desktop the picker must offer **Open folder**. See `CFG-034`. | SCR-BTN-016 |
 | On phone the picker must offer **Share** in its place. Sharing a mapping hands the mapping's file to the system share sheet. | SCR-BTN-017 |
