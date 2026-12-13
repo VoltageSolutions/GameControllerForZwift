@@ -75,6 +75,62 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
         }
 
         [Fact]
+        public void SCRSETUP043_SCRSETUP044_TheScreenHasTwoStates()
+        {
+            using var context = new SetupTestContext();
+            context.Flow.Start();
+            var step = context.Step<ConnectStepViewModel>();
+
+            Assert.Equal("Connect your controller", step.Title);
+            Assert.Equal("Looking for your controller...", step.Body);
+            Assert.True(step.IsLooking);
+            Assert.False(step.HasController);
+
+            context.Connect(new PressableController("Xbox Series X Controller"));
+
+            Assert.Equal("Let's check your controller", step.Title);
+            Assert.Equal("Your Xbox Series X Controller is connected. Press any button so we know the app can see it.", step.Body);
+            Assert.True(step.HasController);
+            Assert.False(step.IsLooking);
+            Assert.True(step.PairBluetoothCommand.CanExecute(null));
+        }
+
+        [Fact]
+        public void SCRSETUP043_TheBodyNamesTheControllerYouPressed()
+        {
+            var first = new PressableController("First pad");
+            var second = new PressableController("Second pad");
+            using var context = new SetupTestContext(first, second);
+            context.Flow.Start();
+            var step = context.Step<ConnectStepViewModel>();
+
+            context.Press(second, d => d.A = true);
+
+            Assert.StartsWith("Your Second pad is connected.", step.Body, StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void SCRSETUP045_TheHintShowsWhileContinueIsDisabled()
+        {
+            var pad = new PressableController();
+            using var context = new SetupTestContext(pad);
+            context.Flow.Start();
+            var step = context.Step<ConnectStepViewModel>();
+            var changed = new List<string?>();
+            step.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+            Assert.True(step.ShowContinueHint);
+            Assert.Equal("Press a button on your controller first.", step.ContinueHint);
+
+            context.Press(pad, d => d.A = true);
+
+            Assert.False(step.ShowContinueHint);
+            Assert.Empty(step.ContinueHint);
+            Assert.Contains(nameof(ConnectStepViewModel.ContinueHint), changed);
+            Assert.Contains(nameof(ConnectStepViewModel.ShowContinueHint), changed);
+        }
+
+        [Fact]
         public void SCRSETUP002_ContinueIsDisabledAgainWhenThePressedControllerLeaves()
         {
             var pad = new PressableController();

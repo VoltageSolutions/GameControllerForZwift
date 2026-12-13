@@ -48,29 +48,32 @@ A two-step indicator sits at the top of every first-run screen: **1 Controller**
 
 **What it is for:** show that the app can see your controller before you do anything else.
 
-The first screen does something: it asks you to press any button, and the controller illustration lights the one you pressed. You are never asked what kind of controller you have.
+The first screen does something: once it sees a controller, it asks you to press any button, and the controller illustration lights the one you pressed. You are never asked what kind of controller you have.
 
 *Example: you press the left bumper. The illustration lights it, and the app says "Got it. That's the Left bumper." You press A, and it says "Got it. That's the A button."*
 
 The first screen also welcomes you: the VOLTAGE wordmark and one line that says what the app does sit above its content.
 
-**Content, top to bottom:** the indicator, the wordmark and that line, the title, the line "Press any button on your controller.", the controller illustration, a status line, the main action **Continue**, a link "Pair a new Bluetooth controller", and under it the line "Or plug it in with a USB cable."
+**Content, top to bottom:** the indicator, the wordmark and that line, the title, a line under it, the controller illustration, a status line, and the main action **Continue** with a hint beside it while it is disabled. With a controller connected, a small link "Using a different controller?" follows. Without one, a button "Pair a new Bluetooth controller" follows, and under it the line "Or plug it in with a USB cable."
 
 | State | What you see |
 |---|---|
-| Waiting | "Press any button on your controller." A neutral controller illustration. |
+| Controller connected, waiting | Title "Let's check your controller". Line: "Your {controller name} is connected. Press any button so we know the app can see it." A neutral controller illustration. Continue is disabled, with the hint "Press a button on your controller first." beside it. The small link "Using a different controller?" opens Pair a new Bluetooth controller. |
 | Pressed | The pressed button lights up. Status: "Got it. That's the Left bumper." Every later press lights its button and updates the status. Continue is enabled. |
-| No controller found | "Looking for your controller..." with the same ways out: use a different controller, pair a new Bluetooth controller, or plug one in with a USB cable. |
+| No controller found | Title "Connect your controller". Line: "Looking for your controller..." The button "Pair a new Bluetooth controller" and the line "Or plug it in with a USB cable." Continue is disabled, with the same hint. |
 
 | Rule | ID |
 |---|---|
-| The first screen must say "Press any button on your controller." and light the pressed button on the illustration. | SCR-SETUP-001 |
+| With a controller connected, the first screen must ask for a press ("Press any button so we know the app can see it.") and light the pressed button on the illustration. | SCR-SETUP-001 |
 | The screen must have one main action, Continue, enabled after the first press. | SCR-SETUP-002 |
 | The status line must name the latest press, with the button's name in the case the Buttons screen shows it (`SetupPressAnyButtonStatus`). The app must announce it each time it names a different button, and not when you press the same button again. | SCR-SETUP-003 |
-| The screen must offer "Pair a new Bluetooth controller" (`SetupPairBluetoothButton`) and, under it, say that a wired controller works: "Or plug it in with a USB cable." | SCR-SETUP-004 |
+| With no controller, the screen must offer "Pair a new Bluetooth controller" (`SetupPairBluetoothButton`) and, under it, say that a wired controller works: "Or plug it in with a USB cable." | SCR-SETUP-004 |
 | The screen must not show a controller hint bar. A controller press only finds a button. | SCR-SETUP-005 |
 | The screen must not use a drop-down list or a "Refresh list" button to pick a controller. | SCR-SETUP-006 |
 | The screen must show the VOLTAGE wordmark, with the colors and accessible name of SCR-RIDE-034, and one line that says what the app does, above its content. | SCR-SETUP-033 |
+| With a controller connected, the title must be "Let's check your controller" and the line under it must be "Your {controller name} is connected. Press any button so we know the app can see it.", with the controller name the Buttons screen shows. With none, the title must be "Connect your controller" and the line must be "Looking for your controller...". | SCR-SETUP-043 |
+| With a controller connected, the Bluetooth button and the USB line must give way to one small link, "Using a different controller?" (`SetupDifferentControllerLink`), which opens Pair a new Bluetooth controller. | SCR-SETUP-044 |
+| While Continue is disabled, the screen must show "Press a button on your controller first." beside it (`SetupContinueHint`) and set the same text as the button's help text, so a screen reader says why it is disabled. | SCR-SETUP-045 |
 
 ## Choose controller
 
@@ -205,7 +208,10 @@ On all setup screens, a controller press only finds or assigns a button. Moving 
 | `SetupWordmark` | The VOLTAGE wordmark on Connect controller |
 | `SetupPressAnyButtonStatus` | Connect controller |
 | `SetupContinueButton` | Connect controller and following screens |
-| `SetupPairBluetoothButton` | Connect controller |
+| `SetupConnectBody` | Connect controller |
+| `SetupContinueHint` | Connect controller, beside the disabled Continue |
+| `SetupPairBluetoothButton` | Connect controller, with no controller |
+| `SetupDifferentControllerLink` | Connect controller, with a controller |
 | `SetupOpenBluetoothButton` | Pair a new Bluetooth controller |
 | `SetupZwiftStatus` | Pair with Zwift and Try a shift |
 | `SetupHelpLink` | Pair with Zwift |
@@ -225,10 +231,13 @@ The three Zwift steps use the same strings as [Connections](connections.md).
 | `SetupStepZwift` | Zwift | SCR-SETUP-031 |
 | `SetupTagline` | Shift and steer in Zwift with the controller you already own. Free, no account, no new hardware. | SCR-SETUP-033 |
 | `SetupContinueButton` | Continue | SCR-SETUP-002 |
-| `SetupConnectTitle` | Connect your controller | SCR-SETUP-001 |
-| `SetupConnectPrompt` | Press any button on your controller. | SCR-SETUP-001 |
+| `SetupConnectTitle` | Connect your controller | SCR-SETUP-043 |
+| `SetupConnectedTitle` | Let's check your controller | SCR-SETUP-043 |
+| `SetupConnectedBody` | Your {0} is connected. Press any button so we know the app can see it. | SCR-SETUP-043 |
+| `SetupDifferentController` | Using a different controller? | SCR-SETUP-044 |
+| `SetupContinueHint` | Press a button on your controller first. | SCR-SETUP-045 |
 | `SetupPressedStatus` | Got it. That's the {0}. | SCR-SETUP-003 |
-| `SetupLooking` | Looking for your controller... | SCR-SETUP-001 |
+| `SetupLooking` | Looking for your controller... | SCR-SETUP-043 |
 | `SetupPairBluetoothButton` | Pair a new Bluetooth controller | SCR-SETUP-004 |
 | `SetupUsbHint` | Or plug it in with a USB cable. | SCR-SETUP-004 |
 | `SetupChooseTitle` | Which controller should we use? | SCR-SETUP-007 |

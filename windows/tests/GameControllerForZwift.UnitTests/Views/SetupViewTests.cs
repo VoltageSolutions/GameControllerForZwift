@@ -125,5 +125,43 @@ namespace GameControllerForZwift.UI.WPF.Tests.Views
                 }
             });
         }
+
+        [Fact]
+        public void SCRSETUP043_SCRSETUP044_SCRSETUP045_ConnectShowsTheStateAndTheHint()
+        {
+            GameControllerForZwift.UnitTests.TestApplication.Run(() =>
+            {
+                var pad = new PressableController();
+                using var context = new SetupTestContext();
+                var view = new SetupView { DataContext = context.Flow };
+                var window = new Window { Content = view, Width = 1280, Height = 800, Left = -20000, ShowActivated = false, ShowInTaskbar = false };
+                window.Show();
+                try
+                {
+                    context.Flow.Start();
+                    Pump(window);
+                    Assert.Equal("Connect your controller", ((TextBlock)ById(view, "SetupPageTitle")).Text);
+                    Assert.Equal(Visibility.Visible, ById(view, "SetupPairBluetoothButton").Visibility);
+                    Assert.Equal(Visibility.Collapsed, ById(view, "SetupDifferentControllerLink").Visibility);
+                    Assert.Equal(Visibility.Visible, ById(view, "SetupContinueHint").Visibility);
+                    Assert.Equal("Press a button on your controller first.", AutomationProperties.GetHelpText(ById(view, "SetupContinueButton")));
+
+                    context.Connect(pad);
+                    Pump(window);
+                    Assert.Equal("Let's check your controller", ((TextBlock)ById(view, "SetupPageTitle")).Text);
+                    Assert.Equal(Visibility.Collapsed, ById(view, "SetupPairBluetoothButton").Visibility);
+                    Assert.Equal(Visibility.Visible, ById(view, "SetupDifferentControllerLink").Visibility);
+
+                    context.Press(pad, d => d.A = true);
+                    Pump(window);
+                    Assert.Equal(Visibility.Collapsed, ById(view, "SetupContinueHint").Visibility);
+                    Assert.Empty(AutomationProperties.GetHelpText(ById(view, "SetupContinueButton")));
+                }
+                finally
+                {
+                    window.Close();
+                }
+            });
+        }
     }
 }

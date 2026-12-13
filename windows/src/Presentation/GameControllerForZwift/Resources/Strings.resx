@@ -1077,9 +1077,21 @@
     <value>Connect your controller</value>
     <comment>Setup: Connect controller.</comment>
   </data>
-  <data name="SetupConnectPrompt" xml:space="preserve">
-    <value>Press any button on your controller.</value>
-    <comment>Setup: Connect controller.</comment>
+  <data name="SetupConnectedTitle" xml:space="preserve">
+    <value>Let's check your controller</value>
+    <comment>Setup: Connect controller, title when a controller is connected.</comment>
+  </data>
+  <data name="SetupConnectedBody" xml:space="preserve">
+    <value>Your {0} is connected. Press any button so we know the app can see it.</value>
+    <comment>Setup: Connect controller, line under the title when a controller is connected. {0} is the controller name, for example Xbox Series X Controller.</comment>
+  </data>
+  <data name="SetupDifferentController" xml:space="preserve">
+    <value>Using a different controller?</value>
+    <comment>Setup: Connect controller, small link that opens Pair a Bluetooth controller. Shown when a controller is already connected.</comment>
+  </data>
+  <data name="SetupContinueHint" xml:space="preserve">
+    <value>Press a button on your controller first.</value>
+    <comment>Setup: Connect controller, hint beside Continue while Continue is disabled. Also the help text screen readers read for the disabled button.</comment>
   </data>
   <data name="SetupPressedStatus" xml:space="preserve">
     <value>Got it. That's the {0}.</value>

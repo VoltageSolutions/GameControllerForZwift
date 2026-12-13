@@ -66,7 +66,7 @@ The app talks like a friendly person next to you. It says what is happening and 
 | State | Copy |
 |---|---|
 | Home, ready | "Ready when you are" |
-| Setup, first screen | "Press any button on your controller." |
+| Setup, first screen | "Your {controller name} is connected. Press any button so we know the app can see it." |
 | Choose controller | "Press any button on the one you want." |
 | Controller found | "Your Xbox controller is here." |
 | No controller | "Wake your controller" |

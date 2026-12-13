@@ -33,6 +33,22 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
 
         public bool IsLooking => !HasController;
 
+        /// <summary>The title: "Let's check your controller" with a controller, "Connect your controller" without (SCR-SETUP-043).</summary>
+        public string Title => Localizer.Get(HasController ? "SetupConnectedTitle" : "SetupConnectTitle");
+
+        /// <summary>
+        /// With a controller, "Your {name} is connected. Press any button so we know the app can see it.", with the
+        /// name the Buttons screen shows. Without one, "Looking for your controller..." (SCR-SETUP-043).
+        /// </summary>
+        public string Body => HasController
+            ? Localizer.Format("SetupConnectedBody", (_pressedController ?? _flow.Controllers.SelectedController ?? _flow.Controllers.Controllers[0]).Name)
+            : Localizer.Get("SetupLooking");
+
+        /// <summary>The hint beside Continue while it is disabled, empty once it is enabled (SCR-SETUP-045).</summary>
+        public string ContinueHint => CanContinue() ? string.Empty : Localizer.Get("SetupContinueHint");
+
+        public bool ShowContinueHint => !CanContinue();
+
         /// <summary>The kind of controller drawn: the one pressed, or else the selected one.</summary>
         public ControllerKind Kind => _pressedController?.Kind ?? _flow.Controllers.ControllerKind;
 
@@ -43,7 +59,8 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
             OnPropertyChanged(nameof(Kind));
             PressedInput = input;
             PressedStatus = Localizer.Format("SetupPressedStatus", Localizer.Get(ButtonsCatalog.Input(input).NameKey));
-            ContinueCommand.NotifyCanExecuteChanged();
+            OnPropertyChanged(nameof(Body));
+            NotifyContinue();
         }
 
         private bool CanContinue() => PressedStatus.Length > 0 && HasController;
@@ -76,7 +93,16 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
             OnPropertyChanged(nameof(HasController));
             OnPropertyChanged(nameof(IsLooking));
             OnPropertyChanged(nameof(Kind));
+            OnPropertyChanged(nameof(Title));
+            OnPropertyChanged(nameof(Body));
+            NotifyContinue();
+        }
+
+        private void NotifyContinue()
+        {
             ContinueCommand.NotifyCanExecuteChanged();
+            OnPropertyChanged(nameof(ContinueHint));
+            OnPropertyChanged(nameof(ShowContinueHint));
         }
 
         protected override void Release()
