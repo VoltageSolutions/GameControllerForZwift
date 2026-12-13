@@ -34,7 +34,7 @@
                         <Button x:Name="SamplePrimaryButton" Style="{StaticResource Button.Primary}">
                             <controls:Stack Orientation="Horizontal" Gap="{StaticResource Space.8}">
                                 <Path Style="{StaticResource ButtonIcon}" Data="M7,4.5 V19.5 L19,12 Z" Fill="{DynamicResource Brush.on-accent}" StrokeThickness="0" />
-                                <TextBlock Text="Start riding" VerticalAlignment="Center" />
+                                <TextBlock Text="Continue" VerticalAlignment="Center" />
                             </controls:Stack>
                         </Button>
                         <Button Style="{StaticResource Button.Standard}" Content="Save as new" />
@@ -48,10 +48,10 @@
                         <Button Style="{StaticResource Button.Standard}" Content="Save as new" IsEnabled="False" />
                         <Button Content="Delete" IsEnabled="False" />
                     </controls:Stack>
-                    <TextBlock Style="{StaticResource Text.Caption}" Text="A long label grows the button and never wraps or cuts the text (UX-V-029)." />
+                    <TextBlock Style="{StaticResource Text.Caption}" Text="A long label grows the button and never wraps or cuts the text." />
                     <controls:Stack Orientation="Horizontal" Wrap="True" Gap="{DynamicResource Layout.ButtonGap}">
-                        <Button Style="{StaticResource Button.Primary}" Content="Mit dem Fahren beginnen" />
-                        <Button Content="Ohne Speichern wechseln" />
+                        <Button Style="{StaticResource Button.Primary}" Content="Pair a new Bluetooth controller" />
+                        <Button Content="Switch without saving" />
                     </controls:Stack>
                 </controls:Stack>
             </controls:Section>

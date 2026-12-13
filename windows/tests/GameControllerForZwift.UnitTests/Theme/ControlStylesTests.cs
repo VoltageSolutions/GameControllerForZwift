@@ -66,7 +66,7 @@ namespace GameControllerForZwift.UnitTests.Theme
         [Fact]
         public void UXV001_UXV002_PrimaryIsTheAccentPillWithADarkLabel()
         {
-            Hosted(() => new Button { Content = "Start riding", Style = Named("Button.Primary") }, button =>
+            Hosted(() => new Button { Content = "Continue", Style = Named("Button.Primary") }, button =>
             {
                 Assert.Equal(60, button.ActualHeight);
                 Assert.True(button.ActualWidth >= 160);
@@ -90,7 +90,7 @@ namespace GameControllerForZwift.UnitTests.Theme
         [Fact]
         public void UXV029_ALongLabelGrowsTheButton()
         {
-            Hosted(() => new Button { Content = "Mit dem Fahren beginnen und weiterfahren", Style = Named("Button.Standard") }, button =>
+            Hosted(() => new Button { Content = "Pair a new Bluetooth controller and keep riding", Style = Named("Button.Standard") }, button =>
             {
                 Assert.Equal(56, button.ActualHeight);
                 Assert.True(button.ActualWidth > 300, $"The button is {button.ActualWidth} wide.");
