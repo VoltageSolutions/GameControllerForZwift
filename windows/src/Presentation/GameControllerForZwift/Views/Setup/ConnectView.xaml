@@ -6,11 +6,6 @@
     <controls:ScreenPage>
         <controls:SetupColumns SideWidth="{StaticResource Size.SideColumn}" Gap="{StaticResource Space.32}">
             <controls:Stack Gap="{DynamicResource Layout.CardGap}">
-                <controls:Stack Gap="{StaticResource Space.8}">
-                    <controls:VoltageWordmark x:Name="Wordmark" Height="{StaticResource Space.32}" HorizontalAlignment="Left"
-                                              AutomationProperties.AutomationId="SetupWordmark" AutomationProperties.Name="{loc:Loc RideWordmarkName}" />
-                    <TextBlock Style="{StaticResource Text.Lead}" Text="{loc:Loc SetupTagline}" />
-                </controls:Stack>
                 <TextBlock x:Name="PageTitle" Style="{StaticResource Text.PageTitle}" Text="{Binding Title}"
                            AutomationProperties.AutomationId="SetupPageTitle" AutomationProperties.HeadingLevel="Level1" />
                 <TextBlock x:Name="BodyText" Style="{StaticResource Text.Body}" Text="{Binding Body}" AutomationProperties.AutomationId="SetupConnectBody" />

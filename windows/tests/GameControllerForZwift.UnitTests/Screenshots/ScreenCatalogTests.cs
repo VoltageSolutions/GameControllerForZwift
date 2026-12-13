@@ -121,11 +121,19 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
 
             public SetupFlowViewModel Flow => _provider.GetRequiredService<SetupFlowViewModel>();
 
-            /// <summary>Puts the window into first run.</summary>
+            /// <summary>Puts the window into first run, on Welcome.</summary>
             public void StartSetup()
             {
                 Shell.Setup = Flow;
                 Flow.Start();
+            }
+
+            /// <summary>Puts the window into first run and opens Connect controller.</summary>
+            public void StartSetupAtConnect()
+            {
+                StartSetup();
+                ((WelcomeStepViewModel)Flow.Current!).GetStartedCommand.Execute(null);
+                Pump();
             }
 
             /// <summary>Presses a button on a controller, the way first run reads it.</summary>
@@ -290,16 +298,17 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
         // First run (docs/spec/screens/setup.md).
         private static readonly Scenario[] SetupScenarios =
         [
-            new("setup", "connect-waiting", "Setup, connect, waiting for a press", false, true, h => h.StartSetup()),
+            new("setup", "welcome", "Setup, welcome", false, true, h => h.StartSetup()),
+            new("setup", "connect-waiting", "Setup, connect, waiting for a press", false, true, h => h.StartSetupAtConnect()),
             new("setup", "connect-pressed", "Setup, connect, left bumper pressed", false, true, h =>
             {
-                h.StartSetup();
+                h.StartSetupAtConnect();
                 h.SetupPress(d => d.LeftBumper = true);
             }),
-            new("setup", "connect-nocontroller", "Setup, connect, no controller found", false, false, h => h.StartSetup()),
+            new("setup", "connect-nocontroller", "Setup, connect, no controller found", false, false, h => h.StartSetupAtConnect()),
             new("setup", "choose", "Setup, several controllers, one picked", false, true, h =>
             {
-                h.StartSetup();
+                h.StartSetupAtConnect();
                 h.SetupPress(d => d.A = true);
                 Step<ConnectStepViewModel>(h).ContinueCommand.Execute(null);
                 h.Pump();
@@ -307,7 +316,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
             }, h => h.Flow.Current is ChooseStepViewModel ? null : "Choose did not show", 2),
             new("setup", "pairbluetooth", "Setup, pair a Bluetooth controller", false, true, h =>
             {
-                h.StartSetup();
+                h.StartSetupAtConnect();
                 Step<ConnectStepViewModel>(h).PairBluetoothCommand.Execute(null);
             }),
             new("setup", "network", "Setup, Windows network permission", false, true, h => ToNetwork(h)),
@@ -331,7 +340,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
 
         private static void ToNetwork(Harness h)
         {
-            h.StartSetup();
+            h.StartSetupAtConnect();
             h.SetupPress(d => d.A = true);
             Step<ConnectStepViewModel>(h).ContinueCommand.Execute(null);
         }

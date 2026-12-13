@@ -10,11 +10,36 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
     public class SetupFlowViewModelTests
     {
         [Fact]
+        public void SCRSETUP046_SCRSETUP048_FirstRunStartsOnWelcomeAndGetStartedOpensConnect()
+        {
+            var pad = new PressableController();
+            using var context = new SetupTestContext(pad);
+
+            context.Flow.Start();
+
+            var welcome = context.Step<WelcomeStepViewModel>();
+            Assert.Equal(0, welcome.StepNumber);
+            Assert.False(context.Flow.ShowsSteps);
+            Assert.False(context.Flow.CanGoBack);
+
+            welcome.GetStartedCommand.Execute(null);
+
+            context.Step<ConnectStepViewModel>();
+            Assert.True(context.Flow.ShowsSteps);
+            Assert.Equal(1, context.Flow.StepNumber);
+            Assert.True(context.Flow.CanGoBack);
+
+            context.Flow.Back();
+            context.Step<WelcomeStepViewModel>();
+            Assert.False(context.Flow.ShowsSteps);
+        }
+
+        [Fact]
         public void SCRSETUP001_SCRSETUP002_SCRSETUP003_TheFirstPressLightsAndEnablesContinue()
         {
             var pad = new PressableController();
             using var context = new SetupTestContext(pad);
-            context.Flow.Start();
+            context.StartAtConnect();
             var step = context.Step<ConnectStepViewModel>();
             Assert.False(step.ContinueCommand.CanExecute(null));
             Assert.Empty(step.PressedStatus);
@@ -37,13 +62,12 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
         {
             var pad = new PressableController();
             using var context = new SetupTestContext(pad);
-            context.Flow.Start();
+            context.StartAtConnect();
 
             context.Press(pad, d => d.A = true);
             context.Press(pad, d => d.B = true);
 
             context.Step<ConnectStepViewModel>();
-            Assert.False(context.Flow.CanGoBack);
         }
 
         [Fact]
@@ -51,7 +75,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
         {
             var pad = new PressableController { Data = new ControllerData { A = true } };
             using var context = new SetupTestContext(pad);
-            context.Flow.Start();
+            context.StartAtConnect();
 
             context.Flow.Poll();
             context.Flow.Poll();
@@ -63,7 +87,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
         public void SCRSETUP004_WithNoController_ItLooksAndKeepsTheWaysOut()
         {
             using var context = new SetupTestContext();
-            context.Flow.Start();
+            context.StartAtConnect();
             var step = context.Step<ConnectStepViewModel>();
 
             Assert.True(step.IsLooking);
@@ -78,7 +102,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
         public void SCRSETUP043_SCRSETUP044_TheScreenHasTwoStates()
         {
             using var context = new SetupTestContext();
-            context.Flow.Start();
+            context.StartAtConnect();
             var step = context.Step<ConnectStepViewModel>();
 
             Assert.Equal("Connect your controller", step.Title);
@@ -101,7 +125,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
             var first = new PressableController("First pad");
             var second = new PressableController("Second pad");
             using var context = new SetupTestContext(first, second);
-            context.Flow.Start();
+            context.StartAtConnect();
             var step = context.Step<ConnectStepViewModel>();
 
             context.Press(second, d => d.A = true);
@@ -114,7 +138,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
         {
             var pad = new PressableController();
             using var context = new SetupTestContext(pad);
-            context.Flow.Start();
+            context.StartAtConnect();
             var step = context.Step<ConnectStepViewModel>();
             var changed = new List<string?>();
             step.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
@@ -135,7 +159,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
         {
             var pad = new PressableController();
             using var context = new SetupTestContext(pad);
-            context.Flow.Start();
+            context.StartAtConnect();
             context.Press(pad, d => d.A = true);
 
             context.Disconnect(pad);
@@ -151,7 +175,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
             var first = new PressableController("First");
             var second = new PressableController("Second");
             using var context = new SetupTestContext(first, second);
-            context.Flow.Start();
+            context.StartAtConnect();
             context.Press(first, d => d.A = true);
 
             context.Step<ConnectStepViewModel>().ContinueCommand.Execute(null);
@@ -173,7 +197,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
             var first = new PressableController("First");
             var second = new PressableController("Second");
             using var context = new SetupTestContext(first, second);
-            context.Flow.Start();
+            context.StartAtConnect();
             context.Press(first, d => d.A = true);
             context.Step<ConnectStepViewModel>().ContinueCommand.Execute(null);
             var choose = context.Step<ChooseStepViewModel>();
@@ -190,7 +214,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
         public void SCRSETUP010_SCRSETUP011_PairingShowsStepsAndOpensWindowsSettings()
         {
             using var context = new SetupTestContext();
-            context.Flow.Start();
+            context.StartAtConnect();
             context.Step<ConnectStepViewModel>().PairBluetoothCommand.Execute(null);
             var pair = context.Step<PairBluetoothStepViewModel>();
 
@@ -206,7 +230,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
         public void SCRSETUP010_ANewControllerReturnsToConnect()
         {
             using var context = new SetupTestContext();
-            context.Flow.Start();
+            context.StartAtConnect();
             context.Step<ConnectStepViewModel>().PairBluetoothCommand.Execute(null);
 
             context.Connect(new PressableController());
@@ -219,7 +243,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
         {
             var pad = new PressableController();
             using var context = new SetupTestContext(pad);
-            context.Flow.Start();
+            context.StartAtConnect();
             context.Press(pad, d => d.A = true);
             context.Step<ConnectStepViewModel>().ContinueCommand.Execute(null);
             Assert.False(context.Network.HasStarted);
@@ -238,7 +262,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
         {
             var pad = new PressableController();
             using var context = new SetupTestContext(pad);
-            context.Flow.Start();
+            context.StartAtConnect();
             context.Press(pad, d => d.A = true);
             context.Step<ConnectStepViewModel>().ContinueCommand.Execute(null);
             context.Step<NetworkStepViewModel>().ContinueCommand.Execute(null);
@@ -260,7 +284,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
         {
             var pad = new PressableController();
             using var context = new SetupTestContext(pad);
-            context.Flow.Start();
+            context.StartAtConnect();
             context.Press(pad, d => d.A = true);
             context.Step<ConnectStepViewModel>().ContinueCommand.Execute(null);
             context.Step<NetworkStepViewModel>().ContinueCommand.Execute(null);
@@ -411,10 +435,14 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
             context.Flow.Back();
             context.Step<ConnectStepViewModel>();
             Assert.Equal(1, context.Flow.StepNumber);
+            Assert.True(context.Flow.CanGoBack);
+
+            context.Flow.Back();
+            context.Step<WelcomeStepViewModel>();
             Assert.False(context.Flow.CanGoBack);
 
             context.Flow.Back();
-            context.Step<ConnectStepViewModel>();
+            context.Step<WelcomeStepViewModel>();
         }
     }
 }

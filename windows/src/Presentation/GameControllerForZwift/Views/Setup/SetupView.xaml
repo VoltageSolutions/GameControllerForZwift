@@ -9,6 +9,9 @@
              AutomationProperties.AutomationId="SetupPage">
     <!-- docs/spec/screens/setup.md: Back and the step indicator over the screen that shows. -->
     <UserControl.Resources>
+        <DataTemplate DataType="{x:Type setup:WelcomeStepViewModel}">
+            <local:WelcomeView />
+        </DataTemplate>
         <DataTemplate DataType="{x:Type setup:ConnectStepViewModel}">
             <local:ConnectView />
         </DataTemplate>
@@ -45,7 +48,8 @@
                     Visibility="{Binding CanGoBack, Converter={StaticResource BooleanToVisibility}}">
                 <Path Style="{StaticResource IconStroke}" Data="{StaticResource Icon.Back}" />
             </Button>
-            <controls:StepIndicator x:Name="Indicator" CurrentStep="{Binding StepNumber, Mode=OneWay}" AutomationProperties.AutomationId="SetupStepIndicator" />
+            <controls:StepIndicator x:Name="Indicator" CurrentStep="{Binding StepNumber, Mode=OneWay}" AutomationProperties.AutomationId="SetupStepIndicator"
+                                    Visibility="{Binding ShowsSteps, Converter={StaticResource BooleanToVisibility}}" />
         </controls:Stack>
         <ContentControl x:Name="StepContent" Grid.Row="1" Content="{Binding Current}" IsTabStop="False" Focusable="False" />
     </Grid>

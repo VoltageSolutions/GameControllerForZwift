@@ -1,0 +1,38 @@
+<UserControl x:Class="GameControllerForZwift.UI.WPF.Views.Setup.WelcomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:GameControllerForZwift.UI.WPF.Controls"
+             xmlns:loc="clr-namespace:GameControllerForZwift.UI.WPF.Localization">
+    <controls:ScreenPage>
+        <controls:SetupColumns SideWidth="{StaticResource Size.SideColumn}" Gap="{StaticResource Space.32}">
+            <controls:Stack Gap="{DynamicResource Layout.CardGap}">
+                <controls:VoltageWordmark x:Name="Wordmark" Height="{StaticResource Space.32}" HorizontalAlignment="Left"
+                                          AutomationProperties.AutomationId="SetupWordmark" AutomationProperties.Name="{loc:Loc RideWordmarkName}" />
+                <TextBlock x:Name="PageTitle" Style="{StaticResource Text.PageTitle}" Text="{loc:Loc SetupWelcomeTitle}"
+                           AutomationProperties.AutomationId="SetupPageTitle" AutomationProperties.HeadingLevel="Level1" />
+                <TextBlock Style="{StaticResource Text.Lead}" Text="{loc:Loc SetupTagline}" />
+            </controls:Stack>
+            <Border Style="{StaticResource Surface.Card}" VerticalAlignment="Top">
+                <controls:Stack Gap="{DynamicResource Layout.CardGap}">
+                    <TextBlock Style="{StaticResource Text.Title}" Text="{loc:Loc SetupWelcomeNeeds}" AutomationProperties.HeadingLevel="Level2" />
+                    <controls:Stack Gap="{DynamicResource Layout.RowGap}">
+                        <Border Style="{StaticResource Surface.Row}">
+                            <TextBlock Style="{StaticResource Text.RowTitle}" VerticalAlignment="Center" Text="{loc:Loc SetupWelcomeNeedController}" />
+                        </Border>
+                        <Border Style="{StaticResource Surface.Row}">
+                            <TextBlock Style="{StaticResource Text.RowTitle}" VerticalAlignment="Center" Text="{loc:Loc SetupWelcomeNeedZwift}" />
+                        </Border>
+                        <Border Style="{StaticResource Surface.Row}">
+                            <TextBlock Style="{StaticResource Text.RowTitle}" VerticalAlignment="Center" Text="{loc:Loc SetupWelcomeNeedNetwork}" />
+                        </Border>
+                    </controls:Stack>
+                    <TextBlock Style="{StaticResource Text.Caption}" Text="{loc:Loc SetupWelcomeTime}" />
+                </controls:Stack>
+            </Border>
+            <controls:Stack Gap="{DynamicResource Layout.RowGap}">
+                <Button x:Name="GetStartedButton" Style="{StaticResource Button.Primary}" Command="{Binding GetStartedCommand}"
+                        Content="{loc:Loc SetupGetStarted}" AutomationProperties.AutomationId="SetupGetStartedButton" />
+            </controls:Stack>
+        </controls:SetupColumns>
+    </controls:ScreenPage>
+</UserControl>

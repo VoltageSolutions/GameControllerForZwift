@@ -61,18 +61,21 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
 
         /// <summary>The screen that shows, or null before first run starts.</summary>
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(CanGoBack), nameof(StepNumber))]
+        [NotifyPropertyChangedFor(nameof(CanGoBack), nameof(StepNumber), nameof(ShowsSteps))]
         private SetupStepViewModel? _current;
 
         public bool CanGoBack => _history.Count > 0;
 
         public int StepNumber => Current?.StepNumber ?? 1;
 
-        /// <summary>Shows the first screen and starts reading the controllers.</summary>
+        /// <summary>Gets a value indicating whether the step indicator shows. Welcome has none (SCR-SETUP-046).</summary>
+        public bool ShowsSteps => StepNumber > 0;
+
+        /// <summary>Shows Welcome, the first screen, and starts reading the controllers (SCR-SETUP-046).</summary>
         public void Start()
         {
             Reset();
-            Current = new ConnectStepViewModel(this);
+            Current = new WelcomeStepViewModel(this);
             _timer ??= new DispatcherTimer(PollInterval, DispatcherPriority.Input, (_, _) => Poll(), Dispatcher.CurrentDispatcher);
             _timer.Start();
         }

@@ -1,18 +1,19 @@
 ---
 id: SPEC-SCR-SETUP
 title: Setup screens
-last-updated: 2026-12-11
+last-updated: 2026-12-12
 ---
 
 # Setup screens
 
 !!! tldr "TL;DR"
-    First run walks you through six short screens: connect a controller, choose one if there are several, pair a Bluetooth controller or plug one in if needed, allow the Windows network permission, pair with Zwift, and try a shift. A two-step indicator shows where you are. First run has no tab bar. The one main action on each screen moves you forward, and you can skip the shift test. The app starts its network side only after you have seen the permission screen. Pairing with Zwift shows live progress where the app can tell.
+    First run opens on a Welcome screen, then walks you through six short screens: connect a controller, choose one if there are several, pair a Bluetooth controller or plug one in if needed, allow the Windows network permission, pair with Zwift, and try a shift. A two-step indicator shows where you are, except on Welcome. First run has no tab bar. The one main action on each screen moves you forward, and you can skip the shift test. The app starts its network side only after you have seen the permission screen. Pairing with Zwift shows live progress where the app can tell.
 
 In the rules, "must", "should", and "may" have the meaning given in [how to read a spec](../index.md).
 
 ```mermaid
 flowchart TD
+    W["Welcome"] --> A
     A["Connect controller"] --> B{"More than one<br/>controller?"}
     B -- Yes --> C["Choose controller"]
     B -- No --> D
@@ -30,31 +31,44 @@ flowchart TD
 
 **What it is for:** say where you are, get you in and out of setup, and keep the network quiet until you know why Windows asks about it.
 
-A two-step indicator sits at the top of every first-run screen: **1 Controller** and **2 Zwift**. Connect, Choose, and Pair Bluetooth are step 1. Network permission, Pair with Zwift, and Try a shift (with its checks) are step 2.
+A two-step indicator sits at the top of every first-run screen except Welcome: **1 Controller** and **2 Zwift**. Connect, Choose, and Pair Bluetooth are step 1. Network permission, Pair with Zwift, and Try a shift (with its checks) are step 2.
 
 | Rule | ID |
 |---|---|
-| Every first-run screen must show a two-step indicator, "1 Controller" and "2 Zwift", with the current step marked. | SCR-SETUP-031 |
+| Every first-run screen except Welcome must show a two-step indicator, "1 Controller" and "2 Zwift", with the current step marked. | SCR-SETUP-031 |
 | The indicator must tell a screen reader "Setup, step 1 of 2" or "Setup, step 2 of 2". | SCR-SETUP-032 |
 | The app must show first run when it has no record that first run finished. Finishing or skipping must record it. | SCR-SETUP-040 |
-| Every first-run screen except Connect controller must offer Back, which returns to the previous screen. | SCR-SETUP-041 |
+| Every first-run screen except Welcome must offer Back, which returns to the previous screen. | SCR-SETUP-041 |
 | During first run, the app must not start its network side (mDNS advertising and the Direct Connect server) until you press Continue on the network permission screen. After first run, the network side must start at launch. | SCR-SETUP-038 |
 | If the app starts minimized or at sign-in before first run is done, first run must wait until you open the window. The window must never open on its own. | SCR-SETUP-039 |
 
 ??? note "Edge cases"
     First run does not detect whether Zwift is installed. The app cannot tell that apart from Zwift not running, so Pair with Zwift keeps waiting and offers the Help link.
 
+## Welcome
+
+**What it is for:** say what the app does and what you need, so the first step is not a surprise.
+
+Welcome sits outside the two numbered steps, so it has no step indicator and no Back.
+
+**Content, top to bottom:** the VOLTAGE wordmark, the title "Welcome", one line that says what the app does, a card that lists what you'll need (a game controller, Zwift, and this computer and Zwift on the same network) with "It takes about two minutes." under the list, and the main action **Get started**.
+
+| Rule | ID |
+|---|---|
+| The first screen of first run must be Welcome. It must have no step indicator and no Back. | SCR-SETUP-046 |
+| Welcome must show the VOLTAGE wordmark, with the colors and accessible name of SCR-RIDE-034, and one line that says what the app does. | SCR-SETUP-033 |
+| Welcome must list what you'll need: a game controller, Zwift, and this computer and Zwift on the same network. It must say "It takes about two minutes." | SCR-SETUP-047 |
+| Its one main action, **Get started** (`SetupGetStartedButton`), must open Connect controller. | SCR-SETUP-048 |
+
 ## Connect controller
 
 **What it is for:** show that the app can see your controller before you do anything else.
 
-The first screen does something: once it sees a controller, it asks you to press any button, and the controller illustration lights the one you pressed. You are never asked what kind of controller you have.
+This screen does something: once it sees a controller, it asks you to press any button, and the controller illustration lights the one you pressed. You are never asked what kind of controller you have.
 
 *Example: you press the left bumper. The illustration lights it, and the app says "Got it. That's the Left bumper." You press A, and it says "Got it. That's the A button."*
 
-The first screen also welcomes you: the VOLTAGE wordmark and one line that says what the app does sit above its content.
-
-**Content, top to bottom:** the indicator, the wordmark and that line, the title, a line under it, the controller illustration, a status line, and the main action **Continue** with a hint beside it while it is disabled. With a controller connected, a small link "Using a different controller?" follows. Without one, a button "Pair a new Bluetooth controller" follows, and under it the line "Or plug it in with a USB cable."
+**Content, top to bottom:** the indicator, the title, a line under it, the controller illustration, a status line, and the main action **Continue** with a hint beside it while it is disabled. With a controller connected, a small link "Using a different controller?" follows. Without one, a button "Pair a new Bluetooth controller" follows, and under it the line "Or plug it in with a USB cable."
 
 | State | What you see |
 |---|---|
@@ -64,13 +78,12 @@ The first screen also welcomes you: the VOLTAGE wordmark and one line that says 
 
 | Rule | ID |
 |---|---|
-| With a controller connected, the first screen must ask for a press ("Press any button so we know the app can see it.") and light the pressed button on the illustration. | SCR-SETUP-001 |
+| With a controller connected, the screen must ask for a press ("Press any button so we know the app can see it.") and light the pressed button on the illustration. | SCR-SETUP-001 |
 | The screen must have one main action, Continue, enabled after the first press. | SCR-SETUP-002 |
 | The status line must name the latest press, with the button's name in the case the Buttons screen shows it (`SetupPressAnyButtonStatus`). The app must announce it each time it names a different button, and not when you press the same button again. | SCR-SETUP-003 |
 | With no controller, the screen must offer "Pair a new Bluetooth controller" (`SetupPairBluetoothButton`) and, under it, say that a wired controller works: "Or plug it in with a USB cable." | SCR-SETUP-004 |
 | The screen must not show a controller hint bar. A controller press only finds a button. | SCR-SETUP-005 |
 | The screen must not use a drop-down list or a "Refresh list" button to pick a controller. | SCR-SETUP-006 |
-| The screen must show the VOLTAGE wordmark, with the colors and accessible name of SCR-RIDE-034, and one line that says what the app does, above its content. | SCR-SETUP-033 |
 | With a controller connected, the title must be "Let's check your controller" and the line under it must be "Your {controller name} is connected. Press any button so we know the app can see it.", with the controller name the Buttons screen shows. With none, the title must be "Connect your controller" and the line must be "Looking for your controller...". | SCR-SETUP-043 |
 | With a controller connected, the Bluetooth button and the USB line must give way to one small link, "Using a different controller?" (`SetupDifferentControllerLink`), which opens Pair a new Bluetooth controller. | SCR-SETUP-044 |
 | While Continue is disabled, the screen must show "Press a button on your controller first." beside it (`SetupContinueHint`) and set the same text as the button's help text, so a screen reader says why it is disabled. | SCR-SETUP-045 |
@@ -205,7 +218,8 @@ On all setup screens, a controller press only finds or assigns a button. Moving 
 | `SetupStepIndicator` | The two-step indicator |
 | `SetupPageTitle` | The title of every first-run screen |
 | `SetupBackButton` | Back |
-| `SetupWordmark` | The VOLTAGE wordmark on Connect controller |
+| `SetupWordmark` | The VOLTAGE wordmark on Welcome |
+| `SetupGetStartedButton` | Welcome |
 | `SetupPressAnyButtonStatus` | Connect controller |
 | `SetupContinueButton` | Connect controller and following screens |
 | `SetupConnectBody` | Connect controller |
@@ -230,6 +244,13 @@ The three Zwift steps use the same strings as [Connections](connections.md).
 | `SetupStepController` | Controller | SCR-SETUP-031 |
 | `SetupStepZwift` | Zwift | SCR-SETUP-031 |
 | `SetupTagline` | Shift and steer in Zwift with the controller you already own. Free, no account, no new hardware. | SCR-SETUP-033 |
+| `SetupWelcomeTitle` | Welcome | SCR-SETUP-046 |
+| `SetupWelcomeNeeds` | What you'll need | SCR-SETUP-047 |
+| `SetupWelcomeNeedController` | A game controller | SCR-SETUP-047 |
+| `SetupWelcomeNeedZwift` | Zwift | SCR-SETUP-047 |
+| `SetupWelcomeNeedNetwork` | This computer and Zwift on the same network | SCR-SETUP-047 |
+| `SetupWelcomeTime` | It takes about two minutes. | SCR-SETUP-047 |
+| `SetupGetStarted` | Get started | SCR-SETUP-048 |
 | `SetupContinueButton` | Continue | SCR-SETUP-002 |
 | `SetupConnectTitle` | Connect your controller | SCR-SETUP-043 |
 | `SetupConnectedTitle` | Let's check your controller | SCR-SETUP-043 |

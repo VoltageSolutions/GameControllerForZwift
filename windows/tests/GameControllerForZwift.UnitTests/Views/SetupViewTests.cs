@@ -67,8 +67,15 @@ namespace GameControllerForZwift.UI.WPF.Tests.Views
                     }
 
                     context.Flow.Start();
-                    Check(1);
+                    Pump(window);
+                    Assert.False(string.IsNullOrEmpty(((TextBlock)ById(view, "SetupPageTitle")).Text));
+                    Assert.Equal(Visibility.Collapsed, ById(view, "SetupStepIndicator").Visibility);
+                    Assert.Equal(Visibility.Collapsed, ById(view, "SetupBackButton").Visibility);
                     ById(view, "SetupWordmark");
+                    ById(view, "SetupGetStartedButton");
+                    context.Step<WelcomeStepViewModel>().GetStartedCommand.Execute(null);
+                    Check(1);
+                    Assert.Equal(Visibility.Visible, ById(view, "SetupStepIndicator").Visibility);
                     context.Press(pad, d => d.A = true);
                     context.Step<ConnectStepViewModel>().PairBluetoothCommand.Execute(null);
                     Check(1);
@@ -113,7 +120,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Views
                 window.Show();
                 try
                 {
-                    context.Flow.Start();
+                    context.StartAtConnect();
                     Pump(window);
                     var button = (Button)ById(view, "SetupContinueButton");
                     Assert.Equal(HorizontalAlignment.Left, button.HorizontalAlignment);
@@ -138,7 +145,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Views
                 window.Show();
                 try
                 {
-                    context.Flow.Start();
+                    context.StartAtConnect();
                     Pump(window);
                     Assert.Equal("Connect your controller", ((TextBlock)ById(view, "SetupPageTitle")).Text);
                     Assert.Equal(Visibility.Visible, ById(view, "SetupPairBluetoothButton").Visibility);

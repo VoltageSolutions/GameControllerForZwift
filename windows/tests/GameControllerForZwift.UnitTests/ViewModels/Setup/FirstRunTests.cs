@@ -35,7 +35,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
 
             Assert.Same(context.Flow, context.Shell.Setup);
             Assert.True(context.Shell.IsFirstRun);
-            Assert.IsType<ConnectStepViewModel>(context.Flow.Current);
+            Assert.IsType<WelcomeStepViewModel>(context.Flow.Current);
             Assert.False(context.Network.HasStarted);
         });
 
@@ -66,7 +66,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
 
                 window.WindowState = WindowState.Normal;
 
-                Assert.IsType<ConnectStepViewModel>(context.Flow.Current);
+                Assert.IsType<WelcomeStepViewModel>(context.Flow.Current);
                 SetupStepViewModel first = context.Flow.Current!;
 
                 // Minimizing and opening again does not restart it.
@@ -103,15 +103,18 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
 
             Assert.False(context.Configuration.Settings.GetFirstRunFinished());
             Assert.True(context.Shell.IsFirstRun);
-            Assert.IsType<ConnectStepViewModel>(context.Flow.Current);
+            Assert.IsType<WelcomeStepViewModel>(context.Flow.Current);
         });
 
         [Fact]
         public void SCRSETUP041_TheShellsBackGoesToThePreviousScreenOfFirstRun() => Run(context =>
         {
             context.FirstRun.Run(NewWindow());
+            Assert.IsType<WelcomeStepViewModel>(context.Flow.Current);
             Assert.False(context.Shell.BackCommand.CanExecute(null));
 
+            ((WelcomeStepViewModel)context.Flow.Current!).GetStartedCommand.Execute(null);
+            Assert.True(context.Shell.BackCommand.CanExecute(null));
             ((ConnectStepViewModel)context.Flow.Current!).PairBluetoothCommand.Execute(null);
             Assert.True(context.Shell.BackCommand.CanExecute(null));
             context.Shell.BackCommand.Execute(null);

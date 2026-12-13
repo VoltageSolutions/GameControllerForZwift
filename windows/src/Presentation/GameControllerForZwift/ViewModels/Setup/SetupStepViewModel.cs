@@ -9,7 +9,7 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
     /// </summary>
     public abstract class SetupStepViewModel : ObservableObject, IDisposable
     {
-        /// <summary>The step of the two-step indicator: 1 for the controller, 2 for Zwift (SCR-SETUP-031).</summary>
+        /// <summary>The step of the two-step indicator: 1 for the controller, 2 for Zwift, 0 for a screen outside the steps (SCR-SETUP-031).</summary>
         public abstract int StepNumber { get; }
 
         /// <summary>A button went down on a controller.</summary>

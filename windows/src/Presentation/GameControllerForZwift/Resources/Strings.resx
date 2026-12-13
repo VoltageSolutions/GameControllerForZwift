@@ -1075,7 +1075,35 @@
   </data>
   <data name="SetupTagline" xml:space="preserve">
     <value>Shift and steer in Zwift with the controller you already own. Free, no account, no new hardware.</value>
-    <comment>Setup: Connect controller, the line that says what the app does.</comment>
+    <comment>Setup: Welcome, the line that says what the app does.</comment>
+  </data>
+  <data name="SetupWelcomeTitle" xml:space="preserve">
+    <value>Welcome</value>
+    <comment>Setup: Welcome, the title of the first screen.</comment>
+  </data>
+  <data name="SetupWelcomeNeeds" xml:space="preserve">
+    <value>What you'll need</value>
+    <comment>Setup: Welcome, heading of the list of what the rider needs before starting.</comment>
+  </data>
+  <data name="SetupWelcomeNeedController" xml:space="preserve">
+    <value>A game controller</value>
+    <comment>Setup: Welcome, first item of what you'll need.</comment>
+  </data>
+  <data name="SetupWelcomeNeedZwift" xml:space="preserve">
+    <value>Zwift</value>
+    <comment>Setup: Welcome, second item of what you'll need. Zwift is the cycling app and stays in English.</comment>
+  </data>
+  <data name="SetupWelcomeNeedNetwork" xml:space="preserve">
+    <value>This computer and Zwift on the same network</value>
+    <comment>Setup: Welcome, third item of what you'll need. This computer is the one running this app.</comment>
+  </data>
+  <data name="SetupWelcomeTime" xml:space="preserve">
+    <value>It takes about two minutes.</value>
+    <comment>Setup: Welcome, how long first run takes.</comment>
+  </data>
+  <data name="SetupGetStarted" xml:space="preserve">
+    <value>Get started</value>
+    <comment>Setup: Welcome, the main action that opens the first step.</comment>
   </data>
   <data name="SetupContinueButton" xml:space="preserve">
     <value>Continue</value>

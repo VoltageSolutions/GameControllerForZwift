@@ -118,10 +118,17 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels.Setup
         public void MapBumperToShiftUp() =>
             Controllers.ShoulderFunctionMappings.First(m => m.SelectedInput == ControllerInput.RightBumper).SelectedZwiftFunction = ZwiftFunction.ShiftUp;
 
+        /// <summary>Starts first run and opens Connect controller, which Get started opens from Welcome.</summary>
+        public void StartAtConnect()
+        {
+            Flow.Start();
+            Step<WelcomeStepViewModel>().GetStartedCommand.Execute(null);
+        }
+
         /// <summary>Walks from the first screen to Try a shift.</summary>
         public void WalkToTryShift(PressableController controller)
         {
-            Flow.Start();
+            StartAtConnect();
             Press(controller, d => d.LeftBumper = true);
             Step<ConnectStepViewModel>().ContinueCommand.Execute(null);
             Step<NetworkStepViewModel>().ContinueCommand.Execute(null);
