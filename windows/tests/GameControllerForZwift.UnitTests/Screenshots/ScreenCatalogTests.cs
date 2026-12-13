@@ -33,16 +33,16 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
     {
         private const string OutputVariable = "GCFZ_SCREENSHOTS";
 
-        private sealed record WindowSize(string Name, int Width, int Height, string Layout);
+        internal sealed record WindowSize(string Name, int Width, int Height, string Layout);
 
-        private static readonly WindowSize[] Sizes =
+        internal static readonly WindowSize[] Sizes =
         [
             new("phone", 400, 860, "bottom bar"),
             new("tablet", 820, 1100, "rail"),
             new("desktop", 1280, 800, "sidebar"),
         ];
 
-        private static readonly Appearance[] Themes = [Appearance.Light, Appearance.Dark];
+        internal static readonly Appearance[] Themes = [Appearance.Light, Appearance.Dark];
 
         private sealed class ManualTime : TimeProvider
         {
@@ -54,7 +54,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
         }
 
         /// <summary>Everything one rendered window is built from. Scenarios drive the real view models through it.</summary>
-        private sealed class Harness : IDisposable
+        internal sealed class Harness : IDisposable
         {
             private readonly ConfigurationTestContext _context = new();
             private readonly ServiceProvider _provider;

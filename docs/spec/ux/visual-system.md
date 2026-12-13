@@ -253,7 +253,6 @@ The components take these sizes, state opacities, typefaces, and times from toke
 | Title bar name margin | 10, 0, 0, 0 |
 | Close button hover color, label color | #C42B1C, #FFFFFF |
 | Two columns from width, side column, gap (UX-V-049) | 900, 520, 48 |
-| Controller column width in two columns | 376 |
 | Controller drawing width, height | 296, 249 |
 | Color tile radius, border | 8, 1 |
 | Window starting width, height | 1600, 800 |
