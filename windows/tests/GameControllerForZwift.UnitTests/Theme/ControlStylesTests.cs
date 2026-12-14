@@ -77,13 +77,34 @@ namespace GameControllerForZwift.UnitTests.Theme
         }
 
         [Fact]
-        public void SCRBTN014_ADisabledButtonStaysVisibleWithoutTheAccent()
+        public void SCRBTN014_ADisabledSecondaryButtonStaysVisibleInGray()
         {
-            Hosted(() => new Button { Content = "Save", Style = Named("Button.Primary"), IsEnabled = false }, button =>
+            Hosted(() => new Button { Content = "Save as new", Style = Named("Button.Secondary"), IsEnabled = false }, button =>
             {
                 Assert.Equal(Visibility.Visible, button.Visibility);
                 Assert.Equal(Token("surface-2"), ColorOf(Part<Border>(button, "Fill").Background));
                 Assert.Equal(Token("muted"), ColorOf(button.Foreground));
+            });
+        }
+
+        [Fact]
+        public void SCRBTN014_UXV071_ADisabledPrimaryButtonKeepsTheAccentAtTheDisabledOpacity()
+        {
+            Hosted(() => new Button { Content = "Save", Style = Named("Button.Primary"), IsEnabled = false }, button =>
+            {
+                Assert.Equal(Visibility.Visible, button.Visibility);
+                Assert.Equal(Token("accent"), ColorOf(Part<Border>(button, "Fill").Background));
+                Assert.Equal(Token("on-accent"), ColorOf(button.Foreground));
+                Assert.Equal(Assert.IsType<double>(Application.Current.Resources["Opacity.Disabled"]), Part<Grid>(button, "Root").Opacity);
+            });
+        }
+
+        [Fact]
+        public void UXV071_AnEnabledPrimaryButtonIsNotFaded()
+        {
+            Hosted(() => new Button { Content = "Save", Style = Named("Button.Primary") }, button =>
+            {
+                Assert.Equal(1, Part<Grid>(button, "Root").Opacity);
             });
         }
 

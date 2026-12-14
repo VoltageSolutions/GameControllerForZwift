@@ -1,7 +1,7 @@
 ---
 id: SPEC-SCR-BTN
 title: Buttons screens
-last-updated: 2026-11-24
+last-updated: 2026-12-13
 ---
 
 # Buttons screens
@@ -50,6 +50,7 @@ The screen's hint says: "Press a button on your controller to see it light up. T
 | The illustration must match the selected controller's kind (CTRL-011 and UX-V-059). When the kind changes because you select another controller, the illustration changes with it. | SCR-BTN-046 |
 | The accessible name of `ButtonsControllerImage` must include the kind, for example "Your Xbox controller". | SCR-BTN-047 |
 | The illustration must show only the inputs the kind has, and the list must list only those inputs. | SCR-BTN-048 |
+| The illustration must fit inside its card at every window size: it scales down when the card is narrower than the drawing and is never cropped. In two columns, the card's column must be as wide as the drawing, the card padding, and the gap beside the card together. | SCR-BTN-056 |
 | A row stays selected only while its function picker is open. When the picker closes, by any means, no row is selected. A row then looks selected only while you hold its button, so you can test your controller. | SCR-BTN-044 |
 | On Windows, the function picker is a side panel. On Android and iOS, it must be a bottom sheet built with the platform's native bottom sheet component, not a custom one. | SCR-BTN-045 |
 
@@ -70,7 +71,7 @@ Default is listed first and is locked. Saved mappings follow, sorted by name. Th
 | The picker must list Default first, then saved mappings by name, and select the last-used one. See `CFG-015` to `CFG-019`. | SCR-BTN-011 |
 | Default must show as locked. It cannot be overwritten, renamed, or deleted. See `CFG-020`. | SCR-BTN-012 |
 | The selected mapping must show "Unsaved changes" in words when its mappings differ from what is saved. See `CFG-021`. | SCR-BTN-013 |
-| The app must disable buttons that do not apply instead of hiding them. See `CFG-037`. | SCR-BTN-014 |
+| The app must disable buttons that do not apply instead of hiding them. See `CFG-037`. A disabled button that is the screen's main action, such as **Save**, must keep its accent shape and label colors at the disabled opacity. It must not turn gray like a secondary button. | SCR-BTN-014 |
 | The picker must offer **Import a mapping**. See `CFG-030`. | SCR-BTN-015 |
 | On desktop the picker must offer **Open folder**. See `CFG-034`. | SCR-BTN-016 |
 | On phone the picker must offer **Share** in its place. Sharing a mapping hands the mapping's file to the system share sheet. | SCR-BTN-017 |

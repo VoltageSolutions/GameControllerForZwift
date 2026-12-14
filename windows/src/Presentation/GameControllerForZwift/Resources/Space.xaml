@@ -217,7 +217,6 @@
     <!-- Columns (UX-V-049), the controller workspace, and the legacy color tiles. -->
     <sys:Double x:Key="Size.ColumnGap">48</sys:Double>
     <sys:Double x:Key="Size.Breakpoint.TwoColumn">900</sys:Double>
-    <sys:Double x:Key="Size.DiagramColumn">376</sys:Double>
     <sys:Double x:Key="Size.PickerFloorWidth">240</sys:Double>
     <CornerRadius x:Key="Radius.Tile">8</CornerRadius>
     <Thickness x:Key="Border.Hairline">1</Thickness>

@@ -73,6 +73,30 @@
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
+    <!-- The pill of the primary action. A disabled one keeps its accent fill and label colors and fades to the disabled
+         opacity, so it still reads as the main action that is not ready yet (SCR-BTN-014, UX-V-071). -->
+    <ControlTemplate x:Key="PrimaryPillButtonTemplate" TargetType="ButtonBase">
+        <Grid x:Name="Root" SnapsToDevicePixels="True">
+            <Border x:Name="Fill" Background="{TemplateBinding Background}"
+                    CornerRadius="{Binding ActualHeight, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource PillRadius}}" />
+            <Border x:Name="Film" Background="{DynamicResource Brush.text}" Opacity="0"
+                    CornerRadius="{Binding ActualHeight, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource PillRadius}}" />
+            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True" />
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Film" Property="Opacity" Value="{DynamicResource Opacity.Button.Hover}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Film" Property="Opacity" Value="{DynamicResource Opacity.Button.Pressed}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Film" Property="Opacity" Value="0" />
+                <Setter TargetName="Root" Property="Opacity" Value="{DynamicResource Opacity.Disabled}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
     <!-- Row, dialog, and secondary actions: 48 high, 24 padding, label 16 weight 700. -->
     <Style x:Key="Button.Secondary" TargetType="ButtonBase">
         <Setter Property="Template" Value="{StaticResource PillButtonTemplate}" />
@@ -99,6 +123,7 @@
     <!-- The screen's one main action (UX-V-001, UX-V-033): 60 high, accent fill, on-accent label weight 800, at least
          160 wide. Its dark label and shape identify it in light mode too (UX-V-005). -->
     <Style x:Key="Button.Primary" TargetType="ButtonBase" BasedOn="{StaticResource Button.Secondary}">
+        <Setter Property="Template" Value="{StaticResource PrimaryPillButtonTemplate}" />
         <Setter Property="Height" Value="{DynamicResource Size.Button.Primary.Height}" />
         <Setter Property="MinWidth" Value="{DynamicResource Size.Button.Primary.MinWidth}" />
         <Setter Property="Padding" Value="{DynamicResource Inset.Button.Primary}" />
@@ -295,6 +320,12 @@
                 <ScaleTransform ScaleX="{StaticResource Scale.Icon.Button}" ScaleY="{StaticResource Scale.Icon.Button}" />
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <!-- An icon that is a button's only content: the same size as ButtonIcon, without the space a label needs, so it sits in
+         the button's center. -->
+    <Style x:Key="ButtonIcon.Only" TargetType="Path" BasedOn="{StaticResource ButtonIcon}">
+        <Setter Property="Margin" Value="0" />
     </Style>
 
     <!-- ===== Fields (UX-V-039, UX-V-040) ===== -->

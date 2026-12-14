@@ -76,7 +76,9 @@ The test drives each state through the real view models, with fakes for the cont
 
 - one PNG per variant, named `{screen}-{state}-{theme}-{size}.png`;
 - one contact sheet per state, `sheet-{screen}-{state}.png`, with light and dark as rows and the three sizes as columns;
-- `index.md`, which lists every file and any state that was skipped, with the reason.
+- `index.md`, which lists every file, any state that was skipped with the reason, and any clipped content.
+
+While it renders each variant, the test also walks the visual tree and looks for content that is larger than the space its parent gave it: the controller drawing, text, images, and viewboxes. For each one it reports the screen, the theme, the window size, the element, and the pixels clipped, and the test fails when it finds any (`UX-S-021`). The normal unit tests run the same check on the Buttons page at the desktop size.
 
 The `.shots/` folder is git-ignored.
 

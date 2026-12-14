@@ -138,7 +138,6 @@ namespace GameControllerForZwift.UnitTests.Theme
             ("Title bar name margin", ["Inset.TitleBar.Name"]),
             ("Close button hover color, label color", ["Brush.caption-close", "Brush.on-caption-close"]),
             ("Two columns from width, side column, gap (UX-V-049)", ["Size.Breakpoint.TwoColumn", "Size.SideColumn", "Size.ColumnGap"]),
-            ("Controller column width in two columns", ["Size.DiagramColumn"]),
             ("Controller drawing width, height", ["Size.DiagramWidth", "Size.DiagramHeight"]),
             ("Color tile radius, border", ["Radius.Tile", "Border.Hairline"]),
             ("Window starting width, height", ["Size.Window.InitialWidth", "Size.Window.InitialHeight"]),

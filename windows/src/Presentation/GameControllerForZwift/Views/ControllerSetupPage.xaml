@@ -81,7 +81,7 @@
                         <Button x:Name="MoreConfigurationActionsButton" Style="{StaticResource Button.Icon}"
                                 Click="MoreConfigurationActionsButton_Click"
                                 AutomationProperties.AutomationId="ButtonsMoreButton" AutomationProperties.Name="{loc:Loc ButtonsMore}">
-                            <Path Style="{StaticResource ButtonIcon}" Data="{StaticResource IconFill.More}" StrokeThickness="0"
+                            <Path Style="{StaticResource ButtonIcon.Only}" Data="{StaticResource IconFill.More}" StrokeThickness="0"
                                   Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ButtonBase}}" />
                             <Button.ContextMenu>
                                 <ContextMenu x:Name="MoreConfigurationActionsMenu" AutomationProperties.AutomationId="ButtonsMoreMenu"
@@ -148,14 +148,17 @@
                         <!-- Left (or top when narrow): Live SVG controller preview -->
                         <Border x:Name="ControllerVisualCard" Grid.Column="0" Grid.Row="0" Style="{StaticResource Surface.Card}" VerticalAlignment="Top">
                             <controls:Stack Gap="{StaticResource Space.12}">
-                                <controls:ControllerDiagramView x:Name="ControllerDiagram"
-                                    AutomationProperties.AutomationId="ButtonsControllerImage"
-                                    Width="{StaticResource Size.DiagramWidth}" Height="{StaticResource Size.DiagramHeight}"
-                                    HorizontalAlignment="Center"
-                                    SelectedInput="{Binding SelectedRow.Input}"
-                                    Kind="{Binding ControllerKind}"
-                                    Rows="{Binding Rows}"
-                                    ControllerValues="{Binding CurrentControllerValues}" />
+                                <!-- The drawing shrinks to fit a narrow card and never grows past its own size. -->
+                                <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Center"
+                                         MaxWidth="{StaticResource Size.DiagramWidth}">
+                                    <controls:ControllerDiagramView x:Name="ControllerDiagram"
+                                        AutomationProperties.AutomationId="ButtonsControllerImage"
+                                        Width="{StaticResource Size.DiagramWidth}" Height="{StaticResource Size.DiagramHeight}"
+                                        SelectedInput="{Binding SelectedRow.Input}"
+                                        Kind="{Binding ControllerKind}"
+                                        Rows="{Binding Rows}"
+                                        ControllerValues="{Binding CurrentControllerValues}" />
+                                </Viewbox>
 
                                 <!-- Selected row title & hint underneath the diagram (no pill) -->
                                 <controls:Stack Gap="{StaticResource Space.8}" HorizontalAlignment="Center">

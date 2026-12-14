@@ -61,7 +61,9 @@ namespace GameControllerForZwift.UI.WPF.Views
 
             if (isLandscapeTwoColumn)
             {
-                ControllerColumn.Width = new GridLength(Token("Size.DiagramColumn"));
+                // The drawing, the card's padding, and the gap beside the card, so the column cannot drift from them.
+                var cardPadding = (Thickness)FindResource("Layout.CardPadding");
+                ControllerColumn.Width = new GridLength(Token("Size.DiagramWidth") + cardPadding.Left + cardPadding.Right + cardGap);
                 DetailsColumn.Width = new GridLength(1, GridUnitType.Star);
                 Grid.SetColumn(ControllerVisualCard, 0);
                 Grid.SetRow(ControllerVisualCard, 0);

@@ -1,7 +1,7 @@
 ---
 id: SPEC-UX-STY
 title: Style system
-last-updated: 2026-12-11
+last-updated: 2026-12-13
 ---
 
 # Style system
@@ -104,6 +104,15 @@ The geometry and stroke weights of the art are part of the drawing, as the [cont
 | Every platform must have a test that compares the values in the spec tables with the platform's tokens, and a failure must name the spec rule, the token, and both values. | UX-S-015 |
 | Every platform must have a test that parses the screen and component files and fails on a raw value, and a failure must name the file, the line, the attribute, and the value. | UX-S-016 |
 
+## Layout checks
+
+| Rule | ID |
+|---|---|
+| Every platform must have a check that renders each screen and looks for content that is clipped by the space its parent gave it. It must cover the controller drawing, text, images, and scaled content. A failure must name the screen, the variant (theme and window size), the element, and the number of pixels clipped. | UX-S-021 |
+| Every platform must also have a test that runs with the normal unit tests and fails when the controller drawing on the Buttons screen is clipped at the desktop size. | UX-S-022 |
+
+*Example: the Buttons card is 288 px wide inside and the drawing is 296 px. The check fails with "ButtonsControllerImage: 8 px wide".*
+
 ## Windows
 
 The tokens and components live in the WPF app under `windows/src/Presentation/GameControllerForZwift/`.
@@ -161,4 +170,6 @@ The art files on Windows are `ControllerDiagramView`, `ControllerSvgLoader`, and
 | `LayoutSpecTests` | The layout, type, button, and component size tables in the visual system equal the tokens. Every token in `Space.xaml` is in a table. | UX-S-007, UX-S-015 |
 | `StyleSystemTests` | No screen, component file, or component code holds a raw value, and no style file is named for a screen. The allowlist is `Theme/StyleSystemAllowlist.txt` in the test project, and every entry has a reason. | UX-S-012 to UX-S-014, UX-S-016 to UX-S-019 |
 | `TokenPropagationTests` | A token changed in a window reaches a component and a screen with no other change. | UX-S-003 |
+| `ClippingCheck`, used by `ScreenCatalogTests` | The screenshot test walks the visual tree of every screen, theme, and window size, and fails with the screen, variant, element, and pixels for each element larger than the space its parent gave it. It checks the controller drawing, `TextBlock`, `Image`, and `Viewbox`. It runs only with `GCFZ_SCREENSHOTS` set. | UX-S-021 |
+| `ButtonsLayoutTests` | The Buttons page at the desktop size has no clipped controller drawing, and its controller column is the drawing, the card padding, and the card gap. The check finds a 296 px drawing in a 288 px card, and text wider than its space. | UX-S-021, UX-S-022, SCR-BTN-056 |
 | `LayoutServiceTests` | Each navigation layout loads the matching layout dictionary. | UX-S-004 to UX-S-006 |
