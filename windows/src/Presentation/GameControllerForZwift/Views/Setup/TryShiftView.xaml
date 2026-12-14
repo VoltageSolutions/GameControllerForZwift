@@ -23,10 +23,10 @@
                                    Visibility="{Binding HasPress, Converter={StaticResource BooleanToVisibility}}" />
                         <controls:Stack Orientation="Horizontal" Wrap="True" Gap="{StaticResource Space.16}"
                                         Visibility="{Binding HasPress, Converter={StaticResource BooleanToVisibility}}">
-                            <Border Style="{StaticResource Chip.Live}">
+                            <Border Style="{StaticResource Chip.Live}" VerticalAlignment="Center">
                                 <TextBlock Style="{StaticResource Text.Chip}" Foreground="{DynamicResource Brush.on-accent}" Text="{Binding PressedChip}" />
                             </Border>
-                            <TextBlock x:Name="PressedText" Style="{StaticResource Text.RowTitle}" Text="{Binding PressedFunction, NotifyOnTargetUpdated=True}"
+                            <TextBlock x:Name="PressedText" Style="{StaticResource Text.RowTitle}" VerticalAlignment="Center" Text="{Binding PressedFunction, NotifyOnTargetUpdated=True}"
                                Binding.TargetUpdated="PressedText_TargetUpdated" AutomationProperties.LiveSetting="Polite" />
                         </controls:Stack>
                         <TextBlock Style="{StaticResource Text.RowTitle}" Text="{loc:Loc SetupTryNothing}"
