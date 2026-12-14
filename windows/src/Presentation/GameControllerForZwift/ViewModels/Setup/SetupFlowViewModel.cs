@@ -2,7 +2,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using GameControllerForZwift.Core.Controller;
 using GameControllerForZwift.UI.WPF.Dialogs;
-using GameControllerForZwift.UI.WPF.Localization;
 using GameControllerForZwift.UI.WPF.Navigation;
 using GameControllerForZwift.UI.WPF.Startup;
 using System.ComponentModel;
@@ -145,8 +144,8 @@ namespace GameControllerForZwift.UI.WPF.ViewModels.Setup
 
         internal HelpViewModel CreateHelp() => new(_dialogs, _navigation, openConnections: Back);
 
-        /// <summary>The short label of an input, such as RB.</summary>
-        internal static string Chip(ControllerInput input) => Localizer.Get(ButtonsCatalog.Input(input).ChipKey);
+        /// <summary>The short label of an input on the selected controller, such as RB or R1 (SCR-SETUP-025).</summary>
+        internal string Chip(ControllerInput input) => ControllerButtonNames.ShortName(Controllers.ControllerKind, input);
 
         public void Dispose() => Reset();
 

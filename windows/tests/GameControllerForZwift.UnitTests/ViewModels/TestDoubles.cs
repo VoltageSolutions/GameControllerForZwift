@@ -112,9 +112,10 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels
 
     internal static class TestControllers
     {
-        public static IController Create(ushort vendorId, ushort productId, string name)
+        public static IController Create(ushort vendorId, ushort productId, string name, ControllerKind kind = ControllerKind.Generic)
         {
             var controller = Substitute.For<IController>();
+            controller.Kind.Returns(kind);
             controller.VendorId.Returns(vendorId);
             controller.ProductId.Returns(productId);
             controller.Name.Returns(name);

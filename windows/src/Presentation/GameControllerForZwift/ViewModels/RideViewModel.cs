@@ -292,8 +292,8 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
             QuickReference = ButtonsCatalog.Inputs
                 .Where(i => mappings.TryGetValue(i.Input, out ZwiftFunction f) && f is ZwiftFunction.ShiftUp or ZwiftFunction.ShiftDown)
                 .Select(i => new QuickReferenceItem(
-                    Localizer.Format("RideQuickReferenceFormat", Localizer.Get(i.NameKey), Localizer.Get(ButtonsCatalog.Function(mappings[i.Input]).TitleKey)),
-                    Localizer.Get(i.ChipKey),
+                    Localizer.Format("RideQuickReferenceFormat", ControllerButtonNames.FullName(_controllers.ControllerKind, i.Input), Localizer.Get(ButtonsCatalog.Function(mappings[i.Input]).TitleKey)),
+                    ControllerButtonNames.ShortName(_controllers.ControllerKind, i.Input),
                     Localizer.Get(ButtonsCatalog.Function(mappings[i.Input]).TitleKey)))
                 .ToList();
         }
@@ -360,11 +360,11 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
                         continue;
                     }
 
-                    LastPressKey = Localizer.Get(ButtonsCatalog.Input(input).ChipKey);
+                    LastPressKey = ControllerButtonNames.ShortName(_controllers.ControllerKind, input);
                     LastPressAction = Localizer.Get(ButtonsCatalog.Function(function).TitleKey);
                     LastPressText = Localizer.Format("RidePressFormat",
                         Localizer.Get(ButtonsCatalog.Function(function).TitleKey),
-                        Localizer.Get(ButtonsCatalog.Input(input).NameKey).ToLower(Localizer.Instance.Culture));
+                        ControllerButtonNames.FullName(_controllers.ControllerKind, input));
                     RecoveryText = string.Empty;
                     UpdateShifts();
                     UpdateQuickReference();

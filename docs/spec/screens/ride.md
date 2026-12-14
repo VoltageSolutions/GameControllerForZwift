@@ -1,7 +1,7 @@
 ---
 id: SPEC-SCR-RIDE
 title: Ride screens
-last-updated: 2026-11-22
+last-updated: 2026-12-13
 ---
 
 # Ride screens
@@ -82,7 +82,7 @@ flowchart TD
 
 A ride starts when the app knows both that a controller is connected and that Zwift is connected. It continues until you close the app, or until the ride timeout passes with no button press or with the controller or Zwift disconnected. A short loss of either connection does not end the ride. There is nothing to press to start or stop it.
 
-**Content:** the big "You just pressed" readout (`RideLastPressStatus`, for example "Shift up, right bumper"), shifts this ride ("1 shift this ride", "3 shifts this ride"), and a quick reference of your main buttons.
+**Content:** the big "You just pressed" readout (`RideLastPressStatus`, for example "Shift up, Right bumper"), shifts this ride ("1 shift this ride", "3 shifts this ride"), and a quick reference of your main buttons.
 
 | Rule | ID |
 |---|---|
@@ -141,6 +141,7 @@ A ride starts when the app knows both that a controller is connected and that Zw
 | On a window at least 900 px wide, Home must show two columns: the title, the mapping row, and the Zwift status on the left, and the controller card on the right. Below 900 px it must show one column in the same order. The mapping and Zwift status must be rows as in [Visual system](../ux/visual-system.md#rows-and-two-column-screens). | SCR-RIDE-044 |
 | The riding view must start with two status chips, one for the controller and one for Zwift, each with a dot in `ok` when it works and `err` when it does not, and the words say the same ("Controller connected", "Controller disconnected", "Zwift can't see your controller", "Zwift can see your controller"). Under them it must say "Riding with" and the mapping name. | SCR-RIDE-045 |
 | The big readout must show the pressed input as an accent pill with its short label, such as "RB", before the function's name, such as "Shift up". A press of an input with no function must not change the readout. | SCR-RIDE-046 |
+| The readout and the quick reference must name inputs with the selected controller's own names (SCR-BTN-050 and SCR-BTN-051), for example "Shift up, R1 button" on a PlayStation controller. | SCR-RIDE-047 |
 
 ## Controller input on these screens
 
