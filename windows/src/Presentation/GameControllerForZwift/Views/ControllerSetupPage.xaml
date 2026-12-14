@@ -81,7 +81,7 @@
                         <Button x:Name="MoreConfigurationActionsButton" Style="{StaticResource Button.Icon}"
                                 Click="MoreConfigurationActionsButton_Click"
                                 AutomationProperties.AutomationId="ButtonsMoreButton" AutomationProperties.Name="{loc:Loc ButtonsMore}">
-                            <Path Style="{StaticResource ButtonIcon}" Data="{StaticResource IconFill.More}" StrokeThickness="0"
+                            <Path Style="{StaticResource ButtonIcon.Only}" Data="{StaticResource IconFill.More}" StrokeThickness="0"
                                   Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ButtonBase}}" />
                             <Button.ContextMenu>
                                 <ContextMenu x:Name="MoreConfigurationActionsMenu" AutomationProperties.AutomationId="ButtonsMoreMenu"

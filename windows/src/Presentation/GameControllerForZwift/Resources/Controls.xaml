@@ -322,6 +322,12 @@
         </Setter>
     </Style>
 
+    <!-- An icon that is a button's only content: the same size as ButtonIcon, without the space a label needs, so it sits in
+         the button's center. -->
+    <Style x:Key="ButtonIcon.Only" TargetType="Path" BasedOn="{StaticResource ButtonIcon}">
+        <Setter Property="Margin" Value="0" />
+    </Style>
+
     <!-- ===== Fields (UX-V-039, UX-V-040) ===== -->
 
     <Geometry x:Key="ChevronDown">M7,10 L12,15 L17,10</Geometry>
