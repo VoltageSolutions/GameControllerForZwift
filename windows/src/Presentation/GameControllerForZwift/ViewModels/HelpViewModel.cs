@@ -21,6 +21,7 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
         private readonly Action? _openConnections;
         private readonly Action? _restartSetup;
 
+        /// <summary>Creates the Help and feedback screen's view model.</summary>
         /// <param name="dialogService">Opens folders and links.</param>
         /// <param name="navigationService">Moves between screens.</param>
         /// <param name="logsFolder">The log folder, or null for the one beside the app.</param>
