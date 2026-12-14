@@ -24,7 +24,7 @@ namespace GameControllerForZwift.UI.WPF.Tests.Views
                 {
                     using var theme = new ThemeService();
                     theme.Apply(Appearance.Light);
-                    using var harness = new ScreenCatalogTests.Harness(theme, true, true, null);
+                    using var harness = new ScreenCatalogTests.Harness(theme, true, 1, null);
                     harness.Open(ScreenCatalogTests.Sizes.Single(size => size.Name == "desktop"));
                     harness.Shell.SelectTab(ShellTab.Buttons);
                     harness.Pump();
