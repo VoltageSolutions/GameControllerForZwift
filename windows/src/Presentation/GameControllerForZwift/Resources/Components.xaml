@@ -259,4 +259,86 @@
     <!-- Alias. -->
     <Style x:Key="Buttons.RowStyle" TargetType="Button" BasedOn="{StaticResource MappingRow}" />
 
+    <!-- The step indicator of first run (SCR-SETUP-031). The current badge takes the accent, and a finished one shows a check. -->
+    <Style TargetType="controls:StepIndicator">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.text}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:StepIndicator">
+                    <controls:Stack Orientation="Horizontal" Gap="{StaticResource Space.8}">
+                        <Border x:Name="Badge1" Width="{StaticResource Size.StepBadge}" Height="{StaticResource Size.StepBadge}"
+                                CornerRadius="{StaticResource Radius.StepBadge}" Background="{DynamicResource Brush.accent}">
+                            <Grid>
+                                <TextBlock x:Name="Number1" Style="{StaticResource Text.Chip}" Foreground="{DynamicResource Brush.on-accent}" Text="1" />
+                                <Viewbox x:Name="Check1" Width="{StaticResource Size.IconSmall}" Height="{StaticResource Size.IconSmall}" Visibility="Collapsed">
+                                    <Path Style="{StaticResource IconStroke}" Data="{StaticResource Icon.Check}" Stroke="{DynamicResource Brush.text}" />
+                                </Viewbox>
+                            </Grid>
+                        </Border>
+                        <TextBlock VerticalAlignment="Center" Style="{StaticResource Text.Status}" Text="{loc:Loc SetupStepController}" />
+                        <Border Width="{StaticResource Size.StepLineWidth}" Height="{StaticResource Size.StepLineHeight}"
+                                VerticalAlignment="Center" Background="{DynamicResource Brush.muted}" />
+                        <Border x:Name="Badge2" Width="{StaticResource Size.StepBadge}" Height="{StaticResource Size.StepBadge}"
+                                CornerRadius="{StaticResource Radius.StepBadge}" Background="{DynamicResource Brush.surface-2}">
+                            <TextBlock x:Name="Number2" Style="{StaticResource Text.Chip}" Text="2" />
+                        </Border>
+                        <TextBlock VerticalAlignment="Center" Style="{StaticResource Text.Status}" Text="{loc:Loc SetupStepZwift}" />
+                    </controls:Stack>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="CurrentStep" Value="2">
+                            <Setter TargetName="Badge1" Property="Background" Value="{DynamicResource Brush.surface-2}" />
+                            <Setter TargetName="Number1" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Check1" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Badge2" Property="Background" Value="{DynamicResource Brush.accent}" />
+                            <Setter TargetName="Number2" Property="Foreground" Value="{DynamicResource Brush.on-accent}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- NumberedList: each item sits beside a numbered badge, so the numbers are not part of the strings (SCR-SETUP-050). -->
+    <Style TargetType="controls:NumberedList">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:NumberedList">
+                    <ItemsPresenter />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <controls:Stack Gap="{StaticResource Space.12}" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ItemTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="{StaticResource Gap.12}" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="{StaticResource Size.StepBadge}" Height="{StaticResource Size.StepBadge}" VerticalAlignment="Top"
+                                CornerRadius="{StaticResource Radius.StepBadge}" Background="{DynamicResource Brush.surface-2}">
+                            <TextBlock Style="{StaticResource Text.Chip}"
+                                       Text="{Binding (ItemsControl.AlternationIndex), RelativeSource={RelativeSource AncestorType=ContentPresenter}, Converter={StaticResource OneBasedNumber}}" />
+                        </Border>
+                        <TextBlock Grid.Column="2" VerticalAlignment="Center" Style="{StaticResource Text.Body}" Text="{Binding}" />
+                    </Grid>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
 </ResourceDictionary>

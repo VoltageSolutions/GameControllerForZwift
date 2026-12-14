@@ -90,7 +90,7 @@ Repeated items add a key after an underscore: `ButtonsRow_RB`, `FunctionItem_Shi
 | `MenuButton` | Button, expands | "More: settings, help, about, support" or "Close menu" |
 | `MenuSettingsItem`, `MenuHelpItem`, `MenuCreditsItem`, `MenuSupportItem` | Menu item | "Settings", "Help and feedback", "About", "Support this project" |
 | `NavBackButton` | Button | "Back" |
-| `SetupPressAnyButtonStatus` | Live status | "Got it. That's your left bumper" |
+| `SetupPressAnyButtonStatus` | Live status | "Got it. That's the Left bumper" |
 | `SetupContinueButton`, `SetupPairBluetoothButton` | Button | "Continue", "Pair a new Bluetooth controller" |
 | `SetupZwiftStatus` | Live status | "Waiting for Zwift" or "Zwift is connected" |
 | `RidePageTitle` | Heading 1 | "Ready when you are" |
@@ -131,11 +131,11 @@ Repeated items add a key after an underscore: `ButtonsRow_RB`, `FunctionItem_Shi
 
 | Rule | ID |
 |---|---|
-| The app must announce changes, not repeats: Zwift connected or lost, controller disconnected or back, and the first press in setup. | UX-A-025 |
+| The app must announce changes, not repeats: Zwift connected or lost, controller disconnected or back, and a press in setup that names a different button. | UX-A-025 |
 | The app must always announce connection problems. | UX-A-027 |
 | The app must never move focus to announce something. | UX-A-028 |
 
-*Example: on the setup screen your first press is announced ("Got it. That's your left bumper"). Your next ten presses are not.*
+*Example: on the setup screen a press is announced ("Got it. That's the Left bumper"). Pressing the left bumper ten more times is not announced again.*
 
 ## Text size and motion
 

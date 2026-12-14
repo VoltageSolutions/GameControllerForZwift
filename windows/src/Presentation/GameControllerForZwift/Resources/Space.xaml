@@ -253,4 +253,13 @@
     <!-- How long a notice stays on screen (CFG-031). -->
     <sys:Double x:Key="Duration.Notice.Seconds">6</sys:Double>
 
+    <!-- The step indicator of first run (SCR-SETUP-031): a number badge per step and a line between them. -->
+    <sys:Double x:Key="Size.StepBadge">26</sys:Double>
+    <sys:Double x:Key="Size.StepLineWidth">20</sys:Double>
+    <sys:Double x:Key="Size.StepLineHeight">2</sys:Double>
+    <CornerRadius x:Key="Radius.StepBadge">13</CornerRadius>
+
+    <!-- The space beside the text of a segment that sizes to its text. -->
+    <Thickness x:Key="Inset.Segment">12,0</Thickness>
+
 </ResourceDictionary>

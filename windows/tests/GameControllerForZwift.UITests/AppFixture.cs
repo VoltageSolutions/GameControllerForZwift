@@ -1,4 +1,5 @@
 ﻿using OpenQA.Selenium.Appium;
+using System.Text.Json.Nodes;
 using OpenQA.Selenium.Appium.Windows;
 
 namespace GameControllerForZwift.UITests
@@ -10,6 +11,8 @@ namespace GameControllerForZwift.UITests
 
         public AppFixture()
         {
+            SkipFirstRun();
+
             // Set up the Windows Application Driver (WinAppDriver)
             var appCapabilities = new AppiumOptions
             {
@@ -27,6 +30,18 @@ namespace GameControllerForZwift.UITests
             AppSession.Manage().Window.Size = new System.Drawing.Size(1600, 800);
 
             AppSession.GetScreenshot().SaveAsFile("screenshot.png");
+        }
+
+        // The tests drive the tabs, which first run does not have. First run needs a real controller to get through, so
+        // the tests mark it finished in the app's settings file and keep every other setting.
+        private static void SkipFirstRun()
+        {
+            string folder = Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GameControllerForZwift");
+            string path = Path.Join(folder, "settings.json");
+            Directory.CreateDirectory(folder);
+            JsonObject settings = File.Exists(path) ? JsonNode.Parse(File.ReadAllText(path)) as JsonObject ?? [] : [];
+            settings["firstRunFinished"] = true;
+            File.WriteAllText(path, settings.ToJsonString());
         }
 
         private static string GetApplicationPath()

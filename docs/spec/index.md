@@ -53,7 +53,7 @@ Start with the TL;DR. Then read the sections you care about. Each section opens 
 | [Buttons screens](screens/buttons.md) | `SCR-BTN` | Mappings, the function picker, and sticks and triggers. |
 | [Connections screens](screens/connections.md) | `SCR-CONN` | Controller and Zwift status, "Zwift can't find Voltage Gamepad". |
 | [Settings screen](screens/settings.md) | `SCR-SET` | Appearance, riding options, saved mappings, and logs. |
-| [Help and feedback screen](screens/help.md) | `SCR-HELP` | Common problems, the log folder, and reporting a problem. |
+| [Help and feedback screen](screens/help.md) | `SCR-HELP` | Common problems, setting up again, the log folder, and reporting a problem. |
 | [About and Credits screens](screens/credits.md) | `SCR-CRD` | About (version, GitHub link, the Zwift disclaimer), Credits, and License. |
 | [Support screen](screens/support.md) | `SCR-SUP` | Ko-fi, a GitHub star, telling a friend, and contributing. |
 

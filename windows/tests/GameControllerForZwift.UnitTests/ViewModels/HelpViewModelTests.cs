@@ -38,6 +38,19 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels
         }
 
         [Fact]
+        public void SCRHELP007_SCRHELP008_SetUpAgainShowsOnlyWhereItCanRestartSetup()
+        {
+            Assert.False(Create().CanRestartSetup);
+
+            int restarts = 0;
+            var viewModel = new HelpViewModel(_context.Dialogs, _navigation, restartSetup: () => restarts++);
+            viewModel.RestartSetupCommand.Execute(null);
+
+            Assert.True(viewModel.CanRestartSetup);
+            Assert.Equal(1, restarts);
+        }
+
+        [Fact]
         public void SCRHELP003_OpenLogFolderCreatesAndOpensTheLogFolder()
         {
             string logs = Path.Join(_context.ConfigurationsFolder, "logs-test");
