@@ -25,7 +25,7 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
         /// <summary>Creates the Help and feedback screen's view model.</summary>
         /// <param name="dialogService">Opens folders and links.</param>
         /// <param name="navigationService">Moves between screens.</param>
-        /// <param name="logsFolder">The log folder, or null for the one beside the app.</param>
+        /// <param name="logsFolder">The log folder, or null for the one in the app's data folder.</param>
         /// <param name="openConnections">Where the Connections link goes, or null for the Connections tab.</param>
         /// <param name="restartSetup">Shows first run again, or null where the screen has no Set up again row (SCR-HELP-008).</param>
         public HelpViewModel(IDialogService dialogService, INavigationService navigationService, string? logsFolder = null, Action? openConnections = null, Action? restartSetup = null)
