@@ -2,7 +2,7 @@
 id: SPEC-INST
 title: Installer
 target: Windows v0.6.0
-last-updated: 2026-12-10
+last-updated: 2026-12-14
 ---
 
 # Installer
@@ -53,6 +53,8 @@ Every rule has a stable ID (`INST-001` and up), so tests, issues, and other spec
 | The first wizard page must say which of three things Setup is about to do: upgrade to a newer version, overwrite the same release, or replace a newer version with an older one. The text must name both full versions. | INST-021 |
 | Before replacing a newer version with an older one, the installer must ask for confirmation, with **No** as the default. A silent install must stop unless it gets `/ALLOWDOWNGRADE`. | INST-022 |
 | A version the installer cannot read must not stop the install or show a message. | INST-023 |
+| The license page must show the license formatted, with headings, bold, italics, and links, not the Markdown marks of `LICENSE.md`. | INST-024 |
+| The version in the uninstall entry must be the app's version, for example `0.6.0`, without the build label of a preview build. The label stays in the installer's file name. | INST-025 |
 
 ## Uninstall
 

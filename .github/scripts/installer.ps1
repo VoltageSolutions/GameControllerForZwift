@@ -49,6 +49,8 @@ if (-not $Version) {
     $Version = @($props.Project.PropertyGroup | ForEach-Object { $_.Version } | Where-Object { $_ })[0]
     if (-not $Version) { throw 'No <Version> in windows/Directory.Build.props.' }
 }
+# Apps & features shows the version without a build label (INST-025). The label names the file of a preview build.
+$appVersion = $Version
 if ($PullRequest -gt 0 -and $Sha) { $Version = "$Version-pr$PullRequest-$($Sha.Substring(0, 7))" }
 if ($Version -notmatch '^(\d+)\.(\d+)\.(\d+)') { throw "The version '$Version' does not start with major.minor.patch." }
 $numericVersion = "$($Matches[1]).$($Matches[2]).$($Matches[3]).0"
@@ -61,7 +63,17 @@ Write-Host "Inno Setup compiler: $iscc"
 $script = Join-Path $RepoRoot 'windows' 'installer' 'GameControllerForZwift.iss'
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
-& $iscc "/DAppVersion=$Version" "/DNumericVersion=$numericVersion" "/DStageDir=$InputDir" "/DOutputDir=$OutDir" $script
+# The license page shows RTF, so LICENSE.md is turned into formatted text first (INST-024).
+. (Join-Path $RepoRoot 'windows' 'installer' 'license.ps1')
+$licenseRtf = Join-Path ([IO.Path]::GetTempPath()) "GameControllerForZwift-license-$PID.rtf"
+$rtf = ConvertTo-LicenseRtf -Markdown (Get-Content -Raw -LiteralPath (Join-Path $InputDir 'LICENSE.md'))
+foreach ($mark in @('**', '](', "`n#")) {
+    if ($rtf.Contains($mark)) { throw "The license RTF still holds the Markdown mark '$mark'." }
+}
+[IO.File]::WriteAllText($licenseRtf, $rtf, [Text.Encoding]::ASCII)
+
+& $iscc "/DAppVersion=$appVersion" "/DVersionLabel=$Version" "/DNumericVersion=$numericVersion" "/DStageDir=$InputDir" "/DOutputDir=$OutDir" "/DLicenseFile=$licenseRtf" $script
+Remove-Item -LiteralPath $licenseRtf -ErrorAction SilentlyContinue
 if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE." }
 
 $name = "GameControllerForZwift-$Version-win-x64-setup"

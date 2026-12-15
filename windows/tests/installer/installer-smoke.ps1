@@ -41,6 +41,8 @@ if ((Split-Path $installer -Leaf) -notmatch '^GameControllerForZwift-(?<version>
     throw "Unexpected installer name: $installer"
 }
 $version = $Matches['version']
+# Apps & features shows the version without the build label of a preview build (INST-025).
+$appVersion = $version -replace '-pr\d+-[0-9a-f]+$', ''
 $suite = New-JUnitSuite 'installer-win-x64'
 $script:Part = 'setup'
 
@@ -153,7 +155,7 @@ try {
     Assert-That (@(Get-ChildItem -LiteralPath $installDir -Directory).Count -eq 0) 'the install folder has no subfolders'
     $entry = Get-ItemProperty -LiteralPath $uninstallKey
     Assert-That ($entry.DisplayName -eq $appName) "the uninstall entry is named $appName, without the version"
-    Assert-That ($entry.DisplayVersion -eq $version) "the uninstall entry shows version $version"
+    Assert-That ($entry.DisplayVersion -eq $appVersion) "the uninstall entry shows version $appVersion, without a build label (got: $($entry.DisplayVersion))"
     Assert-That ($entry.Publisher -eq 'Voltage Solutions') 'the uninstall entry shows the publisher'
     Assert-That (Test-Path -LiteralPath $startMenuLink) 'the Start menu entry is added'
     Assert-That (-not (Test-Path -LiteralPath $desktopLink)) 'no desktop shortcut without the desktop task'

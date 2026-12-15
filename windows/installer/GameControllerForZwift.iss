@@ -1,12 +1,20 @@
 ; Game Controller for Zwift installer, built with Inno Setup 7 by .github/scripts/installer.ps1, which defines:
-;   AppVersion      display version, for example 0.6.0 or 0.6.0-pr12-abc1234
+;   AppVersion      the version Apps & features shows, for example 0.6.0
+;   VersionLabel    the version in the file name, for example 0.6.0 or 0.6.0-pr12-abc1234
 ;   NumericVersion  four-part file version, for example 0.6.0.0
+;   LicenseFile     LICENSE.md as RTF, for the license page
 ;   StageDir        the published app: GameControllerForZwift.exe and the files next to it, with no subfolders
 ;   OutputDir       where the setup exe is written
 ; Spec: docs/spec/features/installer.md.
 
 #ifndef AppVersion
   #error AppVersion is not defined. Build with .github/scripts/installer.ps1.
+#endif
+#ifndef VersionLabel
+  #error VersionLabel is not defined. Build with .github/scripts/installer.ps1.
+#endif
+#ifndef LicenseFile
+  #error LicenseFile is not defined. Build with .github/scripts/installer.ps1.
 #endif
 #ifndef NumericVersion
   #error NumericVersion is not defined. Build with .github/scripts/installer.ps1.
@@ -56,7 +64,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 
 ; The license shows on an information page: no accept buttons, only Next (see [Messages]).
-InfoBeforeFile={#StageDir}\LICENSE.md
+InfoBeforeFile={#LicenseFile}
 SetupIconFile=..\src\Presentation\GameControllerForZwift\Assets\logo.ico
 UninstallDisplayIcon={app}\{#AppExe}
 ; Apps & features shows the version on its own line, so the name stays plain.
@@ -67,7 +75,7 @@ CloseApplications=no
 RestartApplications=no
 
 OutputDir={#OutputDir}
-OutputBaseFilename=GameControllerForZwift-{#AppVersion}-win-x64-setup
+OutputBaseFilename=GameControllerForZwift-{#VersionLabel}-win-x64-setup
 Compression=lzma2/max
 SolidCompression=yes
 
