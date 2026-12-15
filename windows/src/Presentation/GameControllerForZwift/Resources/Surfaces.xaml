@@ -22,6 +22,13 @@
         <Setter Property="Effect" Value="{DynamicResource Effect.shadow}" />
     </Style>
 
+    <!-- A row inside a card: surface-2, no shadow, in both themes, so it stands apart from the card without a shadow
+         (UX-V-072). -->
+    <Style x:Key="Surface.Row.Inset" TargetType="Border" BasedOn="{StaticResource Surface.Row}">
+        <Setter Property="Background" Value="{DynamicResource Brush.surface-2}" />
+        <Setter Property="Effect" Value="{x:Null}" />
+    </Style>
+
     <!-- A row that is not available: surface-2, no shadow (UX-V-046). -->
     <Style x:Key="Surface.RowDisabled" TargetType="Border" BasedOn="{StaticResource Surface.Row}">
         <Setter Property="Background" Value="{DynamicResource Brush.surface-2}" />

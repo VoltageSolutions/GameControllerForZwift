@@ -70,6 +70,43 @@ namespace GameControllerForZwift.UnitTests.Theme
         }
 
         [Fact]
+        public void UXV072_RowsInsideCardsAreInset()
+        {
+            List<string> found = [];
+            foreach (string path in ScreenFiles())
+            {
+                XDocument document = XDocument.Load(path, LoadOptions.SetLineInfo);
+                foreach (XElement card in document.Descendants().Where(e => e.Name.LocalName == "Card" || HasStyle(e, "Surface.Card") || HasStyle(e, "Surface.Panel")))
+                {
+                    foreach (XElement row in card.Descendants().Where(e => HasStyle(e, "Surface.Row") || e.Name.LocalName == "ActionRow"))
+                    {
+                        found.Add($"{Relative(path)}:{((System.Xml.IXmlLineInfo)row).LineNumber}");
+                    }
+                }
+            }
+
+            Assert.True(found.Count == 0, "UX-V-072: rows inside a card must use Surface.Row.Inset: " + string.Join(", ", found));
+        }
+
+        [Fact]
+        public void UXV072_TheCheckFindsARowInACard()
+        {
+            const string xaml = "<Grid xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\"><Border Style=\"{StaticResource Surface.Card}\"><Border Style=\"{StaticResource Surface.Row}\" /></Border><Border Style=\"{StaticResource Surface.Card}\"><Border Style=\"{StaticResource Surface.Row.Inset}\" /></Border></Grid>";
+            XDocument document = XDocument.Parse(xaml);
+
+            int rows = document.Descendants()
+                .Where(e => HasStyle(e, "Surface.Card"))
+                .Sum(card => card.Descendants().Count(e => HasStyle(e, "Surface.Row")));
+
+            Assert.Equal(1, rows);
+        }
+
+        // True when the element's Style is exactly the named resource.
+        private static bool HasStyle(XElement element, string key) =>
+            (string?)element.Attribute("Style") is string style
+            && (style == "{StaticResource " + key + "}" || style == "{DynamicResource " + key + "}");
+
+        [Fact]
         public void UXS016_TheTestSeesTheFiles()
         {
             List<string> screens = ScreenFiles().Select(Relative).ToList();

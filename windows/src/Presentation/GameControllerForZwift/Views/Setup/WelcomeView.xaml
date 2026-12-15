@@ -16,13 +16,13 @@
                 <controls:Stack Gap="{DynamicResource Layout.CardGap}">
                     <TextBlock Style="{StaticResource Text.Title}" Text="{loc:Loc SetupWelcomeNeeds}" AutomationProperties.HeadingLevel="Level2" />
                     <controls:Stack Gap="{DynamicResource Layout.RowGap}">
-                        <Border Style="{StaticResource Surface.Row}">
+                        <Border Style="{StaticResource Surface.Row.Inset}">
                             <TextBlock Style="{StaticResource Text.RowTitle}" VerticalAlignment="Center" Text="{loc:Loc SetupWelcomeNeedController}" />
                         </Border>
-                        <Border Style="{StaticResource Surface.Row}">
+                        <Border Style="{StaticResource Surface.Row.Inset}">
                             <TextBlock Style="{StaticResource Text.RowTitle}" VerticalAlignment="Center" Text="{loc:Loc SetupWelcomeNeedZwift}" />
                         </Border>
-                        <Border Style="{StaticResource Surface.Row}">
+                        <Border Style="{StaticResource Surface.Row.Inset}">
                             <TextBlock Style="{StaticResource Text.RowTitle}" VerticalAlignment="Center" Text="{loc:Loc SetupWelcomeNeedNetwork}" />
                         </Border>
                     </controls:Stack>
