@@ -69,7 +69,7 @@ namespace GameControllerForZwift.Core.Tests.Configurations
 
             File.WriteAllText(Path.Join(_store.FolderPath, "outside.json"), "{}");
 
-            Assert.True(raised.Wait(Wait));
+            Assert.True(raised.Wait(Wait, TestContext.Current.CancellationToken));
         }
 
         [Fact]
@@ -84,7 +84,7 @@ namespace GameControllerForZwift.Core.Tests.Configurations
 
             File.WriteAllText(Path.Join(_store.FolderPath, "outside.json"), "{}");
 
-            Assert.True(raised.Wait(Wait));
+            Assert.True(raised.Wait(Wait, TestContext.Current.CancellationToken));
             Assert.True(context.PostCount > 0);
         }
 

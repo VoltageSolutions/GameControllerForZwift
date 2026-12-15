@@ -31,10 +31,8 @@ Game Controller for Zwift uses one controller at a time, and treats a pair of co
 
 ## Quick start
 
-1. Download the latest [release](https://github.com/VoltageSolutions/GameControllerForZwift/releases). Pick one package:
-    - `GameControllerForZwift-<version>-win-x64-standalone.zip` works on its own. Choose this if you are not sure.
-    - `GameControllerForZwift-<version>-win-x64.zip` is smaller and needs the .NET 10 Desktop Runtime. Windows offers the download if it is missing.
-1. Unpack the zip and run `GameControllerForZwift.exe`. The app is not digitally signed yet, so if Microsoft Defender SmartScreen warns you, click **More info**, then **Run anyway**.
+1. Download `GameControllerForZwift-<version>-win-x64-setup.exe` from the latest [release](https://github.com/VoltageSolutions/GameControllerForZwift/releases). If you would rather not install anything, the release also has two zips: the `-standalone` one works on its own, and the smaller one needs the .NET 10 Desktop Runtime.
+1. Run the installer. It needs no administrator rights. The installer is not digitally signed yet, so if Microsoft Defender SmartScreen warns you, click **More info**, then **Run anyway**.
 1. When Windows Firewall asks, allow the app on **private networks**.
 1. Connect your controller and pick it in the app (use **Refresh List** if it is missing).
 1. In Zwift's pairing screen, choose **Voltage Gamepad** as the **Power Source** first, so Zwift fills in **Controls**. Then switch Power Source, Resistance and Cadence to your trainer, and keep Controls on Voltage Gamepad. Ride On!

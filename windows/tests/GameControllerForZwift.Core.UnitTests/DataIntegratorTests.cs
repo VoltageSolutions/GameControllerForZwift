@@ -93,7 +93,7 @@ namespace GameControllerForZwift.App.Tests
             _dataIntegrator.StartProcessing(_controller);
 
             // Allow some time for async methods to run
-            await Task.Delay(100);
+            await Task.Delay(100, TestContext.Current.CancellationToken);
 
             // Stop processing
             _dataIntegrator.StopProcessing();
@@ -113,17 +113,17 @@ namespace GameControllerForZwift.App.Tests
             _dataIntegrator.StartProcessing(_controller);
 
             // Allow some time for async methods to run
-            await Task.Delay(100);
+            await Task.Delay(100, TestContext.Current.CancellationToken);
 
             // Act
             _dataIntegrator.StopProcessing();
 
             // Allow time for cancellation to propagate
-            await Task.Delay(50);
+            await Task.Delay(50, TestContext.Current.CancellationToken);
 
             // Assert
             _output.ClearReceivedCalls();
-            await Task.Delay(100);
+            await Task.Delay(100, TestContext.Current.CancellationToken);
             await _output.DidNotReceive().UpdateAsync(Arg.Is<OutputState>(st => st.Pressed.Count > 0), Arg.Any<CancellationToken>());
         }
 
@@ -155,13 +155,13 @@ namespace GameControllerForZwift.App.Tests
             _dataIntegrator.StartProcessing(_controller);
 
             // Allow some time for async methods to run
-            await Task.Delay(100);
+            await Task.Delay(100, TestContext.Current.CancellationToken);
 
             // Act
             _dataIntegrator.StopProcessing();
 
             // Allow time for cancellation to propagate
-            await Task.Delay(50);
+            await Task.Delay(50, TestContext.Current.CancellationToken);
 
             // Assert
             Assert.True(eventRaised);

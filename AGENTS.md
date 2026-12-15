@@ -14,6 +14,7 @@ Game Controller for Zwift is a Windows WPF app (.NET 10) that turns a game contr
 | `GameControllerForZwift` | `windows/src/Presentation/` | The WPF app: pages, view models, dialogs, dependency injection. |
 | Tests | `windows/tests/` | Unit, integration and UI tests (xUnit, NSubstitute). |
 | `ZwiftLanProbe` | `windows/tools/ZwiftLanProbe/` | Console tool that runs the network side on its own. |
+| Installer | `windows/installer/` | Inno Setup script and its helper. Built by `.github/scripts/installer.ps1`, tested by `windows/tests/installer/installer-smoke.ps1`. |
 
 ## Build, test and format
 
@@ -34,6 +35,13 @@ dotnet format windows/src/Application/GameControllerForZwift.Core --verify-no-ch
 - Run `dotnet format <project> --verify-no-changes --severity error` on any project you change. CI checks Core, Network, Gamepad, the portable test projects and ZwiftLanProbe.
 - Docs build: `pip install -r docs/requirements.txt`, then `zensical build --clean --strict`. It must pass with no issues.
 - Workflows in `.github/workflows/`: `windows-ci.yml` (Windows CI, pull requests), `windows-cd.yml` (Windows CD, release on `main`), `windows-codeql-and-coverage.yml` (baseline for `main`), `docs-ci.yml` (Docs CI), `docs-cd.yml` (Docs CD) and `release-branch.yml` (sets the version on new release branches).
+
+To render every screen and state to PNG files, I run the opt-in screenshot catalog. It does nothing unless `GCFZ_SCREENSHOTS` names an output folder, and CI leaves it out. Open `index.md` in the folder first.
+
+```powershell
+$env:GCFZ_SCREENSHOTS = "$PWD\.shots"
+dotnet test windows/tests/GameControllerForZwift.UnitTests --filter Category=Screenshots
+```
 
 ## Source of truth
 

@@ -49,7 +49,7 @@ The download happens once. Later builds reuse `windows/.cache/sdl2/SDL2.dll`.
 | `GameControllerForZwift.Network.UnitTests` | Unit | Direct Connect framing and sessions, UUIDs, keypad frames, analog input, mDNS profile, replies that match the known-good Zwift Ride presentation | Any OS |
 | `GameControllerForZwift.Network.IntegrationTests` | Integration | `MdnsAdvertiser` and `ZwiftRideOutputService` over real sockets | Any OS |
 | `GameControllerForZwift.UnitTests` | Unit (WPF) | App startup, view models, converters, controls, navigation | Windows |
-| `GameControllerForZwift.UITests` | UI | Drives the real app with Appium and WinAppDriver (About and Settings pages) | Windows, with WinAppDriver and Appium installed |
+| `GameControllerForZwift.UITests` | UI | Drives the real app with Appium and WinAppDriver (Settings, Credits, and Support screens). It marks first run finished in your settings file, because first run has no tabs | Windows, with WinAppDriver and Appium installed |
 
 The tests use xUnit and NSubstitute. Run them all with:
 
@@ -62,6 +62,35 @@ Or run one project:
 ```powershell
 dotnet test windows/tests/GameControllerForZwift.Network.UnitTests
 ```
+
+### Screenshot catalog
+
+I keep an opt-in test that renders every screen and state of the app to PNG files. I use it to compare screens with the mockups and the spec without clicking through the app. It carries the trait `Category=Screenshots`. It does nothing unless the environment variable `GCFZ_SCREENSHOTS` names an output folder, so a normal `dotnet test` passes it at once and writes nothing. Windows CI leaves it out.
+
+```powershell
+$env:GCFZ_SCREENSHOTS = "$PWD\.shots"
+dotnet test windows/tests/GameControllerForZwift.UnitTests --filter Category=Screenshots
+```
+
+The test drives each state through the real view models, with fakes for the controller, the Zwift connection, and the dialogs. It renders every state in light and dark at three window sizes: phone (400 x 860, bottom bar), tablet (820 x 1100, rail), and desktop (1280 x 800, sidebar). A screen that scrolls also gets a full-height image. The output folder holds:
+
+- one PNG per variant, named `{screen}-{state}-{theme}-{size}.png`;
+- one contact sheet per state, `sheet-{screen}-{state}.png`, with light and dark as rows and the three sizes as columns;
+- `index.md`, which lists every file, any state that was skipped with the reason, and any clipped content.
+
+While it renders each variant, the test also walks the visual tree and looks for content that is larger than the space its parent gave it: the controller drawing, text, images, and viewboxes. For each one it reports the screen, the theme, the window size, the element, and the pixels clipped, and the test fails when it finds any (`UX-S-021`). The normal unit tests run the same check on the Buttons page at the desktop size.
+
+The `.shots/` folder is git-ignored.
+
+### String and accessibility checks
+
+Some unit tests keep the app equal to the specs. They carry the trait `Category=Localization` or `Category=Accessibility`. The string checks compare the English text in `Strings.resx` with the **Quoted strings** table of each screen spec, and they check every `Strings.<culture>.resx` for missing keys and changed placeholders. The accessibility check looks for every ID in the **Accessibility IDs** table of each screen spec. Run only these checks with:
+
+```powershell
+dotnet test windows/tests/GameControllerForZwift.UnitTests --filter "Category=Localization|Category=Accessibility"
+```
+
+On a pull request, the Localization CI workflow runs them as their own check, **Localization and Accessibility Results**, for changes under `docs/spec` or `windows`. Windows CI leaves them out of **Unit Test Results**.
 
 !!! note "UI tests need extra tools"
     The UI tests need WinAppDriver and an Appium server with the Windows driver. CI installs both. Locally, you can skip that project and run the others.
@@ -88,14 +117,25 @@ The `Lint` job in Windows CI runs this check on `Core`, `Network`, `Gamepad`, th
 
 The `ARM smoke test` job in Windows CI runs the x64 builds from the `Build` job (framework-dependent and standalone) on a `windows-11-arm` runner. `.github/scripts/smoke-test-app.ps1` starts the app under x64 emulation and checks that its log shows SDL2 initialized and devices enumerated. The `Build` job also uploads both builds as the `app-win-x64` and `app-win-x64-standalone` artifacts (kept for 14 days), so you can copy them to a real ARM device.
 
+## Installer
+
+The installer is built with [Inno Setup](https://jrsoftware.org/isinfo.php) 7 from `windows/installer/GameControllerForZwift.iss` (see the [installer spec](../spec/features/installer.md)). `.github/scripts/installer.ps1` builds it from a standalone publish folder. `-Install` installs the pinned Inno Setup version for the current user when it is missing, after it checks the download's signature.
+
+```powershell
+dotnet publish windows/src/Presentation/GameControllerForZwift/GameControllerForZwift.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/standalone
+pwsh .github/scripts/installer.ps1 -InputDir artifacts/standalone -Install
+```
+
+The setup file lands in `artifacts/installer`. The `Installer` job in Windows CI builds it for every pull request, uploads it as an artifact for 30 days, and runs `windows/tests/installer/installer-smoke.ps1`. That test installs, upgrades over the running app, starts the app minimized, starts it a second time, and uninstalls, then reports each check as **Installer Test Results**. It writes to your real data folder and registry, so on your own PC it refuses to run unless you pass `-Force`, and only when `%LOCALAPPDATA%\GameControllerForZwift` does not exist yet.
+
 ## Workflows
 
 The GitHub Actions workflows live in `.github/workflows/`.
 
 | Workflow | File | When it runs | What it does |
 |---|---|---|---|
-| Windows CI | `windows-ci.yml` | Every pull request | Builds and publishes the app, runs the unit, integration and UI tests, checks formatting, the version, CodeQL and vulnerable packages, and uploads coverage. |
-| Windows CD | `windows-cd.yml` | Push to `main` (not for docs-only changes) | Publishes both zips, creates the GitHub release and opens the next release branch. |
+| Windows CI | `windows-ci.yml` | Every pull request | Builds and publishes the app, builds and tests the installer, runs the unit, integration and UI tests, runs the string and accessibility checks as their own check, checks formatting, the version, CodeQL and vulnerable packages, and uploads coverage. |
+| Windows CD | `windows-cd.yml` | Push to `main` (not for docs-only changes) | Publishes the installer and both zips, creates the GitHub release and opens the next release branch. |
 | Windows CodeQL and Coverage | `windows-codeql-and-coverage.yml` | Push to `main` (not for docs-only changes) | Refreshes the CodeQL alerts and Codecov coverage that pull requests compare against. |
 | Docs CI | `docs-ci.yml` | Pull requests that change the docs | Builds the docs site with `--strict`. |
 | Docs CD | `docs-cd.yml` | Push to `main` that changes the docs | Builds and deploys the docs site to GitHub Pages. |

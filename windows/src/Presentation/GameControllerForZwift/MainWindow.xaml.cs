@@ -1,5 +1,6 @@
-﻿using GameControllerForZwift.UI.WPF.Localization;
+using GameControllerForZwift.UI.WPF.Localization;
 using GameControllerForZwift.UI.WPF.Navigation;
+using GameControllerForZwift.UI.WPF.Theme;
 using GameControllerForZwift.UI.WPF.ViewModels;
 using GameControllerForZwift.UI.WPF.Views;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,8 +18,11 @@ namespace GameControllerForZwift.UI.WPF
     /// </summary>
     public partial class MainWindow : Window
     {
+        // The window opens at a desktop size and does not go below a phone's.
+
         public MainWindowViewModel ViewModel { get; }
         private readonly IServiceProvider _serviceProvider;
+        private readonly LayoutService _layout;
 
         // One view per page view model, created on first navigation and reused afterwards.
         private readonly ViewCache _viewCache = new(new Dictionary<Type, Func<FrameworkElement>>
@@ -26,17 +30,20 @@ namespace GameControllerForZwift.UI.WPF
             [typeof(RideViewModel)] = () => new RidePage(),
             [typeof(ControllerSetupViewModel)] = () => new ControllerSetupPage(),
             [typeof(ConnectionsViewModel)] = () => new ConnectionsPage(),
-            [typeof(AboutPageViewModel)] = () => new AboutPage(),
+            [typeof(CreditsViewModel)] = () => new CreditsPage(),
+            [typeof(CreditsListViewModel)] = () => new DocumentPage(),
+            [typeof(LicenseViewModel)] = () => new DocumentPage(),
             [typeof(SettingsViewModel)] = () => new SettingsPage(),
+            [typeof(HelpViewModel)] = () => new HelpPage(),
+            [typeof(SupportViewModel)] = () => new SupportPage(),
             [typeof(StyleGalleryViewModel)] = () => new StyleGalleryPage(),
         });
 
         // Pages that have not been visited yet are built and laid out while the app is idle, one per idle turn, so the
-        // first visit is instant. The About page is the slow one: it converts the acknowledgements markdown into a
-        // FlowDocument and parses the ko-fi SVG.
+        // first visit is instant. The document pages are the slow ones: they convert markdown into a FlowDocument.
         private static readonly Type[] _pagesToPrepare =
         [
-            typeof(RideViewModel), typeof(ConnectionsViewModel), typeof(AboutPageViewModel), typeof(SettingsViewModel),
+            typeof(ControllerSetupViewModel), typeof(ConnectionsViewModel), typeof(CreditsViewModel), typeof(SettingsViewModel), typeof(SupportViewModel),
         ];
         private int _nextPageToPrepare;
 
@@ -44,9 +51,15 @@ namespace GameControllerForZwift.UI.WPF
         {
             ViewModel = mainWindowViewModel;
             _serviceProvider = serviceProvider;
+            _layout = serviceProvider.GetService<LayoutService>() ?? new LayoutService();
             DataContext = this;
+            Width = (double)FindResource("Size.Window.InitialWidth");
+            Height = (double)FindResource("Size.Window.InitialHeight");
+            MinWidth = (double)FindResource("Size.Window.MinWidth");
+            MinHeight = (double)FindResource("Size.Window.MinHeight");
 
             InitializeComponent();
+            _layout.Apply(ViewModel.NavLayout);
 
             ViewModel.PropertyChanged += ViewModel_PropertyChanged;
             ViewModel.NavigateToStartPage();
@@ -58,9 +71,10 @@ namespace GameControllerForZwift.UI.WPF
                 this,
                 new WindowChrome
                 {
-                    CaptionHeight = 48,
+                    CaptionHeight = (double)FindResource("Size.Caption.Height"),
                     CornerRadius = default,
                     GlassFrameThickness = new Thickness(-1),
+                    // Works around how Windows draws a borderless window; this is not a style choice.
                     ResizeBorderThickness = ResizeMode == ResizeMode.NoResize ? default : new Thickness(4),
                     // The window paints its own background, so the app draws the caption buttons.
                     UseAeroCaptionButtons = false,
@@ -71,9 +85,46 @@ namespace GameControllerForZwift.UI.WPF
 
         private void MainWindow_StateChanged(object? sender, EventArgs e)
         {
+            // Works around how Windows draws a borderless window; this is not a style choice.
             MainGrid.Margin = WindowState == WindowState.Maximized ? new Thickness(8) : default;
             MaximizeIcon.Text = WindowState == WindowState.Maximized ? "" : "";
             System.Windows.Automation.AutomationProperties.SetName(MaximizeButton, Localizer.Get(WindowState == WindowState.Maximized ? "CaptionRestore" : "CaptionMaximize"));
+        }
+
+        /// <summary>
+        /// Shows a sheet above the navigation and the More button, over the whole content area (UX-N-013). The element
+        /// leaves its page while it shows, so the page gives it back with <see cref="HideOverlay"/>.
+        /// </summary>
+        public void ShowOverlay(FrameworkElement overlay)
+        {
+            ArgumentNullException.ThrowIfNull(overlay);
+            OverlayHost.Children.Add(overlay);
+        }
+
+        /// <summary>Takes a sheet out of the overlay layer.</summary>
+        public void HideOverlay(FrameworkElement overlay)
+        {
+            ArgumentNullException.ThrowIfNull(overlay);
+            OverlayHost.Children.Remove(overlay);
+        }
+
+        /// <summary>
+        /// Shows the window in front of other windows, restoring it when it is minimized. A second start of the app
+        /// calls this (INST-041).
+        /// </summary>
+        public void BringBack()
+        {
+            if (WindowState == WindowState.Minimized)
+            {
+                WindowState = WindowState.Normal;
+            }
+
+            if (!IsVisible)
+            {
+                Show();
+            }
+
+            Activate();
         }
 
         private void MinimizeWindow(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
@@ -98,6 +149,10 @@ namespace GameControllerForZwift.UI.WPF
                     break;
                 case nameof(MainWindowViewModel.IsMoreMenuOpen):
                     MoveFocusForMenu(ViewModel.IsMoreMenuOpen);
+                    break;
+                case nameof(MainWindowViewModel.NavLayout):
+                    // The size class is chosen here, once, from the navigation layout (UX-S-004, UX-S-005).
+                    _layout.Apply(ViewModel.NavLayout);
                     break;
             }
         }

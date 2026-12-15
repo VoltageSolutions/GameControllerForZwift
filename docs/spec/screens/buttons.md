@@ -1,7 +1,7 @@
 ---
 id: SPEC-SCR-BTN
 title: Buttons screens
-last-updated: 2026-11-17
+last-updated: 2026-12-13
 ---
 
 # Buttons screens
@@ -47,6 +47,10 @@ The screen's hint says: "Press a button on your controller to see it light up. T
 | The Save button is the screen's one main action, and it must be an accent button only when it is enabled (that is, when a saved mapping has unsaved changes, see `CFG-037`). | SCR-BTN-008 |
 | The screen must have a **Reset to default** action for the current mapping's mappings. | SCR-BTN-009 |
 | The Buttons screen must stay visual: the illustration first, the list as the text version. | SCR-BTN-010 |
+| The illustration must match the selected controller's kind (CTRL-011 and UX-V-059). When the kind changes because you select another controller, the illustration changes with it. | SCR-BTN-046 |
+| The accessible name of `ButtonsControllerImage` must include the kind, for example "Your Xbox controller". | SCR-BTN-047 |
+| The illustration must show only the inputs the kind has, and the list must list only those inputs. | SCR-BTN-048 |
+| The illustration must fit inside its card at every window size: it scales down when the card is narrower than the drawing and is never cropped. In two columns, the card's column must be as wide as the drawing, the card padding, and the gap beside the card together. | SCR-BTN-056 |
 | A row stays selected only while its function picker is open. When the picker closes, by any means, no row is selected. A row then looks selected only while you hold its button, so you can test your controller. | SCR-BTN-044 |
 | On Windows, the function picker is a side panel. On Android and iOS, it must be a bottom sheet built with the platform's native bottom sheet component, not a custom one. | SCR-BTN-045 |
 
@@ -67,7 +71,7 @@ Default is listed first and is locked. Saved mappings follow, sorted by name. Th
 | The picker must list Default first, then saved mappings by name, and select the last-used one. See `CFG-015` to `CFG-019`. | SCR-BTN-011 |
 | Default must show as locked. It cannot be overwritten, renamed, or deleted. See `CFG-020`. | SCR-BTN-012 |
 | The selected mapping must show "Unsaved changes" in words when its mappings differ from what is saved. See `CFG-021`. | SCR-BTN-013 |
-| The app must disable buttons that do not apply instead of hiding them. See `CFG-037`. | SCR-BTN-014 |
+| The app must disable buttons that do not apply instead of hiding them. See `CFG-037`. A disabled button that is the screen's main action, such as **Save**, must keep its accent shape and label colors at the disabled opacity. It must not turn gray like a secondary button. | SCR-BTN-014 |
 | The picker must offer **Import a mapping**. See `CFG-030`. | SCR-BTN-015 |
 | On desktop the picker must offer **Open folder**. See `CFG-034`. | SCR-BTN-016 |
 | On phone the picker must offer **Share** in its place. Sharing a mapping hands the mapping's file to the system share sheet. | SCR-BTN-017 |
@@ -100,7 +104,7 @@ Default is listed first and is locked. Saved mappings follow, sorted by name. Th
 | Importing a mapping made for a different controller must ask whether to use it with this controller. See `CFG-033`. | SCR-BTN-028 |
 | Importing a mapping whose name is used must ask for a new name, filled in with a suggestion such as "Climbing (2)". See `CFG-032`. | SCR-BTN-029 |
 | After a successful import the app must show "Saved a copy to your mappings." with an Undo. See `CFG-031`. | SCR-BTN-030 |
-| Settings must offer **Delete all saved mappings**, stating the count and that it can't be undone. See `CFG-035` and [Settings and help](settings-help.md). | SCR-BTN-031 |
+| Settings must offer **Delete all saved mappings**, stating the count and that it can't be undone. See `CFG-035` and [Settings](settings.md). | SCR-BTN-031 |
 
 ??? note "Edge cases"
     - The saved configurations spec describes the notice and the dialog buttons in its own words ("configuration", "Don't save"). The words in this page are the UI words and are used in the app.
@@ -118,7 +122,7 @@ It opens as a sheet on a phone, and as a side panel on a landscape screen. Funct
 | **Riding** | Shift up (harder gear), Shift down (easier gear), Steer left, Steer right, Brake |
 | **Zwift buttons** | Ride On, Power-up |
 | **Menus** | Navigate up, Navigate down, Navigate left, Navigate right, Select, Back |
-| **This app** | Functions that are the app's own: the optional **Switch window size** |
+| **This app** | Functions that are the app's own. The group has none today, so the picker leaves it out. |
 | **Nothing** | No action |
 
 | Hint | Where |
@@ -135,7 +139,7 @@ It opens as a sheet on a phone, and as a side panel on a landscape screen. Funct
 | Functions must use the real Zwift Ride names. The picker must not list invented functions such as "U-turn" or "Camera view". | SCR-BTN-033 |
 | Each function must be a radio choice (`FunctionItem_{function}`) with one short line saying what it does, such as "Shift up, harder gear". | SCR-BTN-034 |
 | Navigate up, Navigate down, Ride On, and Power-up must show their hint. | SCR-BTN-035 |
-| **This app** must list only functions the app really implements. It may list **Switch window size** (Full, then Float, then Mini), which must not be shown as a Zwift function. | SCR-BTN-036 |
+| **This app** must list only functions the app really implements, and must not show them as Zwift functions. When the app implements none, the picker must leave the group out. | SCR-BTN-036 |
 | The sheet or panel must trap focus, and Esc must close it. See [Accessibility](../ux/accessibility.md). | SCR-BTN-037 |
 | Choosing a function must apply right away to the current mapping and show "Unsaved changes". | SCR-BTN-038 |
 
@@ -147,18 +151,52 @@ It opens as a sheet on a phone, and as a side panel on a landscape screen. Funct
 
 **What it is for:** show analog inputs live and let you map each direction.
 
-Sticks and triggers are analog. A small tilt steers a little. A light squeeze brakes a little. The tab shows each stick's live position with its dead zone, one row per direction, and live trigger fill.
+Sticks and triggers are analog. A small tilt steers a little. A light squeeze brakes a little. The tab lists the same kind of rows as the Buttons tab, in the same two columns that reflow with the window: the left side down the first column and the right side down the second. Each side has its trigger, its stick click, and one row per direction. The controller illustration shows where each stick is. A trigger's row shows how far it is pulled.
 
 | Rule | ID |
 |---|---|
-| Each stick must show its live position and the dead zone. | SCR-BTN-039 |
-| Each stick must have a row per direction (left, right, up, down) and each stick click must have its own row. | SCR-BTN-040 |
-| Each trigger must show a live fill. | SCR-BTN-041 |
-| The screen must show a brake caution: "Even a light squeeze can stop you." It must show where you choose or assign the brake function. | SCR-BTN-042 |
+| The controller illustration must show each stick's live position (UX-V-060). The tab must not draw a separate stick graph. | SCR-BTN-039 |
+| The tab must list its rows like the Buttons tab, one row per input in the same columns. In order, the rows are the trigger, the stick click, and the stick up, down, left, and right, with the left side in the first column and the right side in the second. The tab must not group rows in cards. | SCR-BTN-040 |
+| A trigger's row must fill its chip with the accent from left to right in proportion to the pull, from 0 to 100 percent, with the label staying readable. A pulled trigger must not light its whole chip. | SCR-BTN-041 |
+| The brake caution, "Even a light squeeze can stop you.", must appear with the Brake function in the function picker. | SCR-BTN-042 |
 | **Advanced** (dead zones and curves) must be a section at the bottom of this tab. | SCR-BTN-043 |
 
 ??? note "Edge cases"
     Per-mapping dead zones or curves are out of scope in the saved configurations spec. Dead zones are global.
+
+## Button names by controller
+
+**What it is for:** call each input what is printed on the controller in your hand.
+
+The app has one set of inputs for every controller, so only the name changes. The controller kind comes from the controller resolver (CTRL-011 to CTRL-015). Each input has a short name for chips, such as "L1", and a full name for sentences, such as "the L1 button". Xbox and unknown controllers use the Xbox names. The Joy-Con kinds use the Switch names.
+
+| Input | Xbox and unknown | PlayStation | Switch |
+|---|---|---|---|
+| A input (south on Xbox and PlayStation) | A | ✕, Cross button | A |
+| B input (east on Xbox and PlayStation) | B | ○, Circle button | B |
+| X input (west on Xbox and PlayStation) | X | □, Square button | X |
+| Y input (north on Xbox and PlayStation) | Y | △, Triangle button | Y |
+| Left and right bumpers | LB, RB (Left bumper, Right bumper) | L1, R1 (L1 button, R1 button) | L, R (L button, R button) |
+| Left and right triggers | LT, RT (Left trigger, Right trigger) | L2, R2 (L2 button, R2 button) | ZL, ZR (ZL button, ZR button) |
+| Left and right stick clicks | LS click, RS click (Left stick click, Right stick click) | L3, R3 (L3 button, R3 button) | Left stick, Right stick (Left stick click, Right stick click) |
+| Small left button | View (View button) | Share, or Create on a DualSense (Share button, Create button) | Minus (Minus button) |
+| Small right button | Menu (Menu button) | Options (Options button) | Plus (Plus button) |
+
+Where a cell has two parts, the short name comes first, and the full name follows in brackets or after the comma. An Xbox face button's short and full names are "A" and "A button", and the same pattern holds for the other face buttons in every family. The D-pad directions and stick tilts are named the same on every controller. The Guide button is not an input the app reads, so it has no name here.
+
+SDL reports the face buttons of an Xbox or PlayStation controller by position: the A input is the south button, which is Cross on a PlayStation controller. The app asks SDL to report a Switch controller's face buttons by the label printed on them, so the A input is the button labeled A, which sits in the east position. That is why a face button has the same letter on Xbox and Switch, and why the Switch column does not swap A with B or X with Y.
+
+| Rule | ID |
+|---|---|
+| Every input the app reads must have a short name and a full name in every family, in the table above. | SCR-BTN-049 |
+| A chip, the picker's heading, and the setup, Try a shift, and Ride screens must show an input's short name in the selected controller's family, for example "L1" on a PlayStation controller and "LB" on an Xbox controller. | SCR-BTN-050 |
+| A sentence and a screen reader name must use the full name, for example "Got it. That's the Circle button." | SCR-BTN-051 |
+| An unknown or generic controller must use the Xbox names. The Joy-Con kinds must use the Switch names. | SCR-BTN-052 |
+| A Switch controller's face buttons must be named by the label printed on them (A, B, X, and Y for the inputs of the same letter), because the app asks SDL to report them that way. | SCR-BTN-053 |
+| The rows on the Buttons screen and the function picker must use the selected controller's family. When you select a controller of another family, the names change with it. | SCR-BTN-054 |
+| Where a screen names the pressed button, it must use the family of the controller that was pressed. | SCR-BTN-055 |
+
+*Example: you select a DualSense. The A row reads "✕" and its name is "Cross button". The Menu row reads "Options". You select an Xbox controller, and the same rows read "A" and "Menu".*
 
 ## Controller input on these screens
 
@@ -170,7 +208,7 @@ A controller press lights the matching row. Dialogs work with touch, mouse, and 
 |---|---|
 | `ButtonsMappingPicker`, `ButtonsSaveButton`, `ButtonsSaveAsButton` | Top of the screen |
 | `ButtonsRow_{input}` | List rows |
-| `ButtonsControllerImage` | Illustration |
+| `ButtonsControllerImage` | Illustration. Its name includes the controller kind, for example "Your Xbox controller". |
 | `FunctionItem_{function}` | Function picker |
 | `MappingItem_{id}` | A saved mapping in the picker (the mapping's GUID) |
-| `DialogPrimaryButton`, `DialogSecondaryButton`, `DialogCancelButton` | Dialogs |
+| `MessageDialogPrimaryButton`, `MessageDialogSecondaryButton`, `MessageDialogCloseButton` | Message dialogs |

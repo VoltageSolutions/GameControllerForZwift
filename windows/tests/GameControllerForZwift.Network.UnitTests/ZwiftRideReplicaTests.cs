@@ -65,10 +65,10 @@ public class ZwiftRideReplicaTests
     {
         using var pair = await LoopbackPair.CreateAsync();
         var session = new DirectConnectSession(pair.Server, ZwiftRideProfile.CreateServices(), NewProtocol(), NullLogger.Instance, "test");
-        var run = session.RunAsync();
+        var run = session.RunAsync(TestContext.Current.CancellationToken);
 
         var burst = Steps.SelectMany(s => DirectConnectMessage.Create(s.Id, s.Seq, 0, Hex(s.Req)).Encode()).ToArray();
-        await pair.Client.WriteAsync(burst);
+        await pair.Client.WriteAsync(burst, TestContext.Current.CancellationToken);
 
         var messages = await pair.ReadMessagesAsync(Steps.Length + Notifications.Length);
         Assert.Equal(Steps.Length + Notifications.Length, messages.Count);
@@ -89,7 +89,7 @@ public class ZwiftRideReplicaTests
             Assert.Equal(Cat(Notifications[i].Uuid, Hex(Notifications[i].Data)), notes[i].Payload);
 
         await session.DisposeAsync();
-        await run.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing | ConfigureAwaitOptions.ContinueOnCapturedContext);
+        await run.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing | ConfigureAwaitOptions.ContinueOnCapturedContext);
     }
 
     [Fact]
@@ -135,16 +135,16 @@ public class ZwiftRideReplicaTests
 
         using var pair = await LoopbackPair.CreateAsync();
         var session = new DirectConnectSession(pair.Server, services, NewProtocol(), NullLogger.Instance, "test");
-        var run = session.RunAsync();
-        await pair.Client.WriteAsync(DirectConnectMessage.Create(5, 1, 0, Cat(Zwift2, new byte[] { 1 })).Encode());
+        var run = session.RunAsync(TestContext.Current.CancellationToken);
+        await pair.Client.WriteAsync(DirectConnectMessage.Create(5, 1, 0, Cat(Zwift2, new byte[] { 1 })).Encode(), TestContext.Current.CancellationToken);
         var ack = await pair.ReadMessagesAsync(1);
         Assert.Equal(Zwift2, ack[0].Payload);
 
-        Assert.True(await session.NotifyAsync(ZwiftRideUuids.AsyncOut, ZwiftControlProtocol.BuildKeyPadFrame(ZwiftRideButton.None), false));
+        Assert.True(await session.NotifyAsync(ZwiftRideUuids.AsyncOut, ZwiftControlProtocol.BuildKeyPadFrame(ZwiftRideButton.None), false, TestContext.Current.CancellationToken));
         var note = await pair.ReadMessagesAsync(1);
         Assert.Equal(Cat(Zwift2, Hex("2308ffffffff0f")), note[0].Payload);
 
         await session.DisposeAsync();
-        await run.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing | ConfigureAwaitOptions.ContinueOnCapturedContext);
+        await run.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing | ConfigureAwaitOptions.ContinueOnCapturedContext);
     }
 }

@@ -11,7 +11,10 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
     /// </summary>
     public sealed partial class ButtonRowViewModel : ObservableObject
     {
+        private const double TriggerAxisMax = 32767.0;
+
         private readonly ZwiftFunctionSelectorViewModel _selector;
+        private ControllerKind _kind;
 
         /// <summary>True while the row is the selected one (SCR-BTN-005).</summary>
         [ObservableProperty]
@@ -42,11 +45,30 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
         /// <summary>The row's automation ID, <c>ButtonsRow_{input}</c>.</summary>
         public string AutomationId => "ButtonsRow_" + Info.Key;
 
-        /// <summary>The short label, for example RB.</summary>
-        public string Chip => Localizer.Get(Info.ChipKey);
+        /// <summary>The kind of the selected controller, which decides the names (SCR-BTN-054).</summary>
+        public ControllerKind Kind
+        {
+            get => _kind;
+            set
+            {
+                if (_kind == value)
+                {
+                    return;
+                }
 
-        /// <summary>The spoken name, for example Right bumper.</summary>
-        public string InputName => Localizer.Get(Info.NameKey);
+                _kind = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(Chip));
+                OnPropertyChanged(nameof(InputName));
+                OnPropertyChanged(nameof(AccessibleName));
+            }
+        }
+
+        /// <summary>The short label in the controller's own words, for example RB or L1.</summary>
+        public string Chip => ControllerButtonNames.ShortName(Kind, Info.Input);
+
+        /// <summary>The spoken name in the controller's own words, for example Right bumper or R1 button.</summary>
+        public string InputName => ControllerButtonNames.FullName(Kind, Info.Input);
 
         /// <summary>The function mapped to the input.</summary>
         public ZwiftFunction Function => _selector.SelectedZwiftFunction;
@@ -62,6 +84,17 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
 
         /// <summary>True while the input is pressed on the controller.</summary>
         public bool IsPressed => _selector.IsPressed;
+
+        /// <summary>True for the two analog triggers, whose row fills as the trigger is pulled (SCR-BTN-041).</summary>
+        public bool IsAnalogTrigger => Info.Input is ControllerInput.LeftTrigger or ControllerInput.RightTrigger;
+
+        /// <summary>How far the trigger is pulled, 0 to 1, or 0 for any other input.</summary>
+        public double PullRatio => Info.Input switch
+        {
+            ControllerInput.LeftTrigger => Math.Clamp(_selector.ControllerData.LeftTrigger / TriggerAxisMax, 0.0, 1.0),
+            ControllerInput.RightTrigger => Math.Clamp(_selector.ControllerData.RightTrigger / TriggerAxisMax, 0.0, 1.0),
+            _ => 0.0,
+        };
 
         /// <summary>The live controller state, for the stick and trigger drawings.</summary>
         public ControllerData ControllerData => _selector.ControllerData;
@@ -82,6 +115,7 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
                     break;
                 case nameof(ZwiftFunctionSelectorViewModel.IsPressed):
                     OnPropertyChanged(nameof(IsPressed));
+                    OnPropertyChanged(nameof(PullRatio));
                     break;
             }
         }
