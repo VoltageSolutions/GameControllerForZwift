@@ -161,8 +161,29 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
                 Window.Top = -20000;
                 Window.Width = size.Width;
                 Window.Height = size.Height;
+
+                // Windows keeps a window within the size of the machine's display, so on a runner with a small
+                // display the desktop size would shrink and change the layout. This lets the window take any size.
+                var helper = new System.Windows.Interop.WindowInteropHelper(Window);
+                System.Windows.Interop.HwndSource.FromHwnd(helper.EnsureHandle()).AddHook(AllowAnySize);
+
                 Window.Show();
                 Pump();
+            }
+
+            private static IntPtr AllowAnySize(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
+            {
+                const int WmGetMinMaxInfo = 0x0024;
+
+                // MINMAXINFO holds five points of two ints each; the fifth, at byte 32, is the largest size a user can drag.
+                const int MaxTrackSizeOffset = 32;
+                if (message == WmGetMinMaxInfo)
+                {
+                    System.Runtime.InteropServices.Marshal.WriteInt32(lParam, MaxTrackSizeOffset, 16000);
+                    System.Runtime.InteropServices.Marshal.WriteInt32(lParam, MaxTrackSizeOffset + 4, 16000);
+                }
+
+                return IntPtr.Zero;
             }
 
             public void Pump()
