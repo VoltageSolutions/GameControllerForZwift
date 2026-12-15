@@ -1,7 +1,7 @@
 ---
 id: SPEC-UX-VISUAL
 title: Visual system
-last-updated: 2026-12-13
+last-updated: 2026-12-14
 ---
 
 # Visual system
@@ -21,7 +21,7 @@ On Windows the tokens live in `Resources/Theme/Tokens.Dark.xaml` and `Tokens.Lig
 |---|---|---|---|
 | `bg` | Screen background | <span style="font-family:var(--md-code-font-family, ui-monospace, Consolas, monospace);background:#141312;color:#F5F2EC;padding:2px 8px;border-radius:8px">#141312</span> | <span style="font-family:var(--md-code-font-family, ui-monospace, Consolas, monospace);background:#FAF8F4;color:#1F1B16;padding:2px 8px;border-radius:8px">#FAF8F4</span> |
 | `surface` | Cards and rows | <span style="font-family:var(--md-code-font-family, ui-monospace, Consolas, monospace);background:#1F1D1B;color:#F5F2EC;padding:2px 8px;border-radius:8px">#1F1D1B</span> | <span style="font-family:var(--md-code-font-family, ui-monospace, Consolas, monospace);background:#FFFFFF;color:#1F1B16;padding:2px 8px;border-radius:8px">#FFFFFF</span> |
-| `surface-2` | Secondary buttons, chips, keycaps | <span style="font-family:var(--md-code-font-family, ui-monospace, Consolas, monospace);background:#2A2826;color:#F5F2EC;padding:2px 8px;border-radius:8px">#2A2826</span> | <span style="font-family:var(--md-code-font-family, ui-monospace, Consolas, monospace);background:#F1EDE6;color:#1F1B16;padding:2px 8px;border-radius:8px">#F1EDE6</span> |
+| `surface-2` | Secondary buttons, chips, keycaps, rows inside a card | <span style="font-family:var(--md-code-font-family, ui-monospace, Consolas, monospace);background:#2A2826;color:#F5F2EC;padding:2px 8px;border-radius:8px">#2A2826</span> | <span style="font-family:var(--md-code-font-family, ui-monospace, Consolas, monospace);background:#F1EDE6;color:#1F1B16;padding:2px 8px;border-radius:8px">#F1EDE6</span> |
 | `text` | Body text | <span style="font-family:var(--md-code-font-family, ui-monospace, Consolas, monospace);background:#F5F2EC;color:#1F1B16;padding:2px 8px;border-radius:8px">#F5F2EC</span> | <span style="font-family:var(--md-code-font-family, ui-monospace, Consolas, monospace);background:#1F1B16;color:#F5F2EC;padding:2px 8px;border-radius:8px">#1F1B16</span> |
 | `muted` | Secondary text | <span style="font-family:var(--md-code-font-family, ui-monospace, Consolas, monospace);background:#ABA59C;color:#141312;padding:2px 8px;border-radius:8px">#ABA59C</span> | <span style="font-family:var(--md-code-font-family, ui-monospace, Consolas, monospace);background:#655E55;color:#FFFFFF;padding:2px 8px;border-radius:8px">#655E55</span> |
 | `accent` | Fill for the one main action | <span style="font-family:var(--md-code-font-family, ui-monospace, Consolas, monospace);background:#ED7600;color:#1F1B16;padding:2px 8px;border-radius:8px">#ED7600</span> | <span style="font-family:var(--md-code-font-family, ui-monospace, Consolas, monospace);background:#ED7600;color:#1F1B16;padding:2px 8px;border-radius:8px">#ED7600</span> |
@@ -363,6 +363,7 @@ Settings, Help and feedback, About, and Support share one layout, so a person wh
 | Rule | ID |
 |---|---|
 | A row that does something must be one button, at least 64 px high, radius 20, on `surface` with the soft shadow. It must show a title (17, weight 700), an optional line under it (14, `muted`), and at its right edge a chevron when it opens another screen or an arrow out of a box when it opens something outside the app. The whole row must be the target. | UX-V-045 |
+| A row inside a card must use `surface-2` with no shadow, in both themes, so it stands apart from the card without a shadow. Its text stays `text`. | UX-V-072 |
 | A row that deletes something must show its title in `err`. A disabled row must use `surface-2` and `muted`, with no shadow. | UX-V-046 |
 | A label over a group of rows must be 17, weight 700, `muted`, with 4 px of indent. | UX-V-047 |
 | A choice among a few labeled options, such as Appearance, must be a segmented track: pills on `surface-2`, with the chosen pill raised on `surface`. | UX-V-048 |

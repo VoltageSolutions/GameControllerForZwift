@@ -14,7 +14,7 @@
             <Border Style="{StaticResource Surface.Card}" VerticalAlignment="Top">
                 <controls:Stack Gap="{DynamicResource Layout.CardGap}">
                     <TextBlock Style="{StaticResource Text.Title}" Text="{loc:Loc SetupNetworkAsks}" AutomationProperties.HeadingLevel="Level2" />
-                    <Border Style="{StaticResource Surface.Row}">
+                    <Border Style="{StaticResource Surface.Row.Inset}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -30,7 +30,7 @@
                             </Viewbox>
                         </Grid>
                     </Border>
-                    <Border Style="{StaticResource Surface.Row}">
+                    <Border Style="{StaticResource Surface.Row.Inset}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />

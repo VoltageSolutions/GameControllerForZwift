@@ -1,7 +1,7 @@
 ---
 id: SPEC-UX-STY
 title: Style system
-last-updated: 2026-12-13
+last-updated: 2026-12-14
 ---
 
 # Style system
@@ -54,6 +54,7 @@ Each component maps to a rule in the [visual system](visual-system.md) and to a 
 | Section | A group label over its rows. | UX-V-047 |
 | Card | A surface for a group of content. | UX-V-018, UX-V-022, UX-V-023 |
 | ActionRow | A row that does something. | UX-V-045, UX-V-046 |
+| Inset row | A row inside a card. | UX-V-072 |
 | Chip | A pill for a keycap or a short label. | UX-V-016 |
 | StatusChip | A chip with a status dot and words. | UX-V-056, UX-V-057 |
 | StatusDot | An 8 px dot in `ok` or `err`. | UX-V-055, UX-V-056 |
@@ -134,6 +135,7 @@ The tokens and components live in the WPF app under `windows/src/Presentation/Ga
 | Components | Section | `Controls/Section.cs` | `Section` |
 | Components | Card | `Controls/Card.cs`, `Resources/Surfaces.xaml` | `Card`, `Surface.Card` |
 | Components | ActionRow | `Controls/ActionRow.cs`, `Resources/Controls.xaml` | `ActionRow`, `ActionRow.Danger` |
+| Components | Inset row | `Resources/Surfaces.xaml` | `Surface.Row.Inset` |
 | Components | Chip | `Resources/Surfaces.xaml`, `Resources/Components.xaml` | `Surface.Chip`, `Chip.Key`, `Chip.Live` |
 | Components | StatusChip | `Controls/StatusChip.cs`, `Resources/Components.xaml` | `StatusChip` |
 | Components | StatusDot | `Controls/StatusDot.cs`, `Resources/Components.xaml` | `StatusDot` |
