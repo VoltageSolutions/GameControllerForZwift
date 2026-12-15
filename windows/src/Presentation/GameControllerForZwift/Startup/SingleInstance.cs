@@ -65,7 +65,6 @@ namespace GameControllerForZwift.UI.WPF.Startup
 
             return null;
         }
-        }
 
         /// <summary>
         /// Calls <paramref name="onActivate"/> on a thread-pool thread each time a later copy starts. Call it once.
