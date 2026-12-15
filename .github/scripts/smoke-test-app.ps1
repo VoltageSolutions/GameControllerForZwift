@@ -59,10 +59,10 @@ Write-Host "Executable:                                $ExePath"
 Write-Host "Executable PE machine type:                $(Get-PeMachine $ExePath)"
 Write-Host "DOTNET_ROOT_X64 / DOTNET_ROOT:             '$env:DOTNET_ROOT_X64' / '$env:DOTNET_ROOT'"
 
-# Logs go to <exe dir>\logs. A single-file build may report its extraction folder instead, so look there as a fallback.
+# Logs go to %LOCALAPPDATA%\GameControllerForZwift\logs (AppDataPaths.LogsFolder). Only a log written after the start
+# counts, so logs of earlier runs in the same folder do not.
 $logDirs = @(
-    (Join-Path $exeDir 'logs'),
-    (Join-Path $env:TEMP '.net')
+    (Join-Path $env:LOCALAPPDATA 'GameControllerForZwift\logs')
 )
 $started = Get-Date
 $proc = Start-Process -FilePath $ExePath -WorkingDirectory $exeDir -PassThru
@@ -80,11 +80,7 @@ try {
             break
         }
         if (-not $log) {
-            $log = Find-NewestLog -Dirs @($logDirs[0]) -Since $started.AddSeconds(-2)
-            if (-not $log -and (Test-Path $logDirs[1])) {
-                $log = Get-ChildItem -Path $logDirs[1] -Recurse -Filter 'app-*.log' -File -ErrorAction SilentlyContinue |
-                    Where-Object { $_.LastWriteTime -ge $started.AddSeconds(-2) } | Select-Object -First 1
-            }
+            $log = Find-NewestLog -Dirs $logDirs -Since $started.AddSeconds(-2)
         }
         if ($log) {
             $text = Read-LogText $log.FullName

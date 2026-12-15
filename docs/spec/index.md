@@ -29,6 +29,7 @@ Start with the TL;DR. Then read the sections you care about. Each section opens 
 |---|---|---|
 | [Saved configurations](features/saved-configurations.md) | `CFG` | Save, reload, rename, delete, import, and share mappings. |
 | [Controller detection](features/controller-detection.md) | `CTRL` | How the controller list follows controllers as they connect and disconnect, and which one is selected, and what kind each one is. |
+| [Installer](features/installer.md) | `INST` | The setup wizard, upgrades, uninstall, start at sign-in, and one running copy at a time. |
 
 ### UX
 
