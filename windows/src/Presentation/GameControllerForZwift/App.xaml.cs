@@ -34,7 +34,7 @@ namespace GameControllerForZwift
 
         // Held while the app runs, so a second start brings this window back instead (INST-041). One per process, like
         // the app itself.
-        private static SingleInstance? _singleInstance;
+        private SingleInstance? _singleInstance;
 
         protected override void OnStartup(StartupEventArgs e)
         {

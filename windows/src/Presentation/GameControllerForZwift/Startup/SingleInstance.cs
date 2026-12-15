@@ -37,17 +37,30 @@ namespace GameControllerForZwift.UI.WPF.Startup
         public static SingleInstance? TryClaim(string name)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(name);
-            var activate = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\" + name + "-activate");
-            var mutex = new Mutex(initiallyOwned: true, @"Local\" + name, out bool createdNew);
-            if (createdNew)
+            EventWaitHandle? activate = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\" + name + "-activate");
+            Mutex? mutex = null;
+            try
             {
-                return new SingleInstance(mutex, activate);
-            }
+                mutex = new Mutex(initiallyOwned: true, @"Local\" + name, out bool createdNew);
+                if (createdNew)
+                {
+                    var claim = new SingleInstance(mutex, activate);
 
-            activate.Set();
-            activate.Dispose();
-            mutex.Dispose();
-            return null;
+                    // The claim owns both handles now, so the finally block leaves them open.
+                    mutex = null;
+                    activate = null;
+                    return claim;
+                }
+
+                activate.Set();
+                return null;
+            }
+            finally
+            {
+                // Closes the handles when this copy doesn't keep them, also when signaling or creating the mutex throws.
+                mutex?.Dispose();
+                activate?.Dispose();
+            }
         }
 
         /// <summary>
