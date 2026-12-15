@@ -20,6 +20,10 @@ namespace GameControllerForZwift.UI.WPF.Startup
             _activate = activate;
         }
 
+        // The event a later copy sets to ask the running copy to bring its window back.
+        private static EventWaitHandle ActivateEvent(string name) =>
+            new(false, EventResetMode.AutoReset, @"Local\" + name + "-activate");
+
         /// <summary>
         /// The name for this user: the app name and the user's SID. The names live in the session's Local\ namespace,
         /// so another user, or the same user in another session, runs a copy of their own.
@@ -37,30 +41,30 @@ namespace GameControllerForZwift.UI.WPF.Startup
         public static SingleInstance? TryClaim(string name)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(name);
-            EventWaitHandle? activate = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\" + name + "-activate");
-            Mutex? mutex = null;
-            try
+            var mutex = new Mutex(initiallyOwned: true, @"Local\" + name, out bool createdNew);
+            if (createdNew)
             {
-                mutex = new Mutex(initiallyOwned: true, @"Local\" + name, out bool createdNew);
-                if (createdNew)
+                try
                 {
-                    var claim = new SingleInstance(mutex, activate);
-
-                    // The claim owns both handles now, so the finally block leaves them open.
-                    mutex = null;
-                    activate = null;
-                    return claim;
+                    return new SingleInstance(mutex, ActivateEvent(name));
                 }
+                catch
+                {
+                    // The claim never took the mutex over, so close it here.
+                    mutex.Dispose();
+                    throw;
+                }
+            }
 
-                activate.Set();
-                return null;
-            }
-            finally
+            // Another copy holds the name: wake it, then close both handles, also when signaling throws.
+            using (mutex)
+            using (EventWaitHandle activate = ActivateEvent(name))
             {
-                // Closes the handles when this copy doesn't keep them, also when signaling or creating the mutex throws.
-                mutex?.Dispose();
-                activate?.Dispose();
+                activate.Set();
             }
+
+            return null;
+        }
         }
 
         /// <summary>
