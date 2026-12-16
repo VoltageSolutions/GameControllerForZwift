@@ -116,6 +116,12 @@
                                 <TextBlock Style="{StaticResource Text.Caption}" Text="Radius 32, card padding" />
                             </controls:Stack>
                         </Border>
+                        <Border Style="{StaticResource Surface.Floating}" Width="{StaticResource Size.PickerMinWidth}">
+                            <controls:Stack>
+                                <TextBlock Style="{StaticResource Text.RowTitle}" Text="Floating panel" />
+                                <TextBlock Style="{StaticResource Text.Caption}" Text="Card radius, no shadow" />
+                            </controls:Stack>
+                        </Border>
                     </controls:Stack>
                     <Border Style="{StaticResource Surface.Row}" MaxWidth="{StaticResource Size.SideColumn}" HorizontalAlignment="Left">
                         <Grid>

@@ -12,6 +12,7 @@ using GameControllerForZwift.UI.WPF;
 using GameControllerForZwift.UI.WPF.Controls;
 using GameControllerForZwift.UI.WPF.Dialogs;
 using GameControllerForZwift.UI.WPF.Navigation;
+using GameControllerForZwift.UI.WPF.Overlay;
 using GameControllerForZwift.UI.WPF.Startup;
 using GameControllerForZwift.UI.WPF.Theme;
 using GameControllerForZwift.UI.WPF.ViewModels;
@@ -75,6 +76,7 @@ namespace GameControllerForZwift
 
             mainWindow.Show();
             _singleInstance.ListenForActivation(() => Dispatcher.InvokeAsync(mainWindow.BringBack));
+            ServiceProvider.GetRequiredService<OverlayService>().Shell = mainWindow;
 
             // Refresh configuration lists when files change outside the app (CFG-006). Created here, on the UI thread, so
             // its notifications are posted back to this thread.
@@ -200,6 +202,13 @@ namespace GameControllerForZwift
             // their state (for example the selected controller) is kept when the user leaves a page and comes back.
             // Views are not registered: the ViewCache in MainWindow creates one view per page view model.
             services.AddSingleton<MainWindowViewModel>();
+
+            // The mini overlay (docs/spec/screens/overlay.md). The service opens its window when asked, so the view model
+            // and the window are not built until then.
+            services.AddSingleton<OverlayViewModel>();
+            services.AddSingleton(provider => new OverlayService(() =>
+                new OverlayWindow(provider.GetRequiredService<OverlayViewModel>(), provider.GetRequiredService<IAppSettingsStore>())));
+            services.AddSingleton<IOverlayService>(provider => provider.GetRequiredService<OverlayService>());
             services.AddSingleton<ZwiftStatus>();
             services.AddSingleton<RideViewModel>();
             services.AddSingleton<ConnectionsViewModel>();

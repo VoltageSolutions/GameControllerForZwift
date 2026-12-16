@@ -236,6 +236,13 @@
     <sys:Double x:Key="Opacity.Disabled">0.5</sys:Double>
     <sys:Double x:Key="Opacity.Selected">0.22</sys:Double>
     <sys:Double x:Key="Opacity.Art.Faded">0.35</sys:Double>
+    <sys:Double x:Key="Opacity.Overlay.Faded">0.5</sys:Double>
+
+    <!-- The mini overlay (SCR-OVL-001, SCR-OVL-013): its size, its padding, and its distance from the screen edge. -->
+    <sys:Double x:Key="Size.Overlay.Width">320</sys:Double>
+    <sys:Double x:Key="Size.Overlay.Height">120</sys:Double>
+    <Thickness x:Key="Inset.Overlay">16</Thickness>
+    <sys:Double x:Key="Size.Overlay.Margin">24</sys:Double>
 
     <!-- Icons by place (UX-V-054). -->
     <sys:Double x:Key="Size.Icon.Nav">22</sys:Double>

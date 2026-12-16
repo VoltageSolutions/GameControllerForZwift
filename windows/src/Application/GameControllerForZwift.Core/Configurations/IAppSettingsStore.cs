@@ -74,5 +74,11 @@ namespace GameControllerForZwift.Core.Configurations
 
         /// <summary>Records whether first run has finished (SCR-SETUP-040).</summary>
         void SetFirstRunFinished(bool finished);
+
+        /// <summary>Returns where the mini overlay was last left, or null if it has not been moved (SCR-OVL-012).</summary>
+        OverlayPosition? GetOverlayPosition();
+
+        /// <summary>Records where the mini overlay was left (SCR-OVL-012).</summary>
+        void SetOverlayPosition(OverlayPosition position);
     }
 }
