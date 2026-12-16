@@ -1,3 +1,4 @@
+using GameControllerForZwift.WPF.Logging;
 using GameControllerForZwift.Core;
 using GameControllerForZwift.Core.Configurations;
 using GameControllerForZwift.Core.Controller;
@@ -93,7 +94,8 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
                 services.AddSingleton<SupportViewModel>();
                 services.AddSingleton(_ => new SettingsViewModel(_context.Store, _context.Settings, _context.Dialogs, theme));
                 services.AddSingleton(sp => new HelpViewModel(
-                    _context.Dialogs, sp.GetRequiredService<INavigationService>(), Path.Join(Path.GetTempPath(), "GameControllerForZwift.Screenshots", "logs"), restartSetup: () => { }));
+                    _context.Dialogs, sp.GetRequiredService<INavigationService>(), Path.Join(Path.GetTempPath(), "GameControllerForZwift.Screenshots", "logs"), restartSetup: () => { },
+                    settings: _context.Settings, logLevels: new LogLevelSwitch()));
                 services.AddSingleton<StyleGalleryViewModel>();
                 services.AddSingleton(_ => new NetworkStartup(() => Task.CompletedTask, NullLogger<NetworkStartup>.Instance));
                 services.AddSingleton(sp => new SetupFlowViewModel(

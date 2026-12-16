@@ -39,6 +39,7 @@ nav = [
       "spec/features/saved-configurations.md",
       "spec/features/controller-detection.md",
       "spec/features/installer.md",
+      "spec/features/logging.md",
     ] },
     { "UX" = [
       "spec/ux/index.md",

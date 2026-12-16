@@ -1,6 +1,7 @@
 using GameControllerForZwift.UI.WPF;
 using GameControllerForZwift.UI.WPF.Navigation;
 using GameControllerForZwift.UI.WPF.ViewModels;
+using GameControllerForZwift.WPF.Logging;
 using NSubstitute;
 
 namespace GameControllerForZwift.UI.WPF.Tests.ViewModels
@@ -59,6 +60,43 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels
 
             Assert.True(Directory.Exists(logs));
             Assert.Equal([logs], _context.Dialogs.OpenedFolders);
+        }
+
+        [Fact]
+        public void SCRHELP010_DetailedLogsShowsOnlyWhereItCanBeKept()
+        {
+            Assert.False(Create().CanChangeDetailedLogs);
+            Assert.False(Create().DetailedLogs);
+
+            var viewModel = new HelpViewModel(_context.Dialogs, _navigation, settings: _context.Settings, logLevels: new LogLevelSwitch());
+
+            Assert.True(viewModel.CanChangeDetailedLogs);
+        }
+
+        [Fact]
+        public void LOG005_SCRHELP010_DetailedLogsAppliesRightAwayAndIsKept()
+        {
+            var levels = new LogLevelSwitch();
+            var viewModel = new HelpViewModel(_context.Dialogs, _navigation, settings: _context.Settings, logLevels: levels);
+            Assert.False(viewModel.DetailedLogs);
+
+            viewModel.DetailedLogs = true;
+
+            Assert.True(levels.Detailed);
+            Assert.True(_context.Settings.GetDetailedLogs());
+
+            viewModel.DetailedLogs = false;
+
+            Assert.False(levels.Detailed);
+            Assert.False(_context.Settings.GetDetailedLogs());
+        }
+
+        [Fact]
+        public void LOG005_DetailedLogsStartsAsTheSwitchIs()
+        {
+            var viewModel = new HelpViewModel(_context.Dialogs, _navigation, settings: _context.Settings, logLevels: new LogLevelSwitch(detailed: true));
+
+            Assert.True(viewModel.DetailedLogs);
         }
 
         [Fact]

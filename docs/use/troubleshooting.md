@@ -33,15 +33,17 @@ When the app closes normally, it tells the network that Voltage Gamepad is leavi
 
 ## Find and share the log file
 
-The app writes a log file every time it starts. It is in the `logs` folder of the app's data folder, whether you installed the app or unpacked a zip:
+The app writes one log file per day. It is in the `logs` folder of the app's data folder, whether you installed the app or unpacked a zip:
 
 ```text
-%LOCALAPPDATA%\GameControllerForZwift\logs\app-yyyyMMdd-HHmmss.log
+%LOCALAPPDATA%\GameControllerForZwift\logs\gcfz-YYYYMMDD.log
 ```
 
 I can open that folder from **Help and feedback**: I click the **...** menu, then **Help and feedback**, then **Open log folder**.
 
-The file name holds the date and time the app started, for example `app-20260314-183005.log`. The newest file is the one you want.
+The file name holds the date, for example `gcfz-20260314.log`. The newest file is the one you want. The app deletes files older than 14 days.
+
+If I ask for more detail, I turn on **Detailed logs** on the same screen, repeat the problem, and then share the log.
 
 To share it:
 
@@ -50,6 +52,6 @@ To share it:
 3. Attach the log file to the issue.
 
 !!! note "What is in the log"
-    The log records what the app sends to and receives from Zwift, plus the local network addresses it advertises on. Have a quick look before you share it publicly, and remove anything you would rather keep private.
+    The log records when controllers and Zwift connect, and any errors. With **Detailed logs** on, it also records each button press and what the app sends to Zwift. The app hides network addresses, MAC addresses, and your Windows user name. Have a quick look before you share it publicly, and remove anything you would rather keep private.
 
-The app also writes important messages to the Windows Event Log (under **Windows Logs**, then **Application**).
+The app also writes warnings and errors to the Windows Event Log, if Windows lets it create the event source without administrator rights (under **Windows Logs**, then **Application**).

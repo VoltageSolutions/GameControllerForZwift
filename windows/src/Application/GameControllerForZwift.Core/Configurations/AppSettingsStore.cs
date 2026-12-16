@@ -18,6 +18,7 @@ namespace GameControllerForZwift.Core.Configurations
         private const string RideStatsProperty = "rideStats";
         private const string DonationAskShownProperty = "donationAskShown";
         private const string FirstRunFinishedProperty = "firstRunFinished";
+        private const string DetailedLogsProperty = "detailedLogs";
         private static readonly JsonSerializerOptions WriteOptions = new() { WriteIndented = true };
 
         private readonly IFileService _fileService;
@@ -209,6 +210,24 @@ namespace GameControllerForZwift.Core.Configurations
             {
                 var root = Load();
                 root[FirstRunFinishedProperty] = finished;
+                Write(root);
+            }
+        }
+
+        public bool GetDetailedLogs()
+        {
+            lock (_sync)
+            {
+                return Load()[DetailedLogsProperty] is JsonValue v && v.TryGetValue<bool>(out var detailed) && detailed;
+            }
+        }
+
+        public void SetDetailedLogs(bool detailed)
+        {
+            lock (_sync)
+            {
+                var root = Load();
+                root[DetailedLogsProperty] = detailed;
                 Write(root);
             }
         }

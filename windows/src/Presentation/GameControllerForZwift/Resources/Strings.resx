@@ -982,8 +982,16 @@
     <comment>Row on the Help and feedback screen that opens the folder with the log files.</comment>
   </data>
   <data name="HelpOpenLogsDescription" xml:space="preserve">
-    <value>Check the log before you share it publicly. It lists local network addresses.</value>
-    <comment>Line under Open log folder. Warns that the log has private details.</comment>
+    <value>Network addresses and your user name are hidden in the log. Still check it before you share it publicly.</value>
+    <comment>Line under Open log folder. Tells people to check the log for private details before they share it.</comment>
+  </data>
+  <data name="HelpDetailedLogs" xml:space="preserve">
+    <value>Detailed logs</value>
+    <comment>Label of the switch on the Help and feedback screen that adds technical detail to the log file.</comment>
+  </data>
+  <data name="HelpDetailedLogsDescription" xml:space="preserve">
+    <value>Adds technical detail to the log, such as every button press. Turn it on when I ask for it.</value>
+    <comment>Line under the Detailed logs switch. "I" is the maintainer of the app, who asks for logs in bug reports.</comment>
   </data>
   <data name="HelpReport" xml:space="preserve">
     <value>Report a problem</value>

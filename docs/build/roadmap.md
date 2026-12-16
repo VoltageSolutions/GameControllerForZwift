@@ -14,13 +14,6 @@ Today the network code is covered by unit and integration tests, and the final c
 
 A small always-on-top window that shows the last press and connection problems over a full-screen Zwift. On Windows it would also have a notification-area mode, with an icon and a toast for problems.
 
-## Better logging
-
-- One place that configures all log providers (Event Log and file).
-- Consistent categories, levels and structured messages across the app.
-- Log retention, so old log files are cleaned up.
-- A clear rule for what is logged by default and what only at Debug level.
-
 ## Native arm64 builds (SDL3)
 
 The app ships for x64 only and runs on Windows on ARM through emulation. A native arm64 build needs a native SDL library. SDL3 publishes official arm64 Windows binaries and SDL2 does not, so the plan is to move the gamepad code to SDL3 and then add an arm64 build to CI and releases.

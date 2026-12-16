@@ -60,6 +60,10 @@ namespace GameControllerForZwift
             // Build the service provider
             ServiceProvider = serviceCollection.BuildServiceProvider();
 
+            // The facts a bug report needs (LOG-040).
+            StartupLog.Write(
+                ServiceProvider.GetRequiredService<ILogger<App>>(), AppVersion.Current, ServiceProvider.GetRequiredService<LogLevelSwitch>().Detailed);
+
             // Color tokens for the appearance, before the first frame (SCR-SET-001: Match Windows by default).
             string? savedAppearance = ServiceProvider.GetRequiredService<IAppSettingsStore>().GetAppearance();
             ServiceProvider.GetRequiredService<ThemeService>().Apply(
@@ -124,24 +128,9 @@ namespace GameControllerForZwift
 
         private static void ConfigureServices(IServiceCollection services)
         {
-            // Standard .NET Event Logging
-            //services.AddLogging(configure =>
-            //{
-            //    configure.AddDebug();
-            //    configure.AddEventLog();
-            //});
-
-            // Register custom event logging
-            services.AddLogging(configure =>
-            {
-                //configure.ClearProviders(); // Optional: Removes default logging providers if you only want your custom one.
-                configure.AddCustomEventLogProvider(); // Add your custom provider
-                configure.SetMinimumLevel(LogLevel.Information);
-                configure.AddFileLogger(AppDataPaths.LogsFolder);
-                configure.AddFilter<FileLoggerProvider>("GameControllerForZwift.Network", LogLevel.Debug);
-                // Logs when each controller removal is detected and how long SDL took to report it.
-                configure.AddFilter<FileLoggerProvider>("GameControllerForZwift.Gamepad.SDL2.SDL2InputService", LogLevel.Debug);
-            });
+            // Logging (docs/spec/features/logging.md). Detailed logs is read here, before the settings store exists.
+            var logLevels = new LogLevelSwitch(new AppSettingsStore(new FileService(), AppDataPaths.SettingsFile).GetDetailedLogs());
+            services.AddLogging(configure => configure.AddAppLogging(new LoggingOptions(AppDataPaths.LogsFolder, logLevels)));
 
             services.AddSingleton<IFileService, FileService>();
             services.AddSingleton<IInputService, SDL2InputService>();
@@ -214,7 +203,8 @@ namespace GameControllerForZwift
             services.AddSingleton<SettingsViewModel>();
             services.AddSingleton(provider => new HelpViewModel(
                 provider.GetRequiredService<IDialogService>(), provider.GetRequiredService<INavigationService>(),
-                restartSetup: () => provider.GetRequiredService<FirstRun>().Restart()));
+                restartSetup: () => provider.GetRequiredService<FirstRun>().Restart(),
+                settings: provider.GetRequiredService<IAppSettingsStore>(), logLevels: provider.GetRequiredService<LogLevelSwitch>()));
             services.AddTransient<ZwiftFunctionSelectorViewModel>();
 
             // First run (docs/spec/screens/setup.md) and the start of the network side.

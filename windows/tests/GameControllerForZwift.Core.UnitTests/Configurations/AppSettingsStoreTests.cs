@@ -139,6 +139,21 @@ namespace GameControllerForZwift.Core.Tests.Configurations
         }
 
         [Fact]
+        public void LOG005_DetailedLogs_IsOffUntilTurnedOnAndIsKept()
+        {
+            var store = new AppSettingsStore(new FileService(), _path);
+            Assert.False(store.GetDetailedLogs());
+
+            store.SetAppearance("Dark");
+            store.SetDetailedLogs(true);
+            Assert.True(new AppSettingsStore(new FileService(), _path).GetDetailedLogs());
+            Assert.Equal("Dark", store.GetAppearance());
+
+            store.SetDetailedLogs(false);
+            Assert.False(new AppSettingsStore(new FileService(), _path).GetDetailedLogs());
+        }
+
+        [Fact]
         public void SCRRIDE031_DonationAsk_IsNotShownUntilRecordedAndThenStaysShown()
         {
             var store = new AppSettingsStore(new FileService(), _path);
