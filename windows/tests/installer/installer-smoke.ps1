@@ -114,7 +114,7 @@ function Wait-Until([scriptblock]$Condition, [int]$Seconds) {
 # True when a log written since $Since shows that SDL2 initialized and listed devices (the app is up).
 function Test-AppLog([datetime]$Since) {
     if (-not (Test-Path -LiteralPath $logsDir)) { return $false }
-    foreach ($f in @(Get-ChildItem -LiteralPath $logsDir -Filter 'app-*.log' -File | Where-Object { $_.LastWriteTime -ge $Since })) {
+    foreach ($f in @(Get-ChildItem -LiteralPath $logsDir -Filter 'gcfz-*.log' -File | Where-Object { $_.LastWriteTime -ge $Since })) {
         $fs = [IO.File]::Open($f.FullName, 'Open', 'Read', 'ReadWrite')
         try { $text = [IO.StreamReader]::new($fs).ReadToEnd() } finally { $fs.Dispose() }
         if ($text -match 'SDL2 initialized successfully\.' -and $text -match '(No game controllers found\.|SDL2 reports \d+ joystick device\(s\)\.)') { return $true }

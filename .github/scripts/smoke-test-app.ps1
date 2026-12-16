@@ -36,7 +36,7 @@ function Get-PeMachine([string] $Path) {
 function Find-NewestLog([string[]] $Dirs, [datetime] $Since) {
     foreach ($d in $Dirs) {
         if (-not (Test-Path $d)) { continue }
-        $f = Get-ChildItem -Path $d -Filter 'app-*.log' -File -ErrorAction SilentlyContinue |
+        $f = Get-ChildItem -Path $d -Filter 'gcfz-*.log' -File -ErrorAction SilentlyContinue |
             Where-Object { $_.LastWriteTime -ge $Since } |
             Sort-Object LastWriteTime -Descending | Select-Object -First 1
         if ($f) { return $f }
@@ -95,7 +95,7 @@ try {
             $proc.Refresh()
             if ($proc.HasExited) { $failure = "The app started but exited $StableSeconds s later with exit code $($proc.ExitCode)." }
         } elseif (-not $log) {
-            $failure = "No app-*.log appeared in '$($logDirs[0])' within $TimeoutSeconds s."
+            $failure = "No gcfz-*.log appeared in '$($logDirs[0])' within $TimeoutSeconds s."
         } else {
             $failure = "Log '$($log.FullName)' did not show the expected lines within $TimeoutSeconds s (need '$initPattern' and one of: $($enumPatterns -join ' | '))."
         }
