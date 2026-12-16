@@ -134,7 +134,7 @@ public sealed partial class DirectConnectSession : IAsyncDisposable
 
     private Task SendNotificationFrameAsync(BleUuid characteristic, byte[] data, CancellationToken ct)
     {
-        if (characteristic == ZwiftRideUuids.AsyncOut && data.Length > 0 && data[0] == 0x23 && _logger.IsEnabled(LogLevel.Information))
+        if (characteristic == ZwiftRideUuids.AsyncOut && data.Length > 0 && data[0] == 0x23 && _logger.IsEnabled(LogLevel.Debug))
         {
             var keypadHex = Convert.ToHexString(data);
             var keypadDecoded = ZwiftControlProtocol.DescribeKeyPadFrame(data);
@@ -377,7 +377,7 @@ public sealed partial class DirectConnectSession : IAsyncDisposable
     [LoggerMessage(Level = LogLevel.Debug, Message = "DIRCON session {Name} socket ended")]
     private partial void LogSocketEnded(Exception exception, string name);
 
-    [LoggerMessage(Level = LogLevel.Information, Message = "TX 0x23 keypad {Hex} => {Decoded}")]
+    [LoggerMessage(Level = LogLevel.Debug, Message = "TX 0x23 keypad {Hex} => {Decoded}")]
     private partial void LogTxKeypad(string hex, string decoded);
 
     [LoggerMessage(Level = LogLevel.Debug, Message = "DIRCON {Name} TX {MsgId} seq=0 resp=0 uuid={Uuid} value={Value}")]

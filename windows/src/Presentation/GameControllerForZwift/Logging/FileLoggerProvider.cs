@@ -1,54 +1,68 @@
+using System.Globalization;
 using System.IO;
 using System.Text;
-using Microsoft.Extensions.DependencyInjection;
+using System.Threading.Channels;
 using Microsoft.Extensions.Logging;
 
 namespace GameControllerForZwift.WPF.Logging;
 
-/// <summary>Minimal thread-safe file logger: one timestamped line per entry, flushed immediately.</summary>
+/// <summary>
+/// Writes one log file per day (LOG-010). Entries are queued and written on a background thread, so logging never blocks
+/// the caller, and a line that cannot be written is dropped (LOG-014, LOG-015).
+/// </summary>
 public sealed class FileLoggerProvider : ILoggerProvider
 {
-    private readonly object _gate = new();
-    private readonly StreamWriter _writer;
+    /// <summary>How many entries wait to be written. When the queue is full, the oldest entry is dropped.</summary>
+    private const int QueueCapacity = 10_000;
 
-    /// <summary>Full path of the log file being written.</summary>
-    public string FilePath { get; }
+    private static readonly TimeSpan FlushTimeout = TimeSpan.FromSeconds(2);
 
-    /// <summary>Opens (creating directories as needed) <paramref name="filePath"/> for append.</summary>
-    public FileLoggerProvider(string filePath)
+    private readonly string _directory;
+    private readonly LogLevelSwitch _levels;
+    private readonly LogRedactor _redactor;
+    private readonly TimeProvider _time;
+    private readonly Channel<Entry> _queue = Channel.CreateBounded<Entry>(
+        new BoundedChannelOptions(QueueCapacity) { FullMode = BoundedChannelFullMode.DropOldest, SingleReader = true });
+    private readonly Task _pump;
+
+    /// <summary>Creates the provider. It first deletes old files (LOG-012, LOG-013), then starts the background writer.</summary>
+    /// <param name="directory">The logs folder. It is created when the first entry is written.</param>
+    /// <param name="levels">Decides which levels are logged.</param>
+    /// <param name="redactor">Masks private details.</param>
+    /// <param name="time">The clock, or null for the system clock.</param>
+    public FileLoggerProvider(string directory, LogLevelSwitch levels, LogRedactor redactor, TimeProvider? time = null)
     {
-        FilePath = filePath;
-        var dir = Path.GetDirectoryName(Path.GetFullPath(filePath));
-        if (!string.IsNullOrEmpty(dir))
-            Directory.CreateDirectory(dir);
-        var stream = new FileStream(filePath, FileMode.Append, FileAccess.Write, FileShare.ReadWrite);
-        _writer = new StreamWriter(stream, new UTF8Encoding(false)) { AutoFlush = true };
+        ArgumentException.ThrowIfNullOrWhiteSpace(directory);
+        ArgumentNullException.ThrowIfNull(levels);
+        ArgumentNullException.ThrowIfNull(redactor);
+        _directory = directory;
+        _levels = levels;
+        _redactor = redactor;
+        _time = time ?? TimeProvider.System;
+
+        LogRetention.Apply(directory, _time.GetUtcNow(), LogRetention.MaxAge, LogRetention.MaxBytes);
+        _pump = Task.Run(PumpAsync);
     }
 
-    /// <inheritdoc />
-    public ILogger CreateLogger(string categoryName) => new FileLogger(this, ShortName(categoryName));
+    /// <summary>Returns the name of the log file for a local date (LOG-010).</summary>
+    /// <param name="localDate">The local date of the entry.</param>
+    /// <returns>For example <c>gcfz-20261215.log</c>.</returns>
+    public static string FileNameFor(DateTime localDate) => "gcfz-" + localDate.ToString("yyyyMMdd", CultureInfo.InvariantCulture) + ".log";
 
     /// <inheritdoc />
+    public ILogger CreateLogger(string categoryName) => new FileLogger(this, categoryName);
+
+    /// <summary>Writes what is waiting, then closes the file. It waits at most two seconds (LOG-015).</summary>
     public void Dispose()
     {
-        lock (_gate)
+        _queue.Writer.TryComplete();
+        try
         {
-            try { _writer.Dispose(); } catch (IOException) { /* nothing to report to if the log file itself fails */ }
+            _pump.Wait(FlushTimeout);
         }
-    }
-
-    private static string ShortName(string category)
-    {
-        int i = category.LastIndexOf('.');
-        return i >= 0 && i < category.Length - 1 ? category[(i + 1)..] : category;
-    }
-
-    private void Write(string line)
-    {
-        lock (_gate)
+        catch (AggregateException)
         {
-            try { _writer.WriteLine(line); }
-            catch (Exception ex) when (ex is IOException or ObjectDisposedException) { /* logging must never throw; the log file is closed or unwritable */ }
+            // The writer failed. There is nowhere left to report that.
         }
     }
 
@@ -63,45 +77,97 @@ public sealed class FileLoggerProvider : ILoggerProvider
         _ => "???",
     };
 
-    private sealed class FileLogger : ILogger
+    private static void Close(StreamWriter? writer)
     {
-        private readonly FileLoggerProvider _owner;
-        private readonly string _category;
-
-        public FileLogger(FileLoggerProvider owner, string category)
+        try
         {
-            _owner = owner;
-            _category = category;
+            writer?.Dispose();
+        }
+        catch (IOException)
+        {
+            // Nothing to report to if the log file itself fails.
+        }
+    }
+
+    private void Enqueue(string category, LogLevel level, string message, Exception? exception)
+    {
+        DateTime now = _time.GetLocalNow().DateTime;
+        var line = new StringBuilder();
+        line.Append(now.ToString("yyyy-MM-dd HH:mm:ss.fff", CultureInfo.InvariantCulture))
+            .Append(' ').Append(LevelText(level))
+            .Append(' ').Append(category)
+            .Append(": ").Append(message);
+        if (exception is not null)
+        {
+            line.AppendLine().Append(exception);
         }
 
+        _queue.Writer.TryWrite(new Entry(now, _redactor.Redact(line.ToString())));
+    }
+
+    private async Task PumpAsync()
+    {
+        StreamWriter? writer = null;
+        string? openFile = null;
+        try
+        {
+            await foreach (Entry entry in _queue.Reader.ReadAllAsync().ConfigureAwait(false))
+            {
+                try
+                {
+                    string name = FileNameFor(entry.Time);
+                    if (writer is null || name != openFile)
+                    {
+                        Close(writer);
+                        writer = null;
+                        openFile = null;
+                        Directory.CreateDirectory(_directory);
+                        writer = new StreamWriter(
+                            new FileStream(Path.Join(_directory, name), FileMode.Append, FileAccess.Write, FileShare.ReadWrite),
+                            new UTF8Encoding(false)) { AutoFlush = true };
+                        openFile = name;
+                    }
+
+                    await writer.WriteLineAsync(entry.Text).ConfigureAwait(false);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ObjectDisposedException or NotSupportedException or ArgumentException)
+                {
+                    // The line is dropped (LOG-014). The next line tries the file again.
+                    Close(writer);
+                    writer = null;
+                    openFile = null;
+                }
+            }
+        }
+        finally
+        {
+            Close(writer);
+        }
+    }
+
+    private readonly record struct Entry(DateTime Time, string Text);
+
+    private sealed class FileLogger(FileLoggerProvider owner, string category) : ILogger
+    {
         public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
 
-        public bool IsEnabled(LogLevel logLevel) => logLevel != LogLevel.None;
+        public bool IsEnabled(LogLevel logLevel) => owner._levels.IsEnabled(category, logLevel);
 
         public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
         {
             if (!IsEnabled(logLevel))
+            {
                 return;
-            var sb = new StringBuilder();
-            sb.Append(DateTime.Now.ToString("yyyy-MM-dd'T'HH:mm:ss.fff", System.Globalization.CultureInfo.InvariantCulture))
-              .Append(' ').Append(LevelText(logLevel))
-              .Append(' ').Append(_category)
-              .Append(": ").Append(formatter(state, exception));
-            if (exception is not null)
-                sb.Append(Environment.NewLine).Append(exception);
-            _owner.Write(sb.ToString());
-        }
-    }
-}
+            }
 
-/// <summary>Registration helpers for <see cref="FileLoggerProvider"/>.</summary>
-public static class FileLoggerExtensions
-{
-    /// <summary>Adds a file logger writing <c>app-yyyyMMdd-HHmmss.log</c> into <paramref name="directory"/>.</summary>
-    public static ILoggingBuilder AddFileLogger(this ILoggingBuilder builder, string directory)
-    {
-        var path = Path.Join(directory, $"app-{DateTime.Now:yyyyMMdd-HHmmss}.log");
-        builder.Services.AddSingleton<ILoggerProvider>(new FileLoggerProvider(path));
-        return builder;
+            try
+            {
+                owner.Enqueue(category, logLevel, formatter(state, exception), exception);
+            }
+            catch (Exception ex) when (ex is FormatException or InvalidOperationException or ArgumentException)
+            {
+                // A message that cannot be formatted is dropped. Logging never throws (LOG-014).
+            }
+        }
     }
 }

@@ -62,7 +62,7 @@ namespace GameControllerForZwift.Network.Mdns
                     try
                     {
                         var questions = string.Join(", ", e.Message.Questions.Select(q => $"{q.Name} {q.Type}"));
-                        LogQuery(e.RemoteEndPoint, questions);
+                        LogQuery(questions);
                     }
                     catch (Exception ex) { LogQueryLoggingFailed(ex); }
                 };
@@ -87,8 +87,8 @@ namespace GameControllerForZwift.Network.Mdns
                 _serviceProfile = profile;
                 if (_logger.IsEnabled(LogLevel.Information))
                 {
-                    var addressList = string.Join(", ", addresses);
-                    LogAdvertising(profile.InstanceName, profile.ServiceName, port, addressList);
+                    // The addresses are private, so the log only counts them.
+                    LogAdvertising(profile.InstanceName, profile.ServiceName, port, addresses.Count);
                 }
             }
         }
@@ -269,8 +269,8 @@ namespace GameControllerForZwift.Network.Mdns
         [LoggerMessage(Level = LogLevel.Warning, Message = "mDNS: no usable IPv4 address found; Zwift will not be able to resolve this device.")]
         private partial void LogNoIpv4Address();
 
-        [LoggerMessage(Level = LogLevel.Debug, Message = "mDNS query from {Remote}: {Questions}")]
-        private partial void LogQuery(IPEndPoint remote, string questions);
+        [LoggerMessage(Level = LogLevel.Debug, Message = "mDNS query: {Questions}")]
+        private partial void LogQuery(string questions);
 
         [LoggerMessage(Level = LogLevel.Debug, Message = "mDNS query logging failed.")]
         private partial void LogQueryLoggingFailed(Exception exception);
@@ -281,8 +281,8 @@ namespace GameControllerForZwift.Network.Mdns
         [LoggerMessage(Level = LogLevel.Debug, Message = "mDNS probe failed; continuing.")]
         private partial void LogProbeFailed(Exception exception);
 
-        [LoggerMessage(Level = LogLevel.Information, Message = "mDNS: advertising '{Name}' ({Service}:{Port}) at {Addresses}")]
-        private partial void LogAdvertising(DomainName name, DomainName service, int port, string addresses);
+        [LoggerMessage(Level = LogLevel.Information, Message = "mDNS: advertising '{Name}' ({Service}:{Port}) on {AddressCount} address(es)")]
+        private partial void LogAdvertising(DomainName name, DomainName service, int port, int addressCount);
 
         [LoggerMessage(Level = LogLevel.Information, Message = "mDNS: goodbye (TTL 0) sent.")]
         private partial void LogGoodbyeSent();

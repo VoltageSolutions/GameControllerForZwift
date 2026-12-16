@@ -74,5 +74,11 @@ namespace GameControllerForZwift.Core.Configurations
 
         /// <summary>Records whether first run has finished (SCR-SETUP-040).</summary>
         void SetFirstRunFinished(bool finished);
+
+        /// <summary>Returns whether Detailed logs is on. False if unset (LOG-005).</summary>
+        bool GetDetailedLogs();
+
+        /// <summary>Records whether Detailed logs is on (LOG-005).</summary>
+        void SetDetailedLogs(bool detailed);
     }
 }

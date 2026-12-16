@@ -13,6 +13,7 @@ public sealed partial class DirectConnectServer : IZwiftRideLink
     private readonly ILogger<DirectConnectServer> _logger;
     private readonly TimeSpan _keepAliveInterval;
     private readonly object _lock = new();
+    private int _sessionCount;
 
     private TcpListener? _listener;
     private CancellationTokenSource? _cts;
@@ -201,7 +202,8 @@ public sealed partial class DirectConnectServer : IZwiftRideLink
             }
 
             try { client.NoDelay = true; } catch (SocketException) { /* NoDelay is only an optimisation */ }
-            string remote = client.Client.RemoteEndPoint?.ToString() ?? "unknown";
+            // The client's address is private, so the log only numbers the sessions.
+            string remote = $"#{Interlocked.Increment(ref _sessionCount)}";
             LogClientConnected(remote);
 
             var protocol = new ZwiftControlProtocol(_logger, () => { lock (_lock) return _batteryPercent; });
@@ -338,7 +340,7 @@ public sealed partial class DirectConnectServer : IZwiftRideLink
     [LoggerMessage(Level = LogLevel.Warning, Message = "DIRCON accept failed")]
     private partial void LogAcceptFailed(Exception exception);
 
-    [LoggerMessage(Level = LogLevel.Information, Message = "DIRCON client connected from {Remote}")]
+    [LoggerMessage(Level = LogLevel.Information, Message = "Zwift connected (DIRCON session {Remote})")]
     private partial void LogClientConnected(string remote);
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Replacing previous DIRCON client")]
@@ -347,7 +349,7 @@ public sealed partial class DirectConnectServer : IZwiftRideLink
     [LoggerMessage(Level = LogLevel.Debug, Message = "DIRCON session {Remote} ended with error")]
     private partial void LogSessionError(Exception exception, string remote);
 
-    [LoggerMessage(Level = LogLevel.Information, Message = "DIRCON client {Remote} disconnected")]
+    [LoggerMessage(Level = LogLevel.Information, Message = "Zwift disconnected (DIRCON session {Remote})")]
     private partial void LogClientDisconnected(string remote);
 
     [LoggerMessage(Level = LogLevel.Information, Message = "DIRCON RideOn handshake completed (current session: {Current})")]

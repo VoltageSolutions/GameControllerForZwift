@@ -47,6 +47,17 @@
                     <controls:Stack Gap="{DynamicResource Layout.RowGap}">
                         <controls:ActionRow x:Name="OpenLogsButton" Title="{loc:Loc HelpOpenLogs}" Description="{loc:Loc HelpOpenLogsDescription}" Trailing="External"
                                             Command="{Binding OpenLogsFolderCommand}" AutomationProperties.AutomationId="HelpOpenLogsButton" />
+                        <!-- Detailed logs (SCR-HELP-010) -->
+                        <Border x:Name="DetailedLogsRow" Style="{StaticResource Surface.Row}"
+                                Visibility="{Binding CanChangeDetailedLogs, Converter={StaticResource BooleanToVisibility}}">
+                            <controls:Stack Gap="{StaticResource Space.4}" VerticalAlignment="Center">
+                                <CheckBox x:Name="DetailedLogsSwitch" Style="{StaticResource Switch}" IsChecked="{Binding DetailedLogs}"
+                                          AutomationProperties.Name="{loc:Loc HelpDetailedLogs}" AutomationProperties.AutomationId="HelpDetailedLogsToggle">
+                                    <TextBlock Style="{StaticResource Text.RowTitle}" Text="{loc:Loc HelpDetailedLogs}" />
+                                </CheckBox>
+                                <TextBlock Style="{StaticResource Text.RowCaption}" Text="{loc:Loc HelpDetailedLogsDescription}" />
+                            </controls:Stack>
+                        </Border>
                         <controls:ActionRow x:Name="ReportButton" Title="{loc:Loc HelpReport}" Description="{loc:Loc HelpReportDescription}" Trailing="External"
                                             Command="{Binding ReportProblemCommand}" AutomationProperties.AutomationId="HelpReportButton" />
                         <controls:ActionRow x:Name="FeedbackButton" Title="{loc:Loc HelpFeedback}" Description="{loc:Loc HelpFeedbackDescription}" Trailing="External"

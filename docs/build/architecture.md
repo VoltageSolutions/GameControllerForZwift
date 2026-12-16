@@ -83,13 +83,15 @@ flowchart LR
 
 ## Logging
 
-The app uses `Microsoft.Extensions.Logging` with two providers:
+The app uses `Microsoft.Extensions.Logging`. `AddAppLogging` (in `Logging/AppLoggingExtensions.cs`) is the one place that adds providers. The rules are in the [logging spec](../spec/features/logging.md).
 
 | Provider | Where it writes | Level |
 |---|---|---|
-| Event Log (`CustomMessageEventLogLoggerProvider`) | Windows Event Log, **Application** log | Information and above |
-| File (`FileLoggerProvider`) | `logs\app-yyyyMMdd-HHmmss.log` under `AppContext.BaseDirectory` (the folder of the exe) | Information and above, plus Debug for the `GameControllerForZwift.Network` categories |
+| Event Log (`CustomMessageEventLogLoggerProvider`) | Windows Event Log, **Application** log, source `GameControllerForZwift`, only if the source exists or can be created | Warning and above |
+| File (`FileLoggerProvider`) | `gcfz-YYYYMMDD.log` in `logs` under the data folder | Information and above, plus Debug for the app's own categories while **Detailed logs** is on |
 
-At Debug level the network code logs every Direct Connect message (message id, sequence, response code, characteristic UUID and value as hex), every keypad frame with a decoded summary, and the mDNS queries it hears. This makes the file log the first thing to ask for when a user reports a pairing problem.
+Both providers mask network addresses, MAC addresses, the user profile folder, and the Windows user name (`LogRedactor`). The file provider queues entries and writes them on a background thread, and `LogRetention` deletes files older than 14 days and the oldest files beyond 20 MB at startup.
+
+With **Detailed logs** on, the network code logs every Direct Connect message (message id, sequence, response code, characteristic UUID and value as hex), every keypad frame with a decoded summary, and the mDNS queries it hears. This makes the file log the first thing to ask for when a user reports a pairing problem.
 
 The Network library only references `Microsoft.Extensions.Logging.Abstractions` and uses source-generated `[LoggerMessage]` methods.
