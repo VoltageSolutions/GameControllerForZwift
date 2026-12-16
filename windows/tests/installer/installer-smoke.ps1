@@ -111,12 +111,25 @@ function Wait-Until([scriptblock]$Condition, [int]$Seconds) {
     return $false
 }
 
-# True when a log written since $Since shows that SDL2 initialized and listed devices (the app is up).
-function Test-AppLog([datetime]$Since) {
+# The size of each log file now, by path. The app writes one file per day, so a later run appends to the earlier file.
+function Get-LogSizes {
+    $sizes = @{}
+    if (Test-Path -LiteralPath $logsDir) {
+        foreach ($f in Get-ChildItem -LiteralPath $logsDir -Filter 'gcfz-*.log' -File) { $sizes[$f.FullName] = $f.Length }
+    }
+    return $sizes
+}
+
+# True when what a log gained since $Before shows that SDL2 initialized and listed devices (the app is up).
+function Test-AppLog([hashtable]$Before) {
     if (-not (Test-Path -LiteralPath $logsDir)) { return $false }
-    foreach ($f in @(Get-ChildItem -LiteralPath $logsDir -Filter 'gcfz-*.log' -File | Where-Object { $_.LastWriteTime -ge $Since })) {
+    foreach ($f in @(Get-ChildItem -LiteralPath $logsDir -Filter 'gcfz-*.log' -File)) {
+        $offset = if ($Before.ContainsKey($f.FullName)) { $Before[$f.FullName] } else { 0 }
         $fs = [IO.File]::Open($f.FullName, 'Open', 'Read', 'ReadWrite')
-        try { $text = [IO.StreamReader]::new($fs).ReadToEnd() } finally { $fs.Dispose() }
+        try {
+            [void]$fs.Seek($offset, 'Begin')
+            $text = [IO.StreamReader]::new($fs).ReadToEnd()
+        } finally { $fs.Dispose() }
         if ($text -match 'SDL2 initialized successfully\.' -and $text -match '(No game controllers found\.|SDL2 reports \d+ joystick device\(s\)\.)') { return $true }
     }
     return $false
@@ -124,9 +137,9 @@ function Test-AppLog([datetime]$Since) {
 
 # Starts the installed app and waits until its log shows it is up; an app that does not start fails the test.
 function Start-App([string[]]$Arguments = @()) {
-    $since = (Get-Date).AddSeconds(-2)
+    $before = Get-LogSizes
     $p = if ($Arguments.Count) { Start-Process -FilePath $appExe -ArgumentList $Arguments -PassThru } else { Start-Process -FilePath $appExe -PassThru }
-    $started = Wait-Until { Test-AppLog $since } 60
+    $started = Wait-Until { Test-AppLog $before } 60
     if (-not $started -and -not $p.HasExited) { $p.Kill() }
     Assert-That $started 'the installed app starts within 60 seconds'
     return $p

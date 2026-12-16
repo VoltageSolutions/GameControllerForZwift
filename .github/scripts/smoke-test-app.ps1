@@ -33,21 +33,35 @@ function Get-PeMachine([string] $Path) {
     }
 }
 
-function Find-NewestLog([string[]] $Dirs, [datetime] $Since) {
+# The size of each log file now, by path. The app writes one file per day, so a later run appends to the earlier file, and
+# Windows can report a stale last-write time for a file that is still open. The size tells what this run wrote.
+function Get-LogSizes([string[]] $Dirs) {
+    $sizes = @{}
+    foreach ($d in $Dirs) {
+        if (-not (Test-Path $d)) { continue }
+        foreach ($f in Get-ChildItem -Path $d -Filter 'gcfz-*.log' -File -ErrorAction SilentlyContinue) { $sizes[$f.FullName] = $f.Length }
+    }
+    return $sizes
+}
+
+function Find-NewestLog([string[]] $Dirs, [hashtable] $Before) {
     foreach ($d in $Dirs) {
         if (-not (Test-Path $d)) { continue }
         $f = Get-ChildItem -Path $d -Filter 'gcfz-*.log' -File -ErrorAction SilentlyContinue |
-            Where-Object { $_.LastWriteTime -ge $Since } |
-            Sort-Object LastWriteTime -Descending | Select-Object -First 1
+            Where-Object { $_.Length -gt $(if ($Before.ContainsKey($_.FullName)) { $Before[$_.FullName] } else { 0 }) } |
+            Sort-Object Name -Descending | Select-Object -First 1
         if ($f) { return $f }
     }
     return $null
 }
 
-function Read-LogText([string] $Path) {
+function Read-LogText([string] $Path, [long] $Offset = 0) {
     # The app keeps the file open with FileShare.ReadWrite, so open it the same way.
     $fs = [System.IO.File]::Open($Path, 'Open', 'Read', 'ReadWrite')
-    try { [System.IO.StreamReader]::new($fs).ReadToEnd() } finally { $fs.Dispose() }
+    try {
+        [void]$fs.Seek($Offset, 'Begin')
+        [System.IO.StreamReader]::new($fs).ReadToEnd()
+    } finally { $fs.Dispose() }
 }
 
 $ExePath = (Resolve-Path $ExePath).Path
@@ -65,6 +79,7 @@ $logDirs = @(
     (Join-Path $env:LOCALAPPDATA 'GameControllerForZwift\logs')
 )
 $started = Get-Date
+$before = Get-LogSizes $logDirs
 $proc = Start-Process -FilePath $ExePath -WorkingDirectory $exeDir -PassThru
 Write-Host "Started PID $($proc.Id)"
 
@@ -80,10 +95,10 @@ try {
             break
         }
         if (-not $log) {
-            $log = Find-NewestLog -Dirs $logDirs -Since $started.AddSeconds(-2)
+            $log = Find-NewestLog -Dirs $logDirs -Before $before
         }
         if ($log) {
-            $text = Read-LogText $log.FullName
+            $text = Read-LogText $log.FullName $(if ($before.ContainsKey($log.FullName)) { $before[$log.FullName] } else { 0 })
             if ($text -match $initPattern -and ($enumPatterns | Where-Object { $text -match $_ })) { $ok = $true; break }
         }
         Start-Sleep -Milliseconds 500
@@ -113,7 +128,7 @@ try {
 
 if ($log) {
     Write-Host "--- $($log.FullName) ---"
-    Write-Host (Read-LogText $log.FullName)
+    Write-Host (Read-LogText $log.FullName $(if ($before.ContainsKey($log.FullName)) { $before[$log.FullName] } else { 0 }))
     Write-Host '--- end of log ---'
 }
 Write-Host '::endgroup::'
