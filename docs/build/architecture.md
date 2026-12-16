@@ -66,6 +66,7 @@ All services are registered in `App.ConfigureServices` with `Microsoft.Extension
 | `MdnsAdvertiser` | `MdnsAdvertiser` |
 | `ZwiftRideOutputService` and `IOutputService` | The same `ZwiftRideOutputService` instance |
 | `IDataIntegrator` | `DataIntegrator` |
+| `IOverlayService` | `OverlayService`, which opens the mini overlay window when asked and keeps the main window out of the way while it shows ([Mini overlay](../spec/screens/overlay.md)) |
 | View models and `MainWindow` | Registered for constructor injection. Page view models are singletons. Views are created once by `ViewCache`. |
 
 ## Navigation

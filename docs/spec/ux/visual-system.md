@@ -265,6 +265,9 @@ The components take these sizes, state opacities, typefaces, and times from toke
 | Opacity of a choice under the pointer, of a disabled choice | 0.85, 0.5 |
 | Opacity of the accent tint of a selected row | 0.22 |
 | Opacity of a faded controller drawing | 0.35 |
+| Opacity of the faded mini overlay | 0.5 |
+| Mini overlay width, height | 320, 120 |
+| Mini overlay padding, distance from the screen edge | 16, 24 |
 | Body typeface, and the typeface of the system controls (UX-V-011) | Figtree, Figtree |
 | Monospace typeface | Consolas |
 

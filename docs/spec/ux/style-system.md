@@ -56,6 +56,7 @@ Each component maps to a rule in the [visual system](visual-system.md) and to a 
 | ActionRow | A row that does something. | UX-V-045, UX-V-046 |
 | Inset row | A row inside a card. | UX-V-072 |
 | Chip | A pill for a keycap or a short label. | UX-V-016 |
+| Floating panel | The surface of a small always-on-top window: `surface`, the card radius, and no shadow. | SCR-OVL-017, SCR-OVL-018 |
 | StatusChip | A chip with a status dot and words. | UX-V-056, UX-V-057 |
 | StatusDot | An 8 px dot in `ok` or `err`. | UX-V-055, UX-V-056 |
 | Stat | A number over a label. | UX-V-013 |
@@ -137,6 +138,7 @@ The tokens and components live in the WPF app under `windows/src/Presentation/Ga
 | Components | ActionRow | `Controls/ActionRow.cs`, `Resources/Controls.xaml` | `ActionRow`, `ActionRow.Danger` |
 | Components | Inset row | `Resources/Surfaces.xaml` | `Surface.Row.Inset` |
 | Components | Chip | `Resources/Surfaces.xaml`, `Resources/Components.xaml` | `Surface.Chip`, `Chip.Key`, `Chip.Live` |
+| Components | Floating panel | `Resources/Surfaces.xaml` | `Surface.Floating` |
 | Components | StatusChip | `Controls/StatusChip.cs`, `Resources/Components.xaml` | `StatusChip` |
 | Components | StatusDot | `Controls/StatusDot.cs`, `Resources/Components.xaml` | `StatusDot` |
 | Components | Stat | `Controls/Stat.cs`, `Resources/Components.xaml` | `Stat` |

@@ -62,6 +62,7 @@ nav = [
       "spec/screens/help.md",
       "spec/screens/credits.md",
       "spec/screens/support.md",
+      "spec/screens/overlay.md",
     ] },
   ] },
 ]
