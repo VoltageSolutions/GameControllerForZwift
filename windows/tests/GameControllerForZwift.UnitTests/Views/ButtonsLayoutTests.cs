@@ -25,9 +25,13 @@ namespace GameControllerForZwift.UI.WPF.Tests.Views
                     using var theme = new ThemeService();
                     theme.Apply(Appearance.Light);
                     using var harness = new ScreenCatalogTests.Harness(theme, true, 1, null);
-                    harness.Open(ScreenCatalogTests.Sizes.Single(size => size.Name == "desktop"));
+                    ScreenCatalogTests.WindowSize desktop = ScreenCatalogTests.Sizes.Single(size => size.Name == "desktop");
+                    harness.Open(desktop);
                     harness.Shell.SelectTab(ShellTab.Buttons);
                     harness.Pump();
+                    Assert.True(
+                        Math.Abs(harness.Window.ActualWidth - desktop.Width) < 1,
+                        $"The test window is {harness.Window.ActualWidth} wide instead of {desktop.Width}.");
                     test(Descendants<ControllerSetupPage>(harness.Window).Single());
                 }
                 finally
