@@ -85,6 +85,22 @@
     <value>About</value>
     <comment>More menu item that opens the About screen, which shows the app version and links to the Credits and License screens.</comment>
   </data>
+  <data name="MenuOverlay" xml:space="preserve">
+    <value>Mini overlay</value>
+    <comment>More menu item that opens a small always-on-top window with your last button press.</comment>
+  </data>
+  <data name="OverlayName" xml:space="preserve">
+    <value>Mini overlay</value>
+    <comment>Name of the mini overlay window for screen readers. The overlay is a small always-on-top window that shows the last button press.</comment>
+  </data>
+  <data name="OverlayCloseName" xml:space="preserve">
+    <value>Close mini overlay</value>
+    <comment>Screen reader name of the button that closes the mini overlay and brings the main window back.</comment>
+  </data>
+  <data name="RideOpenOverlay" xml:space="preserve">
+    <value>Open mini overlay</value>
+    <comment>Button on the Ride screen that opens the mini overlay, a small always-on-top window with your last button press.</comment>
+  </data>
   <data name="MenuSupport" xml:space="preserve">
     <value>Support this project</value>
     <comment>More menu item.</comment>

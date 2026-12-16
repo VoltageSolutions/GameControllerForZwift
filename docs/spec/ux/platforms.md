@@ -34,7 +34,7 @@ In the rules, "must", "should", and "may" have the meaning given in [how to read
 | **Pairing** | Companion-device dialog. Fallback is Bluetooth settings. | Hand off to Windows Bluetooth settings. | Instructions plus "Open Settings" (apps cannot pair). | Instructions. No universal settings link. |
 | **Background input** | Needs testing. | SDL background events on. | Not possible. Keep the screen open. | Works. May need udev rules or Flatpak device access. |
 | **Platform states to design** | None yet. | Double input if Zwift reads the gamepad too. | "Keep this screen open". | "Found your controller, but can't read it". "Steam is using your controller". |
-| **Extras** | None yet. | Start with Windows. Keyboard shortcuts (Enter, Ctrl+Shift+V). | System button glyphs (for example PlayStation R1 and ✕). | Logs and a supported-controller list for tinkerers. |
+| **Extras** | None yet. | Start with Windows. Keyboard shortcuts (Enter, Ctrl+Shift+V). The mini overlay ([Mini overlay](../screens/overlay.md)). | System button glyphs (for example PlayStation R1 and ✕). | Logs and a supported-controller list for tinkerers. |
 | **Donations** | Store rules apply. | A direct link is fine. | Check the current App Store rules on tips. | A direct link is fine. |
 
 | Rule | ID |

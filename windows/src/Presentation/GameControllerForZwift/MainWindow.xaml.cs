@@ -1,5 +1,6 @@
 using GameControllerForZwift.UI.WPF.Localization;
 using GameControllerForZwift.UI.WPF.Navigation;
+using GameControllerForZwift.UI.WPF.Overlay;
 using GameControllerForZwift.UI.WPF.Theme;
 using GameControllerForZwift.UI.WPF.ViewModels;
 using GameControllerForZwift.UI.WPF.Views;
@@ -16,7 +17,7 @@ namespace GameControllerForZwift.UI.WPF
     /// The window shell. It shows the view of the current page, places the tabs for the window width, and moves focus
     /// into and out of the More menu.
     /// </summary>
-    public partial class MainWindow : Window
+    public partial class MainWindow : Window, IShellWindow
     {
         // The window opens at a desktop size and does not go below a phone's.
 
@@ -46,6 +47,7 @@ namespace GameControllerForZwift.UI.WPF
             typeof(ControllerSetupViewModel), typeof(ConnectionsViewModel), typeof(CreditsViewModel), typeof(SettingsViewModel), typeof(SupportViewModel),
         ];
         private int _nextPageToPrepare;
+        private bool _isClosed;
 
         public MainWindow(MainWindowViewModel mainWindowViewModel, IServiceProvider serviceProvider)
         {
@@ -114,6 +116,12 @@ namespace GameControllerForZwift.UI.WPF
         /// </summary>
         public void BringBack()
         {
+            // A window that has closed cannot show again. This happens when the app quits while the overlay shows.
+            if (_isClosed)
+            {
+                return;
+            }
+
             if (WindowState == WindowState.Minimized)
             {
                 WindowState = WindowState.Normal;
@@ -125,6 +133,15 @@ namespace GameControllerForZwift.UI.WPF
             }
 
             Activate();
+        }
+
+        /// <summary>Minimizes the window to the taskbar. The mini overlay does this while it shows (SCR-OVL-010).</summary>
+        public void Minimize() => WindowState = WindowState.Minimized;
+
+        protected override void OnClosed(EventArgs e)
+        {
+            _isClosed = true;
+            base.OnClosed(e);
         }
 
         private void MinimizeWindow(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;

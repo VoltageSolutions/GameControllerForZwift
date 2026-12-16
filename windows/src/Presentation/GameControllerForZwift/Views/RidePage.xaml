@@ -64,6 +64,8 @@
                             </controls:Stack>
                         </Border>
                     </controls:Stack>
+                    <Button x:Name="OverlayButton" HorizontalAlignment="Left" Command="{Binding OpenOverlayCommand}"
+                            Content="{loc:Loc RideOpenOverlay}" AutomationProperties.AutomationId="RideOverlayButton" />
                 </controls:Stack>
 
                 <!-- The controller: its name and state, the two ways out without one, and the stats (SCR-RIDE-002, SCR-RIDE-003, SCR-RIDE-009). -->
@@ -157,6 +159,9 @@
                         </Style>
                     </TextBlock.Style>
                 </TextBlock>
+
+                <Button x:Name="RidingOverlayButton" HorizontalAlignment="Left" Command="{Binding OpenOverlayCommand}"
+                        Content="{loc:Loc RideOpenOverlay}" AutomationProperties.AutomationId="RideRidingOverlayButton" />
 
                 <ItemsControl x:Name="QuickReference" ItemsSource="{Binding QuickReference}" ItemsPanel="{StaticResource Ride.WrapPanel}" IsTabStop="False"
                               AutomationProperties.Name="{loc:Loc RideQuickReference}">

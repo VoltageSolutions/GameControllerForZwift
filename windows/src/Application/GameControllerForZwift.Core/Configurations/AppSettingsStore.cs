@@ -18,6 +18,7 @@ namespace GameControllerForZwift.Core.Configurations
         private const string RideStatsProperty = "rideStats";
         private const string DonationAskShownProperty = "donationAskShown";
         private const string FirstRunFinishedProperty = "firstRunFinished";
+        private const string OverlayPositionProperty = "overlayPosition";
         private static readonly JsonSerializerOptions WriteOptions = new() { WriteIndented = true };
 
         private readonly IFileService _fileService;
@@ -209,6 +210,37 @@ namespace GameControllerForZwift.Core.Configurations
             {
                 var root = Load();
                 root[FirstRunFinishedProperty] = finished;
+                Write(root);
+            }
+        }
+
+        public OverlayPosition? GetOverlayPosition()
+        {
+            lock (_sync)
+            {
+                if (Load()[OverlayPositionProperty] is not JsonObject position
+                    || position["left"] is not JsonValue left || !left.TryGetValue<double>(out var x) || !double.IsFinite(x)
+                    || position["top"] is not JsonValue top || !top.TryGetValue<double>(out var y) || !double.IsFinite(y))
+                {
+                    return null;
+                }
+
+                return new OverlayPosition(x, y);
+            }
+        }
+
+        public void SetOverlayPosition(OverlayPosition position)
+        {
+            ArgumentNullException.ThrowIfNull(position);
+            if (!double.IsFinite(position.Left) || !double.IsFinite(position.Top))
+            {
+                return;
+            }
+
+            lock (_sync)
+            {
+                var root = Load();
+                root[OverlayPositionProperty] = new JsonObject { ["left"] = position.Left, ["top"] = position.Top };
                 Write(root);
             }
         }

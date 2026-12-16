@@ -172,6 +172,15 @@
                             <TextBlock VerticalAlignment="Center" Text="{loc:Loc MenuSupport}" />
                         </controls:Stack>
                     </controls:MenuPillButton>
+                    <controls:MenuPillButton x:Name="MenuOverlayItem" Style="{StaticResource MenuPill}" Command="{Binding ViewModel.OpenOverlayCommand}"
+                            AutomationProperties.AutomationId="MenuOverlayItem" AutomationProperties.Name="{loc:Loc MenuOverlay}">
+                        <controls:Stack Orientation="Horizontal" Gap="{StaticResource Space.12}">
+                            <Viewbox Style="{StaticResource Shell.MenuIcon}">
+                                <Path Style="{StaticResource IconStroke}" Data="{StaticResource Icon.Overlay}" />
+                            </Viewbox>
+                            <TextBlock VerticalAlignment="Center" Text="{loc:Loc MenuOverlay}" />
+                        </controls:Stack>
+                    </controls:MenuPillButton>
                     <!-- Debug builds only: every component in each state, for development (docs/spec/ux/navigation.md). -->
                     <controls:MenuPillButton x:Name="MenuStyleGalleryItem" Style="{StaticResource MenuPill}" Command="{Binding ViewModel.OpenStyleGalleryCommand}"
                             AutomationProperties.AutomationId="MenuStyleGalleryItem" AutomationProperties.Name="{loc:Loc MenuStyleGallery}"

@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using GameControllerForZwift.UI.WPF.Localization;
 using GameControllerForZwift.UI.WPF.Navigation;
+using GameControllerForZwift.UI.WPF.Overlay;
 using GameControllerForZwift.UI.WPF.ViewModels;
 using GameControllerForZwift.UI.WPF.ViewModels.Setup;
 using System.ComponentModel;
@@ -73,14 +74,16 @@ namespace GameControllerForZwift.UI.WPF
 
         private readonly INavigationService _navigationService;
         private readonly ZwiftStatus _zwiftStatus;
+        private readonly IOverlayService? _overlay;
         private readonly bool _showsStyleGallery;
         private SetupFlowViewModel? _setup;
 
-        public MainWindowViewModel(INavigationService navigationService, ZwiftStatus? zwiftStatus = null)
+        public MainWindowViewModel(INavigationService navigationService, ZwiftStatus? zwiftStatus = null, IOverlayService? overlayService = null)
         {
             ArgumentNullException.ThrowIfNull(navigationService);
             _navigationService = navigationService;
             _navigationService.PropertyChanged += OnNavigationServicePropertyChanged;
+            _overlay = overlayService;
             _zwiftStatus = zwiftStatus ?? new ZwiftStatus();
             _zwiftStatus.PropertyChanged += OnZwiftStatusPropertyChanged;
             _showsStyleGallery = BuildInfo.IsDebug;
@@ -205,6 +208,14 @@ namespace GameControllerForZwift.UI.WPF
         {
             IsMoreMenuOpen = false;
             _navigationService.NavigateTo<SupportViewModel>();
+        }
+
+        /// <summary>Opens the mini overlay, which is its own window and not a pushed screen (SCR-OVL-008).</summary>
+        [RelayCommand]
+        private void OpenOverlay()
+        {
+            IsMoreMenuOpen = false;
+            _overlay?.Show();
         }
 
         /// <summary>First run, while it is showing. It replaces the whole shell, so there are no tabs and no More button.</summary>

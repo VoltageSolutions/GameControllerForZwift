@@ -69,7 +69,7 @@ An ID is `{Area}{Element}{Role}` in PascalCase. IDs never change with language o
 
 | Part | Values |
 |---|---|
-| Areas | `Setup`, `Nav`, `Menu`, `Ride`, `Buttons`, `Mapping`, `Connections`, `Settings`, `Help`, `Credits`, `Support`, `Dialog` |
+| Areas | `Setup`, `Nav`, `Menu`, `Ride`, `Buttons`, `Mapping`, `Connections`, `Settings`, `Help`, `Credits`, `Support`, `Dialog`, `Overlay` |
 | Roles | `Button`, `Tab`, `Item`, `Link`, `Toggle`, `Field`, `Status`, `Title`, `Row`, `Card`, `Image` |
 
 Repeated items add a key after an underscore: `ButtonsRow_RB`, `FunctionItem_ShiftUp`, `MappingItem_{id}`.
@@ -88,7 +88,7 @@ Repeated items add a key after an underscore: `ButtonsRow_RB`, `FunctionItem_Shi
 |---|---|---|
 | `NavRideTab`, `NavButtonsTab`, `NavConnectionsTab` | Tab (1 to 3 of 3) | "Ride", "Buttons", "Connections" (plus ", Zwift not connected" when the dot shows) |
 | `MenuButton` | Button, expands | "More: settings, help, about, support" or "Close menu" |
-| `MenuSettingsItem`, `MenuHelpItem`, `MenuCreditsItem`, `MenuSupportItem` | Menu item | "Settings", "Help and feedback", "About", "Support this project" |
+| `MenuSettingsItem`, `MenuHelpItem`, `MenuCreditsItem`, `MenuSupportItem`, `MenuOverlayItem` | Menu item | "Settings", "Help and feedback", "About", "Support this project", "Mini overlay" |
 | `NavBackButton` | Button | "Back" |
 | `SetupPressAnyButtonStatus` | Live status | "Got it. That's the Left bumper" |
 | `SetupContinueButton`, `SetupPairBluetoothButton` | Button | "Continue", "Pair a new Bluetooth controller" |

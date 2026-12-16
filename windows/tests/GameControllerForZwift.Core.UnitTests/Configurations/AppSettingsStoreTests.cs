@@ -198,5 +198,55 @@ namespace GameControllerForZwift.Core.Tests.Configurations
             store.SetLastUsed("A", id);
             Assert.Equal(id, store.GetLastUsed("A"));
         }
+
+        [Fact]
+        public void SCROVL012_OverlayPosition_IsMissingUntilSavedAndPersists()
+        {
+            var store = new AppSettingsStore(new FileService(), _path);
+            Assert.Null(store.GetOverlayPosition());
+
+            store.SetOverlayPosition(new OverlayPosition(1200.5, 40));
+            var reloaded = new AppSettingsStore(new FileService(), _path);
+
+            Assert.Equal(new OverlayPosition(1200.5, 40), reloaded.GetOverlayPosition());
+        }
+
+        [Fact]
+        public void SCROVL012_OverlayPosition_KeepsOtherSettings()
+        {
+            var store = new AppSettingsStore(new FileService(), _path);
+            store.SetAppearance("Dark");
+
+            store.SetOverlayPosition(new OverlayPosition(-20, 8));
+
+            Assert.Equal("Dark", store.GetAppearance());
+            Assert.Equal(new OverlayPosition(-20, 8), store.GetOverlayPosition());
+        }
+
+        [Fact]
+        public void SCROVL012_OverlayPosition_IgnoresAnIncompleteSavedValue()
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
+            File.WriteAllText(_path, "{ \"overlayPosition\": { \"left\": 10 } }");
+
+            Assert.Null(new AppSettingsStore(new FileService(), _path).GetOverlayPosition());
+        }
+
+        [Fact]
+        public void SCROVL012_OverlayPosition_DoesNotSaveAValueThatIsNotANumber()
+        {
+            var store = new AppSettingsStore(new FileService(), _path);
+
+            store.SetOverlayPosition(new OverlayPosition(double.NaN, 5));
+
+            Assert.Null(store.GetOverlayPosition());
+            Assert.False(File.Exists(_path));
+        }
+
+        [Fact]
+        public void SetOverlayPosition_RejectsNull()
+        {
+            Assert.Throws<ArgumentNullException>(() => new AppSettingsStore(new FileService(), _path).SetOverlayPosition(null!));
+        }
     }
 }

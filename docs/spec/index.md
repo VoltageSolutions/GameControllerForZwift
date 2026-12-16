@@ -57,5 +57,6 @@ Start with the TL;DR. Then read the sections you care about. Each section opens 
 | [Help and feedback screen](screens/help.md) | `SCR-HELP` | Common problems, setting up again, the log folder, and reporting a problem. |
 | [About and Credits screens](screens/credits.md) | `SCR-CRD` | About (version, GitHub link, the Zwift disclaimer), Credits, and License. |
 | [Support screen](screens/support.md) | `SCR-SUP` | Ko-fi, a GitHub star, telling a friend, and contributing. |
+| [Mini overlay](screens/overlay.md) | `SCR-OVL` | The small always-on-top window with your last press and problems. |
 
 The saved configurations spec calls a saved set of button assignments a "configuration". The app calls it a **mapping**. The screen specs use "mapping" and refer to the `CFG` rules by ID.

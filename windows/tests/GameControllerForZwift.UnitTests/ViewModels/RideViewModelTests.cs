@@ -407,6 +407,47 @@ namespace GameControllerForZwift.UI.WPF.Tests.ViewModels
         }
 
         [Fact]
+        public void SCROVL009_OpenOverlayAsksTheOverlayServiceToShow()
+        {
+            var overlay = Substitute.For<GameControllerForZwift.UI.WPF.Overlay.IOverlayService>();
+            RideViewModel ride = Create(controller: true);
+            var withOverlay = new RideViewModel(_status!, _setup!, _context.Settings, _context.Dialogs, _navigation,
+                new ConnectionsViewModel(_status!, _setup!, _opened.Add), _time, overlay);
+
+            withOverlay.OpenOverlayCommand.Execute(null);
+            ride.OpenOverlayCommand.Execute(null);
+
+            overlay.Received(1).Show();
+            withOverlay.Dispose();
+        }
+
+        [Fact]
+        public void SCROVL016_PressShownIsRaisedForEveryPressEvenWhenTheReadoutReadsTheSame()
+        {
+            RideViewModel ride = Riding();
+            int shown = 0;
+            ride.PressShown += (_, _) => shown++;
+
+            Press(ControllerInput.X);
+            Press(ControllerInput.X);
+
+            Assert.Equal(2, shown);
+        }
+
+        [Fact]
+        public void SCROVL002_PressShownIsNotRaisedForAnInputWithNoFunction()
+        {
+            RideViewModel ride = Riding();
+            _setup!.ButtonFunctionMappings.First(m => m.SelectedInput == ControllerInput.A).SelectedZwiftFunction = ZwiftFunction.None;
+            int shown = 0;
+            ride.PressShown += (_, _) => shown++;
+
+            Press(ControllerInput.A);
+
+            Assert.Equal(0, shown);
+        }
+
+        [Fact]
         public void TheTimerCanStartTwiceAndStopsOnDispose()
         {
             GameControllerForZwift.UnitTests.TestApplication.Run(() =>

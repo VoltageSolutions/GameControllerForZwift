@@ -7,7 +7,7 @@ last-updated: 2026-11-22
 # Navigation
 
 !!! tldr "TL;DR"
-    Three tabs that never change (Ride, Buttons, Connections) plus a floating More button (⋯) that opens Settings, Help and feedback, About, and Support this project. The tabs move with screen size. The More button never moves. First run has no navigation.
+    Three tabs that never change (Ride, Buttons, Connections) plus a floating More button (⋯) that opens Settings, Help and feedback, About, Support this project, and Mini overlay. The tabs move with screen size. The More button never moves. First run has no navigation.
 
 In the rules, "must", "should", and "may" have the meaning given in [how to read a spec](../index.md).
 
@@ -25,6 +25,7 @@ flowchart TD
     MORE --> HELP["Help and feedback"]
     MORE --> CRED["About"]
     MORE --> SUP["Support this project"]
+    MORE --> OVL["Mini overlay<br/>(its own window)"]
     RIDE --> RV["Riding view"]
     RV --> FIN["Ride finished"]
     CONN --> CANT["Zwift can't find<br/>Voltage Gamepad"]
@@ -49,7 +50,7 @@ The tabs are always in the same order. They are the same on every screen after f
 
 ## The More button
 
-A small floating button with a ⋯ (more) icon. It is not a hamburger: there is no side menu behind it. It opens a menu downward with Settings, Help and feedback, About, and Support this project.
+A small floating button with a ⋯ (more) icon. It is not a hamburger: there is no side menu behind it. It opens a menu downward with Settings, Help and feedback, About, Support this project, and Mini overlay.
 
 | Rule | ID |
 |---|---|
@@ -57,8 +58,8 @@ A small floating button with a ⋯ (more) icon. It is not a hamburger: there is 
 | The button must be a 40 px circle with a 48 px hit area, in a neutral color (not accent). | UX-N-005 |
 | On desktop it must sit just below the title bar, never in it. | UX-N-006 |
 | The button must float over the content. It must not reserve its own row or column. Content starts at the normal top margin and may scroll under it. Only the area directly beneath it must stay free of other controls. | UX-N-007 |
-| The menu must list Settings, Help and feedback, About, and Support this project, in that order. | UX-N-008 |
-| Each menu item must open a pushed screen with a back button. The tabs stay visible with none selected. | UX-N-009 |
+| The menu must list Settings, Help and feedback, About, Support this project, and Mini overlay, in that order. | UX-N-008 |
+| Each menu item except Mini overlay must open a pushed screen with a back button. The tabs stay visible with none selected. Mini overlay opens its own window ([Mini overlay](../screens/overlay.md)). | UX-N-009 |
 
 ## Where the tabs go
 

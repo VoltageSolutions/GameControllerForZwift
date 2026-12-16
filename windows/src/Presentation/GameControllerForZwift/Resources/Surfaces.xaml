@@ -52,4 +52,12 @@
         <Setter Property="HorizontalAlignment" Value="Left" />
     </Style>
 
+    <!-- Floating panel: the surface of a small always-on-top window. The card radius on surface, and no shadow in either
+         theme, because the window around it is transparent and would clip one (SCR-OVL-017, SCR-OVL-018). -->
+    <Style x:Key="Surface.Floating" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource Brush.surface}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource Radius.Card}" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.Overlay}" />
+    </Style>
+
 </ResourceDictionary>

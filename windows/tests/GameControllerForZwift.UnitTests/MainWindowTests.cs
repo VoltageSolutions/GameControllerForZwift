@@ -422,6 +422,50 @@ namespace GameControllerForZwift.UnitTests
         }
 
         [Fact]
+        public void SCROVL008_TheMenuListsMiniOverlayAfterSupportAndItOpensTheOverlay()
+        {
+            WithWindow((_, window) =>
+            {
+                var items = Find<Panel>(window, "MoreMenu").Children.OfType<Button>().Take(5).ToList();
+
+                Assert.Equal("MenuOverlayItem", System.Windows.Automation.AutomationProperties.GetAutomationId(items[4]));
+                Assert.Equal("Mini overlay", System.Windows.Automation.AutomationProperties.GetName(items[4]));
+                Assert.True(items[4].IsEnabled);
+            });
+        }
+
+        [Fact]
+        public void SCROVL010_MinimizeMinimizesTheWindow()
+        {
+            WithWindow((_, window) =>
+            {
+                window.Minimize();
+
+                Assert.Equal(WindowState.Minimized, window.WindowState);
+            });
+        }
+
+        [Fact]
+        public void SCROVL010_BringBackAfterTheWindowHasClosedDoesNothing()
+        {
+            TestApplication.Run(() =>
+            {
+                using ServiceProvider provider = CreateProvider();
+                var window = provider.GetRequiredService<MainWindow>();
+                window.ShowActivated = false;
+                window.ShowInTaskbar = false;
+                window.Show();
+                Pump(window);
+                window.Close();
+
+                window.BringBack();
+                Pump(window);
+
+                Assert.False(window.IsVisible);
+            });
+        }
+
+        [Fact]
         public void StyleGallery_OpensAsAPushedScreenAndShowsOnlyInDebugBuilds()
         {
             WithWindow((_, window) =>

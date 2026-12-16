@@ -7,6 +7,7 @@ using GameControllerForZwift.Core.Rides;
 using GameControllerForZwift.UI.WPF.Dialogs;
 using GameControllerForZwift.UI.WPF.Localization;
 using GameControllerForZwift.UI.WPF.Navigation;
+using GameControllerForZwift.UI.WPF.Overlay;
 using System.ComponentModel;
 using System.Globalization;
 using System.Windows.Threading;
@@ -47,11 +48,13 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
         private readonly INavigationService _navigation;
         private readonly ConnectionsViewModel _connections;
         private readonly RideTracker _tracker;
+        private readonly IOverlayService? _overlay;
         private readonly HashSet<ControllerInput> _pressed = [];
         private DispatcherTimer? _timer;
 
         public RideViewModel(ZwiftStatus zwiftStatus, ControllerSetupViewModel controllers, IAppSettingsStore appSettings,
-            IDialogService dialogService, INavigationService navigationService, ConnectionsViewModel connections, TimeProvider? timeProvider = null)
+            IDialogService dialogService, INavigationService navigationService, ConnectionsViewModel connections, TimeProvider? timeProvider = null,
+            IOverlayService? overlayService = null)
         {
             ArgumentNullException.ThrowIfNull(zwiftStatus);
             ArgumentNullException.ThrowIfNull(controllers);
@@ -60,6 +63,7 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
             ArgumentNullException.ThrowIfNull(navigationService);
             ArgumentNullException.ThrowIfNull(connections);
             _connections = connections;
+            _overlay = overlayService;
             _zwift = zwiftStatus;
             _controllers = controllers;
             _settings = appSettings;
@@ -142,6 +146,10 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
         /// <summary>Opens the Windows Bluetooth settings to pair a new controller (SCR-RIDE-009).</summary>
         [RelayCommand]
         private void PairBluetooth() => _connections.PairBluetoothCommand.Execute(null);
+
+        /// <summary>Opens the mini overlay (SCR-OVL-009).</summary>
+        [RelayCommand]
+        private void OpenOverlay() => _overlay?.Show();
 
         /// <summary>Opens the Buttons tab so the mapping can change (SCR-RIDE-004).</summary>
         [RelayCommand]
@@ -235,6 +243,9 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
         /// <summary>The big readout of the last press: the function's name, for example "Shift up" (SCR-RIDE-016).</summary>
         [ObservableProperty]
         private string _lastPressAction = Localizer.Get("RideNoPress");
+
+        /// <summary>Raised each time a press shows in the readout, even when it reads the same as the one before (SCR-OVL-016).</summary>
+        public event EventHandler? PressShown;
 
         /// <summary>True once a press shows in the readout.</summary>
         public bool HasLastPress => LastPressKey.Length > 0;
@@ -368,6 +379,7 @@ namespace GameControllerForZwift.UI.WPF.ViewModels
                     RecoveryText = string.Empty;
                     UpdateShifts();
                     UpdateQuickReference();
+                    PressShown?.Invoke(this, EventArgs.Empty);
                 }
             }
         }
