@@ -225,6 +225,9 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
             public void MapXToShiftUp() =>
                 Setup.ButtonFunctionMappings.First(m => m.SelectedInput == ControllerInput.X).SelectedZwiftFunction = ZwiftFunction.ShiftUp;
 
+            public void MapXTo(ZwiftFunction function) =>
+                Setup.ButtonFunctionMappings.First(m => m.SelectedInput == ControllerInput.X).SelectedZwiftFunction = function;
+
             public OverlayViewModel CreateOverlay() => new(Ride, _time);
 
             public void Advance(TimeSpan by) => _time.Advance(by);
@@ -330,6 +333,12 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
                 h.MapXToShiftUp();
                 h.Press(ControllerInput.X);
             }, o => o.HasLastPress && !o.HasStatus ? null : "the press did not show"),
+            new("longname", true, (h, _) =>
+            {
+                h.MapXTo(ZwiftFunction.NavigateDown);
+                h.Press(ControllerInput.X);
+                h.SetZwift(false);
+            }, o => o.HasLastPress && o.HasStatus ? null : "the long name or the problem did not show"),
             new("zwiftlost", true, (h, _) =>
             {
                 h.MapXToShiftUp();

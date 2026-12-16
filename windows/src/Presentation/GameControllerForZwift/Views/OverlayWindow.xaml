@@ -5,7 +5,8 @@
     xmlns:loc="clr-namespace:GameControllerForZwift.UI.WPF.Localization"
     Title="{loc:Loc OverlayName}"
     Width="{StaticResource Size.Overlay.Width}"
-    Height="{StaticResource Size.Overlay.Height}"
+    MinHeight="{StaticResource Size.Overlay.Height}"
+    SizeToContent="Height"
     WindowStyle="None"
     ResizeMode="NoResize"
     AllowsTransparency="True"
@@ -36,18 +37,24 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <controls:Stack VerticalAlignment="Center" Gap="{StaticResource Space.8}">
-                <controls:Stack x:Name="LastPressGroup" Orientation="Horizontal" Gap="{StaticResource Space.12}"
-                                AutomationProperties.AutomationId="OverlayLastPress" AutomationProperties.Name="{Binding LastPressName}">
-                    <Border Style="{StaticResource Chip.Live}" Visibility="{Binding HasLastPress, Converter={StaticResource BooleanToVisibility}}">
+                <!-- The chip, then the function's name, which wraps onto a second line when it is long (SCR-OVL-026). -->
+                <Grid x:Name="LastPressGroup" AutomationProperties.AutomationId="OverlayLastPress" AutomationProperties.Name="{Binding LastPressName}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="{StaticResource Gap.12}" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="LastPressChip" Style="{StaticResource Chip.Live}" VerticalAlignment="Center"
+                            Visibility="{Binding HasLastPress, Converter={StaticResource BooleanToVisibility}}">
                         <TextBlock Style="{StaticResource Text.Title}" HorizontalAlignment="Center" VerticalAlignment="Center"
                                    Foreground="{DynamicResource Brush.on-accent}" Text="{Binding LastPressKey}" />
                     </Border>
-                    <TextBlock x:Name="LastPressAction" VerticalAlignment="Center" Style="{StaticResource Text.Title}"
-                               Text="{Binding LastPressAction}" AutomationProperties.AutomationId="OverlayLastPressStatus" />
-                </controls:Stack>
+                    <TextBlock x:Name="LastPressAction" Grid.Column="2" VerticalAlignment="Center" Style="{StaticResource Text.Title}"
+                               TextWrapping="Wrap" Text="{Binding LastPressAction}" AutomationProperties.AutomationId="OverlayLastPressStatus" />
+                </Grid>
                 <controls:Stack Orientation="Horizontal" Gap="{StaticResource Space.8}" VerticalAlignment="Center">
                     <controls:StatusDot x:Name="StatusMark" IsOk="False" Visibility="{Binding HasStatus, Converter={StaticResource BooleanToVisibility}}" />
-                    <TextBlock x:Name="StatusLine" Style="{StaticResource Text.Status}" VerticalAlignment="Center" Text="{Binding StatusText}"
+                    <TextBlock x:Name="StatusLine" Style="{StaticResource Text.Status}" VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding StatusText}"
                                AutomationProperties.AutomationId="OverlayStatus" AutomationProperties.LiveSetting="Polite" />
                 </controls:Stack>
             </controls:Stack>

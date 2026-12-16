@@ -1,7 +1,7 @@
 ---
 id: SPEC-SCR-OVL
 title: Mini overlay
-last-updated: 2026-12-15
+last-updated: 2026-12-16
 ---
 
 # Mini overlay
@@ -29,7 +29,8 @@ flowchart TD
 
 | Rule | ID |
 |---|---|
-| The overlay must be one small borderless window with no title bar and no taskbar button. It must be 320 by 120 at 100% scaling, taken from the size tokens in [Visual system](../ux/visual-system.md#component-sizes). | SCR-OVL-001 |
+| The overlay must be one small borderless window with no title bar and no taskbar button. It must be 320 wide and at least 120 tall at 100% scaling, taken from the size tokens in [Visual system](../ux/visual-system.md#component-sizes). | SCR-OVL-001 |
+| A function name too long for one line must wrap onto a second line, and the overlay must grow taller to fit it, keeping its width and its top edge. A status line that is too long wraps the same way. Text must never be cut off. | SCR-OVL-026 |
 | The overlay must show the last press as an accent key chip with the short name of the input, beside the function's name. Before a press it must say "Nothing yet" and show no chip. A press of an input with no function must not change it. | SCR-OVL-002 |
 | The overlay must name inputs with the selected controller's own names, the same as the riding view (SCR-RIDE-046, SCR-RIDE-047). | SCR-OVL-003 |
 | The overlay must show a status line only while the controller is disconnected or Zwift cannot see the controller, with an `err` dot and words. When both are true it must say the controller is disconnected. With no problem it must show no status line. The words must come from the riding view's problem messages (SCR-RIDE-045). | SCR-OVL-004 |

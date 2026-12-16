@@ -61,6 +61,9 @@ namespace GameControllerForZwift.UnitTests
             public void RaiseZwift(bool connected) =>
                 _connection.ConnectionChanged += Raise.Event<EventHandler<bool>>(_connection, connected);
 
+            public void MapXTo(ZwiftFunction function) =>
+                Setup.ButtonFunctionMappings.First(m => m.SelectedInput == ControllerInput.X).SelectedZwiftFunction = function;
+
             public void PressX()
             {
                 Setup.CurrentControllerValues = new ControllerData { X = true };
@@ -116,7 +119,8 @@ namespace GameControllerForZwift.UnitTests
                 Assert.False(window.ShowInTaskbar);
                 Assert.True(window.Topmost);
                 Assert.Equal((double)window.FindResource("Size.Overlay.Width"), window.Width);
-                Assert.Equal((double)window.FindResource("Size.Overlay.Height"), window.Height);
+                Assert.Equal((double)window.FindResource("Size.Overlay.Height"), window.MinHeight);
+                Assert.Equal(SizeToContent.Height, window.SizeToContent);
             });
         }
 
@@ -163,6 +167,28 @@ namespace GameControllerForZwift.UnitTests
                 Pump(window);
 
                 Assert.Equal("Shift up", Find<TextBlock>(window, "LastPressAction").Text);
+            });
+        }
+
+        [Fact]
+        public void SCROVL026_ALongFunctionNameWrapsAndTheOverlayGrowsTaller()
+        {
+            WithOverlay((window, fixture) =>
+            {
+                double width = window.ActualWidth;
+                double oneLine = window.ActualHeight;
+                fixture.MapXTo(ZwiftFunction.NavigateDown);
+                fixture.PressX();
+                fixture.RaiseZwift(false);
+                Pump(window);
+
+                var name = Find<TextBlock>(window, "LastPressAction");
+                Rect slot = System.Windows.Controls.Primitives.LayoutInformation.GetLayoutSlot(name);
+                Assert.Equal(TextWrapping.Wrap, name.TextWrapping);
+                Assert.True(name.ActualWidth <= slot.Width + 0.5, $"The function name is {name.ActualWidth} wide in a {slot.Width} slot.");
+                Assert.True(name.DesiredSize.Height <= slot.Height + 0.5, "The function name is cut off at the bottom.");
+                Assert.Equal(width, window.ActualWidth);
+                Assert.True(window.ActualHeight >= oneLine, "The overlay got shorter.");
             });
         }
 
@@ -235,7 +261,7 @@ namespace GameControllerForZwift.UnitTests
                     Assert.True(window.Left >= SystemParameters.VirtualScreenLeft);
                     Assert.True(window.Top >= SystemParameters.VirtualScreenTop);
                     Assert.True(window.Left + window.Width <= SystemParameters.VirtualScreenLeft + SystemParameters.VirtualScreenWidth);
-                    Assert.True(window.Top + window.Height <= SystemParameters.VirtualScreenTop + SystemParameters.VirtualScreenHeight);
+                    Assert.True(window.Top + window.MinHeight <= SystemParameters.VirtualScreenTop + SystemParameters.VirtualScreenHeight);
                 },
                 fixture => fixture.Settings.SetOverlayPosition(new OverlayPosition(-90000, 90000)));
         }

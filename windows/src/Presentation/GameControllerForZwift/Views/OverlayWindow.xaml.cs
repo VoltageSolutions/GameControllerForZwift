@@ -54,7 +54,7 @@ namespace GameControllerForZwift.UI.WPF.Views
                 new(SystemParameters.VirtualScreenLeft, SystemParameters.VirtualScreenTop, SystemParameters.VirtualScreenWidth, SystemParameters.VirtualScreenHeight),
             };
             return OverlayPlacement.Resolve(
-                _settings.GetOverlayPosition(), new Size(Width, Height), screens, SystemParameters.WorkArea, (double)FindResource("Size.Overlay.Margin"));
+                _settings.GetOverlayPosition(), new Size(Width, MinHeight), screens, SystemParameters.WorkArea, (double)FindResource("Size.Overlay.Margin"));
         }
 
         public void Open() => Show();
