@@ -30,6 +30,29 @@ namespace GameControllerForZwift.UI.WPF.Tests
         private static readonly string[] TabIds = ["NavRideTab", "NavButtonsTab", "NavConnectionsTab"];
 
         [Fact]
+        public void SCROVL008_OverlayOpensTheOverlayAndClosesTheMenuWithoutNavigating()
+        {
+            var overlay = Substitute.For<GameControllerForZwift.UI.WPF.Overlay.IOverlayService>();
+            var viewModel = new MainWindowViewModel(_navigation, new ZwiftStatus(_zwift), overlay) { IsMoreMenuOpen = true };
+
+            viewModel.OpenOverlayCommand.Execute(null);
+
+            overlay.Received(1).Show();
+            Assert.False(viewModel.IsMoreMenuOpen);
+            Assert.DoesNotContain(_navigation.ReceivedCalls(), call => call.GetMethodInfo().Name.StartsWith("NavigateTo", StringComparison.Ordinal));
+        }
+
+        [Fact]
+        public void SCROVL008_OverlayWithoutAnOverlayServiceOnlyClosesTheMenu()
+        {
+            _viewModel.IsMoreMenuOpen = true;
+
+            _viewModel.OpenOverlayCommand.Execute(null);
+
+            Assert.False(_viewModel.IsMoreMenuOpen);
+        }
+
+        [Fact]
         public void Constructor_RejectsANullNavigationService()
         {
             Assert.Throws<ArgumentNullException>(() => new MainWindowViewModel(null!));

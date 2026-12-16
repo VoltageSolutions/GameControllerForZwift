@@ -150,6 +150,9 @@ namespace GameControllerForZwift.UnitTests.Theme
             ("Opacity of a choice under the pointer, of a disabled choice", ["Opacity.Choice.Hover", "Opacity.Disabled"]),
             ("Opacity of the accent tint of a selected row", ["Opacity.Selected"]),
             ("Opacity of a faded controller drawing", ["Opacity.Art.Faded"]),
+            ("Opacity of the faded mini overlay", ["Opacity.Overlay.Faded"]),
+            ("Mini overlay width, height", ["Size.Overlay.Width", "Size.Overlay.Height"]),
+            ("Mini overlay padding, distance from the screen edge", ["Inset.Overlay", "Size.Overlay.Margin"]),
             ("Body typeface, and the typeface of the system controls (UX-V-011)", ["Font.Figtree", "ContentControlThemeFontFamily"]),
             ("Monospace typeface", ["Font.Mono"]),
         ];

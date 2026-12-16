@@ -23,6 +23,7 @@ namespace GameControllerForZwift.UnitTests.Localization
             "Views/SettingsPage.xaml",
             "Views/CreditsPage.xaml",
             "Views/SupportPage.xaml",
+            "Views/OverlayWindow.xaml",
         ];
 
         // Attributes that hold text people see or hear.

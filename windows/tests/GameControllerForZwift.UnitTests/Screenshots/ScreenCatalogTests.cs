@@ -3,6 +3,7 @@ using GameControllerForZwift.Core.Configurations;
 using GameControllerForZwift.Core.Controller;
 using GameControllerForZwift.UI.WPF.Dialogs;
 using GameControllerForZwift.UI.WPF.Navigation;
+using GameControllerForZwift.UI.WPF.Views;
 using GameControllerForZwift.UI.WPF.Tests.ViewModels;
 using GameControllerForZwift.UI.WPF.Theme;
 using GameControllerForZwift.UI.WPF.ViewModels;
@@ -224,6 +225,10 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
             public void MapXToShiftUp() =>
                 Setup.ButtonFunctionMappings.First(m => m.SelectedInput == ControllerInput.X).SelectedZwiftFunction = ZwiftFunction.ShiftUp;
 
+            public OverlayViewModel CreateOverlay() => new(Ride, _time);
+
+            public void Advance(TimeSpan by) => _time.Advance(by);
+
             public void AdvanceAndCheckTimeout(TimeSpan by)
             {
                 _time.Advance(by);
@@ -312,6 +317,32 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
                 h.Ride.DoneCommand.Execute(null);
                 h.Shell.ToggleMoreMenuCommand.Execute(null);
             }, h => h.Shell.IsMoreMenuOpen ? null : "the menu did not open"),
+        ];
+
+        /// <summary>One state of the mini overlay (docs/spec/screens/overlay.md), reached through the real view models.</summary>
+        private sealed record OverlayScenario(string State, bool ZwiftConnected, Action<Harness, OverlayViewModel> Arrange, Func<OverlayViewModel, string?> Check);
+
+        private static readonly OverlayScenario[] OverlayScenarios =
+        [
+            new("idle", true, (_, _) => { }, o => o.HasLastPress || o.HasStatus || o.IsFaded ? "the overlay was not idle" : null),
+            new("press", true, (h, _) =>
+            {
+                h.MapXToShiftUp();
+                h.Press(ControllerInput.X);
+            }, o => o.HasLastPress && !o.HasStatus ? null : "the press did not show"),
+            new("zwiftlost", true, (h, _) =>
+            {
+                h.MapXToShiftUp();
+                h.Press(ControllerInput.X);
+                h.SetZwift(false);
+            }, o => o.HasLastPress && o.HasStatus ? null : "the press or the problem did not show"),
+            new("faded", true, (h, o) =>
+            {
+                h.MapXToShiftUp();
+                h.Press(ControllerInput.X);
+                h.Advance(OverlayViewModel.FadeDelay + TimeSpan.FromSeconds(1));
+                o.CheckFade();
+            }, o => o.IsFaded ? null : "the overlay did not fade"),
         ];
 
         private static readonly (string Screen, string State, string Reason)[] SkippedStates = [];
@@ -472,6 +503,51 @@ namespace GameControllerForZwift.UI.WPF.Tests.Screenshots
                             }
                         }
                     }
+                }
+
+                foreach (Appearance appearance in Themes)
+                {
+                    using var theme = new ThemeService();
+                    theme.Apply(appearance);
+                    string themeName = appearance.ToString().ToLowerInvariant();
+                    foreach (OverlayScenario scenario in OverlayScenarios)
+                    {
+                        string key = $"overlay-{scenario.State}";
+                        using var harness = new Harness(theme, scenario.ZwiftConnected, 1, null);
+                        using OverlayViewModel overlay = harness.CreateOverlay();
+                        var window = new OverlayWindow(overlay, harness.Context.Settings)
+                        {
+                            Left = -20000,
+                            Top = -20000,
+                        };
+                        window.Open();
+                        try
+                        {
+                            scenario.Arrange(harness, overlay);
+                            harness.Pump();
+
+                            string? problem = scenario.Check(overlay);
+                            if (problem is not null)
+                            {
+                                reasons[key] = problem;
+                                continue;
+                            }
+
+                            string name = $"{key}-{themeName}";
+                            clipped.AddRange(ClippingCheck.Find(window).Select(clip => $"{key}, {themeName}: {clip}"));
+                            Save(Capture(window), Path.Join(folder, name + ".png"));
+                            files.Add(name + ".png");
+                        }
+                        finally
+                        {
+                            window.Dismiss();
+                        }
+                    }
+                }
+
+                foreach ((string key, string reason) in reasons.Where(r => r.Key.StartsWith("overlay-", StringComparison.Ordinal)))
+                {
+                    skipped.Add($"{key}: {reason}");
                 }
 
                 var sheets = new List<string>();
