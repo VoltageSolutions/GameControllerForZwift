@@ -135,7 +135,7 @@ The GitHub Actions workflows live in `.github/workflows/`.
 | Workflow | File | When it runs | What it does |
 |---|---|---|---|
 | Windows CI | `windows-ci.yml` | Every pull request | Builds and publishes the app, builds and tests the installer, runs the unit, integration and UI tests, runs the string and accessibility checks as their own check, checks formatting, the version, CodeQL and vulnerable packages, and uploads coverage. |
-| Windows CD | `windows-cd.yml` | Push to `main` (not for docs-only changes) | Publishes the installer and both zips, creates the GitHub release and opens the next release branch. |
+| Windows CD | `windows-cd.yml` | Push to `main` (not for docs-only changes) | Publishes the installer and both zips, creates the GitHub release, and opens the next release branch with its pull request into `main`. |
 | Windows CodeQL and Coverage | `windows-codeql-and-coverage.yml` | Push to `main` (not for docs-only changes) | Refreshes the CodeQL alerts and Codecov coverage that pull requests compare against. |
 | Docs CI | `docs-ci.yml` | Pull requests that change the docs | Builds the docs site with `--strict`. |
 | Docs CD | `docs-cd.yml` | Push to `main` that changes the docs | Builds and deploys the docs site to GitHub Pages. |
