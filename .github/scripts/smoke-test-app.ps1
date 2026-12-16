@@ -33,13 +33,19 @@ function Get-PeMachine([string] $Path) {
     }
 }
 
+# The size of a file through an open handle. The size in the folder listing lags while the app has the file open.
+function Get-LogSize([string] $Path) {
+    $fs = [System.IO.File]::Open($Path, 'Open', 'Read', 'ReadWrite')
+    try { $fs.Length } finally { $fs.Dispose() }
+}
+
 # The size of each log file now, by path. The app writes one file per day, so a later run appends to the earlier file, and
 # Windows can report a stale last-write time for a file that is still open. The size tells what this run wrote.
 function Get-LogSizes([string[]] $Dirs) {
     $sizes = @{}
     foreach ($d in $Dirs) {
         if (-not (Test-Path $d)) { continue }
-        foreach ($f in Get-ChildItem -Path $d -Filter 'gcfz-*.log' -File -ErrorAction SilentlyContinue) { $sizes[$f.FullName] = $f.Length }
+        foreach ($f in Get-ChildItem -Path $d -Filter 'gcfz-*.log' -File -ErrorAction SilentlyContinue) { $sizes[$f.FullName] = Get-LogSize $f.FullName }
     }
     return $sizes
 }
@@ -48,7 +54,7 @@ function Find-NewestLog([string[]] $Dirs, [hashtable] $Before) {
     foreach ($d in $Dirs) {
         if (-not (Test-Path $d)) { continue }
         $f = Get-ChildItem -Path $d -Filter 'gcfz-*.log' -File -ErrorAction SilentlyContinue |
-            Where-Object { $_.Length -gt $(if ($Before.ContainsKey($_.FullName)) { $Before[$_.FullName] } else { 0 }) } |
+            Where-Object { (Get-LogSize $_.FullName) -gt $(if ($Before.ContainsKey($_.FullName)) { $Before[$_.FullName] } else { 0 }) } |
             Sort-Object Name -Descending | Select-Object -First 1
         if ($f) { return $f }
     }

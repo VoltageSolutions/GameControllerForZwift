@@ -111,11 +111,17 @@ function Wait-Until([scriptblock]$Condition, [int]$Seconds) {
     return $false
 }
 
+# The size of a file through an open handle. The size in the folder listing lags while the app has the file open.
+function Get-LogSize([string]$Path) {
+    $fs = [IO.File]::Open($Path, 'Open', 'Read', 'ReadWrite')
+    try { $fs.Length } finally { $fs.Dispose() }
+}
+
 # The size of each log file now, by path. The app writes one file per day, so a later run appends to the earlier file.
 function Get-LogSizes {
     $sizes = @{}
     if (Test-Path -LiteralPath $logsDir) {
-        foreach ($f in Get-ChildItem -LiteralPath $logsDir -Filter 'gcfz-*.log' -File) { $sizes[$f.FullName] = $f.Length }
+        foreach ($f in Get-ChildItem -LiteralPath $logsDir -Filter 'gcfz-*.log' -File) { $sizes[$f.FullName] = Get-LogSize $f.FullName }
     }
     return $sizes
 }
